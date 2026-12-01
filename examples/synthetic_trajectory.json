@@ -1,0 +1,38 @@
+{
+  "patient_id": "anonymous_001",
+  "episode_id": "episode_001",
+  "source": "synthetic",
+  "steps": [
+    {
+      "step": 0,
+      "elapsed_time": 0.0,
+      "evidence_time": 0.0,
+      "available_evidence": [
+        {
+          "concept": "joint_pain",
+          "value": true,
+          "status": "observed",
+          "provenance": "history"
+        }
+      ],
+      "action": {
+        "type": "inquiry",
+        "target": "morning_stiffness",
+        "time_horizon": 0.0
+      },
+      "returned_observation": {
+        "concept": "morning_stiffness",
+        "value": true,
+        "status": "observed"
+      },
+      "clinical_transition": {
+        "target": "continued_assessment"
+      },
+      "supervision_mask": {
+        "patient_observation": true,
+        "clinical_transition": true,
+        "diagnosis": false
+      }
+    }
+  ]
+}

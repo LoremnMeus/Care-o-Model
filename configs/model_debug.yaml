@@ -1,0 +1,56 @@
+model:
+  backbone:
+    enabled: false
+    name: Qwen/Qwen2.5-0.5B
+    local_dir: models/Qwen2.5-0.5B
+    freeze: true
+    dtype: float32
+    output_dim: 64
+    lora: false
+  representation:
+    evidence_dim: 64
+    action_dim: 32
+    resource_dim: 32
+    fusion_layers: 1
+    attention_heads: 4
+    ffn_dim: 128
+    dropout: 0.0
+    num_concepts: 128
+    num_units: 8
+    num_statuses: 16
+    num_provenances: 8
+    num_action_types: 8
+    num_resources: 4
+    num_stages: 8
+    num_transitions: 8
+    num_dispositions: 8
+    num_reasons: 8
+  observation:
+    num_continuous: 8
+    num_binary: 4
+    num_ordinal: 2
+    ordinal_classes: 4
+    num_aux: 1
+  patient_world:
+    hidden_dim: 64
+    latent_dim: 16
+    context_dim: 32
+    latent_type: gaussian
+    free_nats: 0.01
+  clinical_world:
+    hidden_dim: 64
+    latent_dim: 16
+    context_dim: 32
+    latent_type: gaussian
+    free_nats: 0.01
+  coupling:
+    detach_patient_state: true
+  rollout:
+    horizon_steps: 1
+    num_samples: 4
+  loss:
+    lambda_prediction: 1.0
+    lambda_reconstruction: 0.5
+    lambda_kl: 0.1
+    lambda_clinical: 0.05
+    lambda_heldout: 1.0

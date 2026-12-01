@@ -1,0 +1,15 @@
+model_config: configs/model_v1.yaml
+training:
+  seed: 7
+  batch_size: 16
+  lr: 0.001
+  weight_decay: 0.01
+  grad_clip: 1.0
+  patient_steps: 300
+  clinical_steps: 200
+  prefix_len: 6
+  heldout_queries: 12
+  n_factors: 8
+  device: cpu
+  log_every: 20
+  checkpoint: runs/synthetic_v1/checkpoint.pt

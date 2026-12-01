@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+.venv/
+build/
+dist/
+
+# 预训练权重与训练产物不入库。Qwen2.5-1.5B 放在仓库根目录的 models/Qwen2.5-1.5B。
+/models/
+runs/
+checkpoints/
+*.pt
+*.safetensors
+.cache/
+.env
+.hf_cache/
