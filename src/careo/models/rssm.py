@@ -51,9 +51,12 @@ class RSSM(nn.Module):
     def initial_stochastic(self, batch: int, device: torch.device, dtype: torch.dtype) -> Tensor:
         return torch.zeros(batch, self.latent_dim, device=device, dtype=dtype)
 
-    def prior(self, state: LatentState, context: Tensor) -> tuple[Tensor, Normal]:
+    def transition_hidden(self, state: LatentState, context: Tensor) -> Tensor:
         recurrent_input = torch.cat([state.stochastic, context], dim=-1)
-        deterministic = self.recurrent(recurrent_input, state.deterministic)
+        return self.recurrent(recurrent_input, state.deterministic)
+
+    def prior(self, state: LatentState, context: Tensor) -> tuple[Tensor, Normal]:
+        deterministic = self.transition_hidden(state, context)
         return deterministic, diagonal_gaussian(self.prior_net(deterministic))
 
     def posterior(self, deterministic: Tensor, evidence: Tensor, context: Tensor) -> Normal:

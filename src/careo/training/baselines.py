@@ -11,6 +11,7 @@ from careo.data.real_batch import VisitBatcher
 class RunningScore:
     def __init__(self) -> None:
         self.n = 0
+        self.n_nonfinite = 0
         self.nll = 0.0
         self.n_error = 0
         self.abs_error = 0.0
@@ -35,8 +36,12 @@ class RunningScore:
         correct: bool | None = None,
         positive_score: float | None = None,
         positive_label: int | None = None,
+        failed: bool = False,
     ) -> None:
         self.n += 1
+        if failed:
+            self.n_nonfinite += 1
+            return
         self.nll += nll
         if abs_error is not None:
             self.n_error += 1
@@ -58,9 +63,11 @@ class RunningScore:
     def export(self) -> dict:
         if self.n == 0:
             return {"n": 0}
+        scored = self.n - self.n_nonfinite
         payload = {
             "n": self.n,
-            "nll": self.nll / self.n,
+            "n_nonfinite": self.n_nonfinite,
+            "nll": self.nll / scored if scored else None,
         }
         if self.n_error:
             payload["mae"] = self.abs_error / self.n_error
@@ -159,6 +166,7 @@ def fit_population(batcher: VisitBatcher) -> dict:
 
 
 def fit_conditional(batcher: VisitBatcher, minimum: int = 30) -> dict:
+    population_discrete = fit_population(batcher)["discrete"]
     train = np.flatnonzero(batcher.store.rows("train"))
     groups = _group_index(batcher, train)
     tables: dict[str, list[dict]] = {}
@@ -188,10 +196,13 @@ def fit_conditional(batcher: VisitBatcher, minimum: int = 30) -> dict:
                     batcher.store.levels[picked, column].astype(np.int64),
                     minlength=batcher.contract.classes_of(concept_id),
                 ).astype(np.float64)
-                if int(counts.sum()) < minimum:
-                    counts = np.ones_like(counts)
-                counts += 1.0
-                tables[concept_id].append({"probs": counts / counts.sum(), "n": int(counts.sum())})
+                observed_count = int(counts.sum())
+                if observed_count < minimum:
+                    probs = population_discrete[concept_id].copy()
+                else:
+                    counts += 1.0
+                    probs = counts / counts.sum()
+                tables[concept_id].append({"probs": probs, "n": observed_count})
     return tables
 
 
@@ -232,6 +243,7 @@ def score_gaussian(
 ) -> None:
     nll = gaussian_nll(mean, std, normalized)
     if not math.isfinite(nll):
+        bucket.add(nll=0.0, failed=True)
         return
     try:
         predicted = normalizer.inverse(concept_id, mean)
@@ -245,16 +257,24 @@ def score_gaussian(
         bucket.add(nll=nll, covered=covered)
 
 
-def score_discrete(bucket: RunningScore, probs: np.ndarray, level: int, *, binary_positive: bool) -> None:
+def score_discrete(
+    bucket: RunningScore,
+    probs: np.ndarray,
+    level: int,
+    *,
+    binary_positive: bool,
+    ordinal: bool = False,
+) -> None:
     probs = np.clip(probs, 1e-8, None)
     probs = probs / probs.sum()
     one_hot = np.zeros_like(probs)
     one_hot[level] = 1.0
     mode = int(np.argmax(probs))
+    point_error = abs(mode - level) if ordinal else None
     bucket.add(
         nll=float(-math.log(probs[level])),
-        abs_error=abs(mode - level),
-        sq_error=(mode - level) ** 2,
+        abs_error=point_error,
+        sq_error=None if point_error is None else point_error ** 2,
         brier=float(np.square(probs - one_hot).sum()),
         correct=mode == level,
         positive_score=(float(1.0 - probs[0]) if binary_positive else None),
@@ -361,11 +381,12 @@ def _auroc(labels: np.ndarray, scores: np.ndarray) -> float | None:
 def _auprc(labels: np.ndarray, scores: np.ndarray) -> float | None:
     if labels.sum() == 0 or labels.sum() == labels.size:
         return None
-    order = np.argsort(-scores)
+    order = np.argsort(-scores, kind="mergesort")
     truth = labels[order].astype(np.float64)
-    hits = np.cumsum(truth)
-    total = np.arange(1, truth.size + 1)
-    precision = hits / total
-    recall = hits / hits[-1]
-    recall_steps = np.diff(np.concatenate([[0.0], recall]))
-    return float(np.sum(recall_steps * precision))
+    ranked = scores[order]
+    distinct = np.flatnonzero(np.diff(ranked))
+    thresholds = np.concatenate([distinct, [truth.size - 1]])
+    hits = np.cumsum(truth)[thresholds]
+    precision = hits / (thresholds + 1)
+    recall = np.concatenate([[0.0], hits / hits[-1]])
+    return float(np.sum(np.diff(recall) * precision))

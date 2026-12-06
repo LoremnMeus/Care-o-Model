@@ -129,8 +129,46 @@ class PatientWorldModel(nn.Module):
         action_time: Tensor,
         latent: str = "mean",
     ) -> PatientPrediction:
+        if getattr(self, "concept_head", None) is not None:
+            raise RuntimeError("概念条件化模型的医学查询使用 query_observation()。固定预测头没有经过真实数据训练。")
         action_emb = self.representation.action(action_type, action_target, action_time)
         return self.predict_observation(state, action_emb, action_time, latent=latent)
+
+    def query_observation(self, batch: dict[str, Tensor]) -> dict[str, Tensor]:
+        state = self.initial_state(batch)
+        return self.decode_observation(state, batch["query_concept"], batch["query_time"])
+
+    def decode_observation(self, state: LatentState, concept: Tensor, time_delta: Tensor) -> dict[str, Tensor]:
+        if getattr(self, "concept_head", None) is None:
+            raise RuntimeError("当前患者模型没有概念条件化预测头。")
+        batch, queries = concept.shape
+        expanded = state.expand_queries(queries)
+        flat_concept = concept.reshape(batch * queries)
+        embedding = self.representation.numeric.concept(flat_concept)
+        prediction = self.concept_head.predict(
+            expanded.deterministic,
+            expanded.stochastic,
+            embedding,
+            time_delta.reshape(batch * queries),
+            flat_concept,
+        )
+        return {key: value.reshape(batch, queries, *value.shape[1:]) for key, value in prediction.items()}
+
+    def concept_nll(self, batch: dict[str, Tensor]) -> Tensor:
+        state = self.initial_state(batch)
+        batch_size, queries = batch["query_concept"].shape
+        expanded = state.expand_queries(queries)
+        concept = batch["query_concept"].reshape(batch_size * queries)
+        embedding = self.representation.numeric.concept(concept)
+        return self.concept_head.nll(
+            expanded.deterministic,
+            expanded.stochastic,
+            embedding,
+            batch["query_time"].reshape(batch_size * queries),
+            concept,
+            batch["query_target"].reshape(batch_size * queries),
+            batch["query_mask"].reshape(batch_size * queries),
+        )
 
     def decode(self, h_bar: Tensor, z: Tensor, action_emb: Tensor) -> ObservationDistribution:
         features = self.feature_proj(torch.cat([h_bar, z, action_emb], dim=-1))
@@ -143,12 +181,13 @@ class PatientWorldModel(nn.Module):
         obs_emb: Tensor,
         time_horizon: Tensor,
     ) -> LatentState:
-        prediction = self.predict_observation(
-            state, action_emb, time_horizon, latent="sample"
+        context = self.context_proj(
+            torch.cat([action_emb, time_horizon.to(dtype=action_emb.dtype).unsqueeze(-1)], dim=-1)
         )
-        posterior = self.rssm.posterior(prediction.h_bar, obs_emb, prediction.context)
+        deterministic = self.rssm.transition_hidden(state, context)
+        posterior = self.rssm.posterior(deterministic, obs_emb, context)
         stochastic = posterior.rsample() if self.training else posterior.mean
-        return LatentState(prediction.h_bar, stochastic)
+        return LatentState(deterministic, stochastic)
 
     def simulate_update(
         self,

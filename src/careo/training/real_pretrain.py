@@ -75,47 +75,16 @@ def build_real_model(model_cfg: dict[str, Any], contract: TargetContract) -> Pat
 
 
 def attach_concept_head(model: PatientWorldModel, contract: TargetContract, model_cfg: dict[str, Any]) -> ConceptObservationHead:
-    representation = model_cfg["representation"]
-    patient = model_cfg["patient_world"]
-    ordinal_cuts = [
-        contract.classes_of(concept_id) - 1
-        for concept_id in contract.target_ids
-        if contract.family_of(concept_id) == "ordinal"
-    ]
-    categories = [
-        contract.classes_of(concept_id)
-        for concept_id in contract.target_ids
-        if contract.family_of(concept_id) == "categorical"
-    ]
-    head = ConceptObservationHead(
-        hidden_dim=patient["hidden_dim"],
-        latent_dim=patient["latent_dim"],
-        concept_dim=representation["evidence_dim"],
-        num_concepts=representation["num_concepts"],
-        max_ordinal_cuts=max(ordinal_cuts, default=1),
-        max_categories=max(categories, default=2),
-    )
-    head.load_contract(contract.family, contract.n_classes, contract.input_index)
+    from careo.models.heads.concept_observation import build_concept_head
+
+    head = build_concept_head(contract, model_cfg)
     model.concept_head = head
     return head
 
 
 def concept_nll(model: PatientWorldModel, batch: dict[str, Tensor]) -> Tensor:
     """可见证据进入患者状态后，只对被遮住的医学概念计算分布损失。"""
-    state = model.initial_state(batch)
-    batch_size, queries = batch["query_concept"].shape
-    expanded = state.expand_queries(queries)
-    concept = batch["query_concept"].reshape(batch_size * queries)
-    embedding = model.representation.numeric.concept(concept)
-    return model.concept_head.nll(
-        expanded.deterministic,
-        expanded.stochastic,
-        embedding,
-        batch["query_time"].reshape(batch_size * queries),
-        concept,
-        batch["query_target"].reshape(batch_size * queries),
-        batch["query_mask"].reshape(batch_size * queries),
-    )
+    return model.concept_nll(batch)
 
 
 def trainable_parameters(model: nn.Module) -> list[nn.Parameter]:
@@ -178,7 +147,10 @@ def train_epoch(
             device,
         )
         optimizer.zero_grad(set_to_none=True)
-        loss = concept_nll(model, batch)
+        precision = str(training.get("precision", "fp32"))
+        amp = device.type == "cuda" and precision == "bf16"
+        with torch.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=amp):
+            loss = concept_nll(model, batch)
         if not torch.isfinite(loss):
             raise RuntimeError("训练损失出现非有限值")
         loss.backward()

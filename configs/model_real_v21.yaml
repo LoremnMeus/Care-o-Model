@@ -26,6 +26,7 @@ model:
     num_dispositions: 16
     num_reasons: 16
   observation:
+    head_type: concept_conditioned
     num_continuous: 48
     num_binary: 12
     num_ordinal: 4

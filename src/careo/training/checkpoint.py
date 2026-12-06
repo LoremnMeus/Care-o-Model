@@ -19,6 +19,7 @@ def save_checkpoint(
     patient_optimizer: Optimizer | None = None,
     clinical_optimizer: Optimizer | None = None,
     clinic_rng: np.random.Generator | None = None,
+    extra: dict[str, Any] | None = None,
 ) -> None:
     file_path = Path(path)
     file_path.parent.mkdir(parents=True, exist_ok=True)
@@ -35,6 +36,10 @@ def save_checkpoint(
         payload["clinical_optimizer"] = clinical_optimizer.state_dict()
     if clinic_rng is not None:
         payload["clinic_rng"] = clinic_rng.bit_generator.state
+    if extra:
+        payload["extra"] = extra
+    if torch.cuda.is_available():
+        payload["cuda_rng"] = torch.cuda.get_rng_state_all()
     torch.save(payload, file_path)
 
 
@@ -63,4 +68,6 @@ def load_checkpoint(
         np.random.set_state(payload["numpy_rng"])
     if clinic_rng is not None and "clinic_rng" in payload:
         clinic_rng.bit_generator.state = payload["clinic_rng"]
+    if restore_rng and payload.get("cuda_rng") and torch.cuda.is_available():
+        torch.cuda.set_rng_state_all(payload["cuda_rng"])
     return payload

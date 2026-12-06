@@ -117,7 +117,44 @@ class ConceptObservationHead(nn.Module):
         return out
 
 
+def build_concept_head(contract, model_cfg: dict) -> ConceptObservationHead:
+    representation = model_cfg["representation"]
+    patient = model_cfg["patient_world"]
+    ordinal_cuts = [
+        contract.classes_of(concept_id) - 1
+        for concept_id in contract.target_ids
+        if contract.family_of(concept_id) == "ordinal"
+    ]
+    categories = [
+        contract.classes_of(concept_id)
+        for concept_id in contract.target_ids
+        if contract.family_of(concept_id) == "categorical"
+    ]
+    head = ConceptObservationHead(
+        hidden_dim=patient["hidden_dim"],
+        latent_dim=patient["latent_dim"],
+        concept_dim=representation["evidence_dim"],
+        num_concepts=representation["num_concepts"],
+        max_ordinal_cuts=max(ordinal_cuts, default=1),
+        max_categories=max(categories, default=2),
+    )
+    head.load_contract(contract.family, contract.n_classes, contract.input_index)
+    return head
+
+
+def monotone_ordinal_logits(raw: Tensor) -> Tensor:
+    """把自由参数变成递减的累积阈值。当前训练权重仍使用独立阈值。"""
+    first = raw[..., :1]
+    if raw.shape[-1] == 1:
+        return first
+    decrement = torch.nn.functional.softplus(raw[..., 1:]).cumsum(dim=-1)
+    return torch.cat([first, first - decrement], dim=-1)
+
+
 def _gaussian_elements(mean: Tensor, log_std: Tensor, target: Tensor) -> Tensor:
+    mean = mean.float()
+    log_std = log_std.float()
+    target = target.float()
     log_std = log_std.clamp(-5.0, 2.0)
     inv_var = torch.exp(-2.0 * log_std)
     return 0.5 * (math.log(2.0 * math.pi) + 2.0 * log_std + (target - mean).square() * inv_var)

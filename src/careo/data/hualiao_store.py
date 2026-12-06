@@ -29,12 +29,19 @@ def load_hualiao_store(root: Path, registry: ConceptRegistry) -> VisitStore:
     """只读打开病例档案。缓存写在 cache/，不改 canonical parquet。"""
     root = Path(root)
     cache = root / "cache" / CACHE_NAME
+    fingerprint = _source_fingerprint(root, registry)
+    record = cache.with_name(cache.stem + ".fingerprint")
     if cache.exists():
         cached = _read_cache(cache)
-        if cached.concept_ids == tuple(registry.ids):
+        recorded = record.read_text(encoding="utf-8").strip() if record.exists() else ""
+        same_concepts = cached.concept_ids == tuple(registry.ids)
+        if same_concepts and (not recorded or recorded == fingerprint):
+            if not recorded:
+                record.write_text(fingerprint + "\n", encoding="utf-8")
             return cached
     store = _read_parquet(root, registry)
     _write_cache(store, cache)
+    record.write_text(fingerprint + "\n", encoding="utf-8")
     return store
 
 
@@ -115,6 +122,22 @@ def _read_parquet(root: Path, registry: ConceptRegistry) -> VisitStore:
         levels=levels,
         observed=observed,
     )
+
+
+def _source_fingerprint(root: Path, registry: ConceptRegistry) -> str:
+    import hashlib
+
+    lines = [",".join(registry.ids)]
+    canonical = root / "canonical" / "hualiao"
+    for name in ("patients.parquet", "encounters.parquet", "observations.parquet"):
+        file = canonical / name
+        stat = file.stat()
+        lines.append(f"{name}:{stat.st_size}:{stat.st_mtime_ns}")
+    splits = root / "splits" / "hualiao_patients.parquet"
+    if splits.exists():
+        stat = splits.stat()
+        lines.append(f"splits:{stat.st_size}:{stat.st_mtime_ns}")
+    return hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest()
 
 
 def _level_token(value: object, mapping: dict[str, int]) -> int:

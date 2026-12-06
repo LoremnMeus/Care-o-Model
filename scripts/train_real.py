@@ -30,6 +30,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="华疗同期遮盖证据预训练")
     parser.add_argument("--config", default="configs/training/real_masked_v1.yaml")
     parser.add_argument("--stage", choices=("smoke", "overfit", "full", "all"), default="all")
+    parser.add_argument("--resume", default="")
+    parser.add_argument("--device", default="")
     args = parser.parse_args()
     payload = load_yaml(ROOT / args.config)
     model_cfg = load_yaml(ROOT / payload["model_config"])["model"]
@@ -40,6 +42,7 @@ def main() -> None:
     prepared = prepare_real_data(payload["data_root"])
     assert_model_capacity(model_cfg, prepared["spec"], prepared["contract"])
     batcher = prepared["batcher"]
+    batcher.layout = str(training.get("layout", "compact"))
     rows = _eligible_rows(batcher, "train")
     print(
         f"visits train/calib/test "
@@ -49,8 +52,11 @@ def main() -> None:
         f"eligible {len(rows)} targets {len(prepared['contract'].target_ids)}",
         flush=True,
     )
+    if args.device:
+        training["device"] = args.device
     device = torch.device(training["device"])
-    history_path = ROOT / "runs" / "real_masked_v1" / "history.json"
+    output_dir = ROOT / training.get("output_dir", "runs/real_masked_v1")
+    history_path = output_dir / "history.json"
     history_path.parent.mkdir(parents=True, exist_ok=True)
     history = json.loads(history_path.read_text(encoding="utf-8")) if history_path.exists() else {}
     history["eligible_train_visits"] = int(len(rows))
@@ -60,7 +66,7 @@ def main() -> None:
     if args.stage in {"overfit", "all"}:
         history["overfit"] = _overfit(model_cfg, prepared["contract"], batcher, rows, training, device)
     if args.stage in {"full", "all"}:
-        checkpoint = ROOT / training["checkpoint"]
+        checkpoint = output_dir / "last.pt"
 
         def _remember(losses: list[float]) -> None:
             history["full"] = {"epoch_losses": losses, "checkpoint": str(checkpoint)}
@@ -74,6 +80,7 @@ def main() -> None:
             device,
             checkpoint,
             on_epoch=_remember,
+            resume=Path(args.resume) if args.resume else None,
         )
     history_path.write_text(json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"history {history_path}", flush=True)
@@ -153,7 +160,7 @@ def _overfit(model_cfg, contract, batcher, rows, training, device) -> dict:
     return {"visits": int(len(chosen)), "losses": history, "first": history[0], "last": history[-1]}
 
 
-def _full(model_cfg, prepared, rows, training, device, checkpoint: Path, on_epoch=None) -> dict:
+def _full(model_cfg, prepared, rows, training, device, checkpoint: Path, on_epoch=None, resume: Path | None = None) -> dict:
     model = build_real_model(model_cfg, prepared["contract"]).to(device)
     optimizer = AdamW(
         trainable_parameters(model),
@@ -167,8 +174,18 @@ def _full(model_cfg, prepared, rows, training, device, checkpoint: Path, on_epoc
         encoding="utf-8",
     )
     rng = np.random.default_rng(int(training["seed"]))
+    start_epoch = 1
+    if resume is not None:
+        payload = load_checkpoint(resume, model, optimizer, clinic_rng=rng, restore_rng=True)
+        start_epoch = int(payload.get("step", 0)) + 1
+        print(f"resume from epoch {start_epoch - 1}", flush=True)
     epoch_losses = []
-    for epoch in range(1, int(training["epochs"]) + 1):
+    best_calib = None
+    manifest = {
+        "concept_ids": list(prepared["contract"].input_index),
+        "normalizer": prepared["normalizer"].to_dict(),
+    }
+    for epoch in range(start_epoch, int(training["epochs"]) + 1):
         started = time.perf_counter()
         average = train_epoch(
             model,
@@ -181,15 +198,54 @@ def _full(model_cfg, prepared, rows, training, device, checkpoint: Path, on_epoc
             epoch,
         )
         epoch_losses.append(average)
-        save_checkpoint(checkpoint, model, epoch, {"stage": "real_masked_v1", "epoch": epoch}, optimizer)
+        calib_loss = _calib_nll(model, prepared["batcher"], training, device)
+        save_checkpoint(
+            checkpoint,
+            model,
+            epoch,
+            {"stage": "real_masked_v1", "epoch": epoch, "calib_nll": calib_loss},
+            optimizer,
+            clinic_rng=rng,
+            extra=manifest,
+        )
+        if best_calib is None or calib_loss <= best_calib:
+            best_calib = calib_loss
+            save_checkpoint(
+                checkpoint.with_name("best.pt"),
+                model,
+                epoch,
+                {"stage": "real_masked_v1", "epoch": epoch, "calib_nll": calib_loss},
+                extra=manifest,
+            )
+            print(f"epoch {epoch} selected calib_nll {calib_loss:.4f}", flush=True)
         if on_epoch is not None:
             on_epoch(list(epoch_losses))
         print(
-            f"epoch {epoch} mean_loss {average:.4f} seconds {time.perf_counter() - started:.1f}",
+            f"epoch {epoch} mean_loss {average:.4f} calib_nll {calib_loss:.4f} "
+            f"seconds {time.perf_counter() - started:.1f}",
             flush=True,
         )
         _check_restore(model, model_cfg, prepared["contract"], checkpoint, prepared["batcher"], rows, training, device)
     return {"epoch_losses": epoch_losses, "checkpoint": str(checkpoint)}
+
+
+def _calib_nll(model, batcher, training: dict, device: torch.device) -> float:
+    """用固定的校准访视和固定遮盖种子比较 checkpoint。不读取测试集。"""
+    rows = _eligible_rows(batcher, "calib")
+    rng = np.random.default_rng(int(training["seed"]) + 101)
+    was_training = model.training
+    model.eval()
+    total = 0.0
+    seen = 0
+    batch_size = int(training["batch_size"])
+    with torch.no_grad():
+        for start in range(0, len(rows), batch_size):
+            chosen = rows[start : start + batch_size]
+            loss = concept_nll(model, move_batch(_sample(batcher, chosen, training, rng), device))
+            total += float(loss.detach()) * len(chosen)
+            seen += len(chosen)
+    model.train(was_training)
+    return total / max(seen, 1)
 
 
 def _check_restore(model, model_cfg, contract, checkpoint, batcher, rows, training, device) -> None:

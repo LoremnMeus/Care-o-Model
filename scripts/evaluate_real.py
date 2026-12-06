@@ -38,7 +38,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="华疗同期预测评估")
     parser.add_argument("--config", default="configs/training/real_masked_v1.yaml")
     parser.add_argument("--checkpoint", default="")
+    parser.add_argument("--all-visits", action="store_true")
+    parser.add_argument("--all-targets", action="store_true")
+    parser.add_argument("--paired", action="store_true")
+    parser.add_argument("--output", default="")
     args = parser.parse_args()
+    torch.manual_seed(int(load_yaml(ROOT / args.config)["training"]["seed"]))
     payload = load_yaml(ROOT / args.config)
     model_cfg = load_yaml(ROOT / payload["model_config"])["model"]
     training = payload["training"]
@@ -59,6 +64,7 @@ def main() -> None:
         prepared["spec"],
     )
     batcher = prepared["batcher"]
+    batcher.layout = str(training.get("layout", "compact"))
     lookups = _lookups(prepared["contract"], len(batcher.ids))
     print("training tabular baseline", flush=True)
     tabular = _train_tabular(batcher, training, evaluation, lookups)
@@ -67,7 +73,9 @@ def main() -> None:
     model = build_real_model(model_cfg, prepared["contract"])
     load_checkpoint(checkpoint, model, restore_rng=False)
     model.eval()
-    rows = _eval_rows(batcher, int(evaluation["test_visits"]), int(evaluation["seed"]))
+    visit_limit = 0 if args.all_visits else int(evaluation["test_visits"])
+    rows = _eval_rows(batcher, visit_limit, int(evaluation["seed"]))
+    query_limit = 0 if args.all_targets else int(training["queries"])
     print(f"eval visits {len(rows)}", flush=True)
     buckets = {
         name: {task: {concept_id: RunningScore() for concept_id in prepared["contract"].target_ids} for task in TASKS}
@@ -82,7 +90,7 @@ def main() -> None:
                 chosen,
                 rng,
                 task_weights=training["tasks"],
-                queries=int(training["queries"]),
+                queries=query_limit,
                 hide_ratio_min=float(training["hide_ratio_min"]),
                 hide_ratio_max=float(training["hide_ratio_max"]),
                 fixed_tasks=[task] * len(chosen),
@@ -93,7 +101,11 @@ def main() -> None:
             _score_batch(batcher, task, batch, pwm, table, population, conditional, buckets)
             print(f"scored {task} {start + len(chosen)}/{len(rows)}", flush=True)
     report = _report(prepared, buckets, rows)
-    destination = ROOT / "docs" / "conversion" / "hualiao_v2_1_metrics.json"
+    if args.paired:
+        report["paired_evidence"] = _paired(
+            model, tabular, batcher, population, conditional, rows
+        )
+    destination = Path(args.output) if args.output else ROOT / "docs" / "conversion" / "hualiao_v2_1_1_metrics.json"
     destination.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"metrics {destination}", flush=True)
 
@@ -177,27 +189,30 @@ def _eval_rows(batcher, limit: int, seed: int) -> np.ndarray:
     rows = np.flatnonzero(batcher.store.rows("test") & batcher.eligible["random"])
     rng = np.random.default_rng(seed)
     rng.shuffle(rows)
+    if limit <= 0:
+        return rows
     return rows[:limit]
 
 
 def _predict_pwm(model: PatientWorldModel, batch: dict) -> dict[str, torch.Tensor]:
-    payload = {key: value for key, value in batch.items() if key != "row_index"}
-    state = model.initial_state(payload)
-    batch_size, queries = batch["query_concept"].shape
-    expanded = state.expand_queries(queries)
-    concept = batch["query_concept"].reshape(batch_size * queries)
-    embedding = model.representation.numeric.concept(concept)
-    prediction = model.concept_head.predict(
-        expanded.deterministic,
-        expanded.stochastic,
-        embedding,
-        batch["query_time"].reshape(batch_size * queries),
-        concept,
-    )
-    return {
-        key: value.reshape(batch_size, queries, *value.shape[1:]).cpu()
-        for key, value in prediction.items()
+    payload = {
+        key: batch[key]
+        for key in (
+            "token_concept",
+            "token_value",
+            "token_unit",
+            "token_time",
+            "token_status",
+            "token_provenance",
+            "token_defined",
+            "token_mask",
+            "patient_visible",
+            "query_concept",
+            "query_time",
+        )
+        if key in batch
     }
+    return {key: value.detach().cpu() for key, value in model.query_observation(payload).items()}
 
 
 def _score_batch(batcher, task, batch, pwm, table, population, conditional, buckets) -> None:
@@ -285,7 +300,13 @@ def _gauss(buckets, model, task, concept_id, mean, std, normalized, raw, normali
 
 
 def _disc(buckets, model, task, concept_id, probs, level, binary) -> None:
-    score_discrete(buckets[model][task][concept_id], np.asarray(probs, dtype=np.float64), level, binary_positive=binary)
+    score_discrete(
+        buckets[model][task][concept_id],
+        np.asarray(probs, dtype=np.float64),
+        level,
+        binary_positive=binary,
+        ordinal=not binary,
+    )
 
 
 def _conditional_gaussian(conditional, concept_id: str, group: int) -> tuple[float, float]:
@@ -353,13 +374,96 @@ def _weighted_nll(by_concept: dict, chosen: set | list | None = None) -> dict:
     numerator = 0.0
     denominator = 0
     for item in names.values():
-        if not item.get("n"):
+        if not item.get("n") or item.get("nll") is None:
             continue
-        numerator += item["nll"] * item["n"]
-        denominator += item["n"]
+        weight = item["n"] - item.get("n_nonfinite", 0)
+        numerator += item["nll"] * weight
+        denominator += weight
     if not denominator:
         return {"n": 0}
     return {"n": denominator, "nll": numerator / denominator}
+
+
+def _paired(model, tabular, batcher, population, conditional, rows: np.ndarray) -> dict:
+    """固定扩展和专项目标，只在基础信息和常规检验两种可见证据之间切换。"""
+    buckets = {
+        name: {
+            task: {concept_id: RunningScore() for concept_id in batcher.contract.target_ids}
+            for task in ("community_basic", "community_plus_routine")
+        }
+        for name in MODELS
+    }
+    per_patient: dict[str, list[float]] = {}
+    chunk = 64
+    width = len(batcher.ids)
+    for start in range(0, len(rows), chunk):
+        chosen = rows[start : start + chunk]
+        basic, plus = batcher.paired_resource_batch(chosen)
+        if not bool(basic["query_mask"].any()):
+            continue
+        with torch.no_grad():
+            pwm_basic = _predict_pwm(model, basic)
+            pwm_plus = _predict_pwm(model, plus)
+            table_basic = tabular(visible_matrix(basic, width))
+            table_plus = tabular(visible_matrix(plus, width))
+        _score_batch(batcher, "community_basic", basic, pwm_basic, table_basic, population, conditional, buckets)
+        _score_batch(batcher, "community_plus_routine", plus, pwm_plus, table_plus, population, conditional, buckets)
+        _collect_patient_delta(batcher, basic, plus, pwm_basic, pwm_plus, per_patient)
+        print(f"paired {min(start + chunk, len(rows))}/{len(rows)}", flush=True)
+    exported = {
+        model: {
+            task: {concept_id: buckets[model][task][concept_id].export() for concept_id in batcher.contract.target_ids}
+            for task in ("community_basic", "community_plus_routine")
+        }
+        for model in ("tabular", "careo_pwm")
+    }
+    return {"by_concept": exported, "patient_bootstrap": _bootstrap_patients(per_patient)}
+
+
+def _collect_patient_delta(batcher, basic, plus, pwm_basic, pwm_plus, per_patient: dict[str, list[float]]) -> None:
+    mask = basic["query_mask"].numpy() & plus["query_mask"].numpy()
+    concepts = basic["query_concept"].numpy()
+    targets = basic["query_target"].numpy()
+    rows = basic["row_index"].numpy()
+    basic_mean = pwm_basic["gaussian_mean"].numpy()
+    plus_mean = pwm_plus["gaussian_mean"].numpy()
+    basic_log_std = pwm_basic["gaussian_log_std"].numpy()
+    plus_log_std = pwm_plus["gaussian_log_std"].numpy()
+    from careo.training.baselines import gaussian_nll
+
+    for row_pos, row in enumerate(rows):
+        total = 0.0
+        count = 0
+        for query in range(mask.shape[1]):
+            if not mask[row_pos, query]:
+                continue
+            concept_id = batcher.ids[int(concepts[row_pos, query])]
+            if batcher.contract.family_of(concept_id) != "gaussian":
+                continue
+            target = float(targets[row_pos, query])
+            total += gaussian_nll(float(basic_mean[row_pos, query]), float(np.exp(basic_log_std[row_pos, query])), target)
+            total -= gaussian_nll(float(plus_mean[row_pos, query]), float(np.exp(plus_log_std[row_pos, query])), target)
+            count += 1
+        if count:
+            patient = str(batcher.store.patient_ids[int(row)])
+            per_patient.setdefault(patient, []).append(total / count)
+
+
+def _bootstrap_patients(per_patient: dict[str, list[float]], draws: int = 1000) -> dict:
+    if not per_patient:
+        return {"n_patients": 0}
+    values = np.array([float(np.mean(items)) for items in per_patient.values()], dtype=np.float64)
+    rng = np.random.default_rng(20261206)
+    means = np.empty(draws, dtype=np.float64)
+    for index in range(draws):
+        means[index] = rng.choice(values, size=values.size, replace=True).mean()
+    means.sort()
+    return {
+        "n_patients": int(values.size),
+        "mean_nll_drop": float(values.mean()),
+        "ci95_low": float(means[int(0.025 * (draws - 1))]),
+        "ci95_high": float(means[int(0.975 * (draws - 1))]),
+    }
 
 
 if __name__ == "__main__":
