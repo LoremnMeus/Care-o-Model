@@ -1,0 +1,26 @@
+# 训练时的数值变换。参数只从 train 访视拟合，不写回病例档案。
+# 单位仍是转换报告里的推断单位，不是实验室手册上的确认值。
+unit_status: inferred
+default: zscore
+transforms:
+  triglycerides: log1p_zscore
+  hs_crp: log1p_zscore
+  alt: log_zscore
+  ast: log_zscore
+  ggt: log_zscore
+  tsh: log_zscore
+pinned_visible:
+  - age_years
+  - sex
+excluded_targets:
+  - age_years
+  - sex
+  - body_mass_index
+anthropometry_group:
+  - height
+  - body_weight
+  - body_mass_index
+thyroid_concepts:
+  - tsh
+  - free_t3
+  - free_t4

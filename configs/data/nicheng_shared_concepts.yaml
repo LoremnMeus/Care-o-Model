@@ -1,0 +1,46 @@
+# 泥城与华疗共用概念的列名草案。这里只记录目录盘点里能对上数量级的列，不执行转换。
+# 白蛋白有 g/L 与 g/dL 两列，胆红素列几乎为空，肌酐样例明显低于华疗，这些不映射。
+status: draft
+source: nicheng_baseline_and_2016_followup
+mappings:
+  age_years:
+    baseline: [年龄]
+    note: 基线年龄是岁
+  fasting_blood_glucose:
+    baseline: [血糖]
+    followup_2016: [血糖]
+    note: 样例 5–12，按 mmol/L 候选
+  glycated_hemoglobin:
+    baseline: [糖化血红蛋白]
+    note: 样例 5.5–8.7，按百分数候选。糖化白蛋白和糖化血清白蛋白不是这个概念
+  hdl_cholesterol:
+    baseline: [高密度脂蛋白]
+  ldl_cholesterol:
+    baseline: [低密度脂蛋白]
+  alt:
+    baseline: [谷丙转氨酶]
+  ast:
+    baseline: [谷草转氨酶]
+  alkaline_phosphatase:
+    baseline: [碱性磷酸酶]
+  urea_nitrogen:
+    baseline: [尿素]
+    note: 列名是尿素不是尿素氮，数值约 3–5，可能与华疗尿素氮同量纲，使用前要核对
+  uric_acid:
+    baseline: [尿酸]
+  tsh:
+    baseline: [促甲状腺激素]
+    note: 另有促甲状腺激素_1，覆盖极低，含删失符号，不要并进同一列而不做解析
+  height:
+    followup_2016: [身高_整合]
+    note: 基线列名未在这份草案里确认
+  body_weight:
+    followup_2016: [体重整合]
+  body_mass_index:
+    followup_2016: [体重指数_体脂仪]
+unmapped_until_unit_check:
+  - 白蛋白
+  - 白蛋白1
+  - 肌酐
+  - 胆红素
+  - 胆红素_1

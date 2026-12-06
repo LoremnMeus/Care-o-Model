@@ -2,7 +2,7 @@
 
 Care-o 的动作条件化双潜在状态世界模型内核。Qwen2.5 只作为可冻结的语义骨干；患者世界模型（P-WM）和临床过程世界模型（C-WM）用独立的高斯 RSSM 学习潜在状态。核心预测由神经网络前向完成。
 
-第一阶段用已知隐藏因素的合成患者验收学习机制。UKB 和真实医患对话不在这一阶段接入。V2.0 只把华疗体检的数值列做成患者档案，说明在 `docs/conversion/hualiao_v2.md`，尚未进入训练。
+第一阶段用已知隐藏因素的合成患者验收学习机制。V2.0 把华疗体检数值列做成患者档案，说明在 `docs/conversion/hualiao_v2.md`。V2.1 用这 43 个概念做同期遮盖预训练，配置在 `configs/training/real_masked_v1.yaml`，说明在 `docs/conversion/hualiao_v2_1.md`。这一轮不加载 Qwen，也不训练临床过程世界模型。
 
 ## 环境
 
@@ -30,3 +30,10 @@ D:\Apps\Miniconda\envs\llm\python.exe scripts\evaluate.py --checkpoint runs\synt
 ```
 
 M1 与 M3 共用 trajectory schema、编码器和预测头。差别在 `dual_world.py` 与 `unified_world.py`。
+
+真实华疗访视的同期预训练：
+
+```powershell
+D:\Apps\Miniconda\envs\llm\python.exe scripts\train_real.py --stage all
+D:\Apps\Miniconda\envs\llm\python.exe scripts\evaluate_real.py
+```
