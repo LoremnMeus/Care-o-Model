@@ -8,6 +8,7 @@ import numpy as np
 from careo.data.concepts import ConceptRegistry
 
 CACHE_NAME = "hualiao_visits_v21.npz"
+CACHE_SCHEMA = "hualiao_visits_v22"
 
 
 @dataclass
@@ -31,13 +32,10 @@ def load_hualiao_store(root: Path, registry: ConceptRegistry) -> VisitStore:
     cache = root / "cache" / CACHE_NAME
     fingerprint = _source_fingerprint(root, registry)
     record = cache.with_name(cache.stem + ".fingerprint")
-    if cache.exists():
+    if cache.exists() and record.exists():
         cached = _read_cache(cache)
-        recorded = record.read_text(encoding="utf-8").strip() if record.exists() else ""
-        same_concepts = cached.concept_ids == tuple(registry.ids)
-        if same_concepts and (not recorded or recorded == fingerprint):
-            if not recorded:
-                record.write_text(fingerprint + "\n", encoding="utf-8")
+        recorded = record.read_text(encoding="utf-8").strip()
+        if _cache_matches(recorded, fingerprint, cached.concept_ids, tuple(registry.ids)):
             return cached
     store = _read_parquet(root, registry)
     _write_cache(store, cache)
@@ -124,10 +122,32 @@ def _read_parquet(root: Path, registry: ConceptRegistry) -> VisitStore:
     )
 
 
+def _cache_matches(recorded: str, fingerprint: str, cached_ids: tuple[str, ...], registry_ids: tuple[str, ...]) -> bool:
+    return bool(recorded) and recorded == fingerprint and cached_ids == registry_ids
+
+
+def _concept_definition_lines(registry: ConceptRegistry) -> list[str]:
+    lines = [f"schema:{CACHE_SCHEMA}"]
+    for concept in registry.concepts:
+        lines.append(
+            "|".join(
+                [
+                    concept.id,
+                    concept.value_type,
+                    concept.canonical_unit or "",
+                    concept.parser,
+                    concept.resource,
+                    ",".join(concept.levels),
+                ]
+            )
+        )
+    return lines
+
+
 def _source_fingerprint(root: Path, registry: ConceptRegistry) -> str:
     import hashlib
 
-    lines = [",".join(registry.ids)]
+    lines = _concept_definition_lines(registry)
     canonical = root / "canonical" / "hualiao"
     for name in ("patients.parquet", "encounters.parquet", "observations.parquet"):
         file = canonical / name

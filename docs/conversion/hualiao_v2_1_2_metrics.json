@@ -1,0 +1,5240 @@
+{
+  "split_encounters": {
+    "train": 158884,
+    "calib": 19594,
+    "test": 19939
+  },
+  "split_patients": {
+    "train": 75680,
+    "calib": 9460,
+    "test": 9460
+  },
+  "eval_visits": 19313,
+  "target_ids": [
+    "height",
+    "body_weight",
+    "waist_circumference",
+    "hip_circumference",
+    "systolic_blood_pressure",
+    "diastolic_blood_pressure",
+    "heart_rate",
+    "fasting_blood_glucose",
+    "glycated_hemoglobin",
+    "total_cholesterol",
+    "triglycerides",
+    "hdl_cholesterol",
+    "ldl_cholesterol",
+    "creatinine",
+    "urea_nitrogen",
+    "uric_acid",
+    "alt",
+    "ast",
+    "ggt",
+    "alkaline_phosphatase",
+    "albumin",
+    "total_bilirubin",
+    "urine_protein",
+    "urine_glucose",
+    "urine_ketone",
+    "urine_specific_gravity",
+    "urine_occult_blood",
+    "urine_leukocyte",
+    "urine_ph",
+    "tsh",
+    "free_t3",
+    "free_t4",
+    "hbsag",
+    "hbsab",
+    "hbeag",
+    "hbeab",
+    "hbcab",
+    "hs_crp",
+    "intraocular_pressure_left",
+    "intraocular_pressure_right"
+  ],
+  "normalizer": {
+    "transforms": {
+      "age_years": "zscore",
+      "height": "zscore",
+      "body_weight": "zscore",
+      "waist_circumference": "zscore",
+      "hip_circumference": "zscore",
+      "body_mass_index": "zscore",
+      "systolic_blood_pressure": "zscore",
+      "diastolic_blood_pressure": "zscore",
+      "heart_rate": "zscore",
+      "fasting_blood_glucose": "zscore",
+      "glycated_hemoglobin": "zscore",
+      "total_cholesterol": "zscore",
+      "triglycerides": "log1p_zscore",
+      "hdl_cholesterol": "zscore",
+      "ldl_cholesterol": "zscore",
+      "creatinine": "zscore",
+      "urea_nitrogen": "zscore",
+      "uric_acid": "zscore",
+      "alt": "log_zscore",
+      "ast": "log_zscore",
+      "ggt": "log_zscore",
+      "alkaline_phosphatase": "zscore",
+      "albumin": "zscore",
+      "total_bilirubin": "zscore",
+      "urine_specific_gravity": "zscore",
+      "urine_ph": "zscore",
+      "tsh": "log_zscore",
+      "free_t3": "zscore",
+      "free_t4": "zscore",
+      "hs_crp": "log1p_zscore",
+      "intraocular_pressure_left": "zscore",
+      "intraocular_pressure_right": "zscore"
+    },
+    "mu": {
+      "age_years": 47.03939437866211,
+      "height": 167.44692993164062,
+      "body_weight": 68.94284057617188,
+      "waist_circumference": 82.80286407470703,
+      "hip_circumference": 94.78028106689453,
+      "body_mass_index": 24.46420669555664,
+      "systolic_blood_pressure": 122.06404876708984,
+      "diastolic_blood_pressure": 73.58634185791016,
+      "heart_rate": 77.22517395019531,
+      "fasting_blood_glucose": 5.584448337554932,
+      "glycated_hemoglobin": 5.653483867645264,
+      "total_cholesterol": 5.003702640533447,
+      "triglycerides": 0.9015747308731079,
+      "hdl_cholesterol": 1.3573346138000488,
+      "ldl_cholesterol": 3.0378947257995605,
+      "creatinine": 72.95470428466797,
+      "urea_nitrogen": 5.362661838531494,
+      "uric_acid": 345.66802978515625,
+      "alt": 3.032977342605591,
+      "ast": 3.038233995437622,
+      "ggt": 3.2404918670654297,
+      "alkaline_phosphatase": 68.26394653320312,
+      "albumin": 45.337791442871094,
+      "total_bilirubin": 13.528252601623535,
+      "urine_specific_gravity": 1.0198497772216797,
+      "urine_ph": 6.038278579711914,
+      "tsh": 0.6351027488708496,
+      "free_t3": 4.939245700836182,
+      "free_t4": 12.563124656677246,
+      "hs_crp": 0.6964996457099915,
+      "intraocular_pressure_left": 15.151288986206055,
+      "intraocular_pressure_right": 15.046112060546875
+    },
+    "sigma": {
+      "age_years": 11.904629707336426,
+      "height": 7.942955017089844,
+      "body_weight": 12.505208015441895,
+      "waist_circumference": 9.729743003845215,
+      "hip_circumference": 5.832085132598877,
+      "body_mass_index": 3.3195297718048096,
+      "systolic_blood_pressure": 15.947744369506836,
+      "diastolic_blood_pressure": 10.521416664123535,
+      "heart_rate": 11.006600379943848,
+      "fasting_blood_glucose": 1.2028942108154297,
+      "glycated_hemoglobin": 0.7460885047912598,
+      "total_cholesterol": 0.9276732206344604,
+      "triglycerides": 0.37270796298980713,
+      "hdl_cholesterol": 0.3695129454135895,
+      "ldl_cholesterol": 0.7782477736473083,
+      "creatinine": 16.656370162963867,
+      "urea_nitrogen": 1.2337814569473267,
+      "uric_acid": 90.70873260498047,
+      "alt": 0.5608133673667908,
+      "ast": 0.32602208852767944,
+      "ggt": 0.6780138611793518,
+      "alkaline_phosphatase": 20.882190704345703,
+      "albumin": 2.6021556854248047,
+      "total_bilirubin": 5.333571910858154,
+      "urine_specific_gravity": 0.006360999774187803,
+      "urine_ph": 0.5995051860809326,
+      "tsh": 0.6408512592315674,
+      "free_t3": 0.6960048079490662,
+      "free_t4": 3.120361328125,
+      "hs_crp": 0.5684884786605835,
+      "intraocular_pressure_left": 2.9371182918548584,
+      "intraocular_pressure_right": 2.9005343914031982
+    }
+  },
+  "unit_status": "inferred",
+  "models": {
+    "population": {
+      "random": {
+        "height": {
+          "n": 7759,
+          "n_nonfinite": 0,
+          "nll": 1.4238921269289457,
+          "mae": 6.48986288376238,
+          "rmse": 7.982204238413047,
+          "coverage90": 0.9075911844309834
+        },
+        "body_weight": {
+          "n": 7700,
+          "n_nonfinite": 0,
+          "nll": 1.3999288368965357,
+          "mae": 9.991237497205859,
+          "rmse": 12.265184315698203,
+          "coverage90": 0.922987012987013
+        },
+        "waist_circumference": {
+          "n": 7758,
+          "n_nonfinite": 0,
+          "nll": 1.414443509663873,
+          "mae": 7.830196001997434,
+          "rmse": 9.685908858692855,
+          "coverage90": 0.9042278937870585
+        },
+        "hip_circumference": {
+          "n": 7730,
+          "n_nonfinite": 0,
+          "nll": 1.4067645189668265,
+          "mae": 4.551238818248833,
+          "rmse": 5.760647732524259,
+          "coverage90": 0.9047865459249677
+        },
+        "systolic_blood_pressure": {
+          "n": 9615,
+          "n_nonfinite": 0,
+          "nll": 1.4198011646416235,
+          "mae": 12.595408946179624,
+          "rmse": 15.96149542395129,
+          "coverage90": 0.9099323972958918
+        },
+        "diastolic_blood_pressure": {
+          "n": 9652,
+          "n_nonfinite": 0,
+          "nll": 1.4084978589934976,
+          "mae": 8.342403054583187,
+          "rmse": 10.410986461516648,
+          "coverage90": 0.9094488188976378
+        },
+        "heart_rate": {
+          "n": 9524,
+          "n_nonfinite": 0,
+          "nll": 1.421956491665387,
+          "mae": 8.689041381220715,
+          "rmse": 11.039767877769954,
+          "coverage90": 0.9018269634607308
+        },
+        "fasting_blood_glucose": {
+          "n": 9680,
+          "n_nonfinite": 0,
+          "nll": 1.4459569850657918,
+          "mae": 0.6984837405691462,
+          "rmse": 1.234966965636105,
+          "coverage90": 0.9496900826446281
+        },
+        "glycated_hemoglobin": {
+          "n": 8077,
+          "n_nonfinite": 0,
+          "nll": 1.4209607173044658,
+          "mae": 0.4439427127368205,
+          "rmse": 0.747595710054858,
+          "coverage90": 0.9487433453014733
+        },
+        "total_cholesterol": {
+          "n": 9626,
+          "n_nonfinite": 0,
+          "nll": 1.4057942432011707,
+          "mae": 0.7228796426357759,
+          "rmse": 0.9153984064572315,
+          "coverage90": 0.9116974859754831
+        },
+        "triglycerides": {
+          "n": 9768,
+          "n_nonfinite": 0,
+          "nll": 1.414445738169137,
+          "mae": 0.8077077151154598,
+          "rmse": 1.4128304495207749,
+          "coverage90": 0.9351965601965602
+        },
+        "hdl_cholesterol": {
+          "n": 9724,
+          "n_nonfinite": 0,
+          "nll": 1.4218689606345747,
+          "mae": 0.2898997319904388,
+          "rmse": 0.37059419543474287,
+          "coverage90": 0.9215343480049363
+        },
+        "ldl_cholesterol": {
+          "n": 9643,
+          "n_nonfinite": 0,
+          "nll": 1.4087695978758124,
+          "mae": 0.6100496677124536,
+          "rmse": 0.770293168400763,
+          "coverage90": 0.9072902623664835
+        },
+        "creatinine": {
+          "n": 9677,
+          "n_nonfinite": 0,
+          "nll": 1.3279554132245954,
+          "mae": 12.068597632744495,
+          "rmse": 15.064890456219576,
+          "coverage90": 0.9531879714787641
+        },
+        "urea_nitrogen": {
+          "n": 9677,
+          "n_nonfinite": 0,
+          "nll": 1.4073099784028245,
+          "mae": 0.9416341582667154,
+          "rmse": 1.2193499583401073,
+          "coverage90": 0.9172264131445697
+        },
+        "uric_acid": {
+          "n": 9552,
+          "n_nonfinite": 0,
+          "nll": 1.417249241895984,
+          "mae": 72.98705925853608,
+          "rmse": 90.5553695208114,
+          "coverage90": 0.9119556113902848
+        },
+        "alt": {
+          "n": 9670,
+          "n_nonfinite": 0,
+          "nll": 1.4251353953314738,
+          "mae": 11.119730563324183,
+          "rmse": 20.55808791019881,
+          "coverage90": 0.9052740434332989
+        },
+        "ast": {
+          "n": 9693,
+          "n_nonfinite": 0,
+          "nll": 1.4062386051691027,
+          "mae": 5.517709424246013,
+          "rmse": 10.967320948367444,
+          "coverage90": 0.9164345403899722
+        },
+        "ggt": {
+          "n": 9684,
+          "n_nonfinite": 0,
+          "nll": 1.4117538093136466,
+          "mae": 17.85754332882793,
+          "rmse": 36.176481164481345,
+          "coverage90": 0.9198678232135481
+        },
+        "alkaline_phosphatase": {
+          "n": 9738,
+          "n_nonfinite": 0,
+          "nll": 1.3852407769809716,
+          "mae": 15.447640380812366,
+          "rmse": 20.16623425998312,
+          "coverage90": 0.9315054425960156
+        },
+        "albumin": {
+          "n": 9557,
+          "n_nonfinite": 0,
+          "nll": 1.4123914224223797,
+          "mae": 2.0368884125426434,
+          "rmse": 2.585062943921173,
+          "coverage90": 0.9082348017160197
+        },
+        "total_bilirubin": {
+          "n": 9640,
+          "n_nonfinite": 0,
+          "nll": 1.503034147312667,
+          "mae": 3.93907307482854,
+          "rmse": 5.764678988879611,
+          "coverage90": 0.9317427385892116
+        },
+        "urine_protein": {
+          "n": 9452,
+          "n_nonfinite": 0,
+          "nll": 0.5806987930457137,
+          "mae": 0.24682606855691916,
+          "rmse": 0.7498765591743441,
+          "brier": 0.26365568812285406,
+          "accuracy": 0.8528353787558188
+        },
+        "urine_glucose": {
+          "n": 9477,
+          "n_nonfinite": 0,
+          "nll": 0.2174030606096953,
+          "mae": 0.12187401076289965,
+          "rmse": 0.7008489101745815,
+          "brier": 0.07338390899539779,
+          "accuracy": 0.9624353698427772
+        },
+        "urine_ketone": {
+          "n": 9461,
+          "n_nonfinite": 0,
+          "nll": 0.3139312482161388,
+          "mae": 0.12081175351442765,
+          "rmse": 0.5374663694579198,
+          "brier": 0.12091207586159818,
+          "accuracy": 0.9368988479019131
+        },
+        "urine_specific_gravity": {
+          "n": 9388,
+          "n_nonfinite": 0,
+          "nll": 1.4269690549720766,
+          "mae": 0.005215751449250139,
+          "rmse": 0.006411878452634534,
+          "coverage90": 0.9071154665530464
+        },
+        "urine_occult_blood": {
+          "n": 2116,
+          "n_nonfinite": 0,
+          "nll": 0.7039657518413567,
+          "mae": 0.5302457466918714,
+          "rmse": 1.3108533418853334,
+          "brier": 0.32481942791340296,
+          "accuracy": 0.8142722117202268
+        },
+        "urine_leukocyte": {
+          "n": 9395,
+          "n_nonfinite": 0,
+          "nll": 0.41576922812554373,
+          "mae": 0.2163916977115487,
+          "rmse": 0.8034650875343881,
+          "brier": 0.1643073939684042,
+          "accuracy": 0.9131452900478978
+        },
+        "urine_ph": {
+          "n": 9468,
+          "n_nonfinite": 0,
+          "nll": 1.4257198306241443,
+          "mae": 0.4621652736913619,
+          "rmse": 0.6035569133500466,
+          "coverage90": 0.8904731727925644
+        },
+        "tsh": {
+          "n": 4748,
+          "n_nonfinite": 0,
+          "nll": 1.3661616469494644,
+          "mae": 0.9293776063107612,
+          "rmse": 2.1045483331914565,
+          "coverage90": 0.9465037910699242
+        },
+        "free_t3": {
+          "n": 4536,
+          "n_nonfinite": 0,
+          "nll": 1.3222703231225905,
+          "mae": 0.48457236811387266,
+          "rmse": 0.6251129042305366,
+          "coverage90": 0.9411375661375662
+        },
+        "free_t4": {
+          "n": 4586,
+          "n_nonfinite": 0,
+          "nll": 1.4105886615018104,
+          "mae": 2.3628755125269536,
+          "rmse": 3.09419701820076,
+          "coverage90": 0.9223724378543393
+        },
+        "hbsag": {
+          "n": 2400,
+          "n_nonfinite": 0,
+          "nll": 0.21699034837616726,
+          "brier": 0.10627338923746014,
+          "accuracy": 0.94375,
+          "auroc": 0.5,
+          "auprc": 0.05625
+        },
+        "hbsab": {
+          "n": 2393,
+          "n_nonfinite": 0,
+          "nll": 0.6931372657173978,
+          "brier": 0.4999638069350829,
+          "accuracy": 0.506059339740911,
+          "auroc": 0.5,
+          "auprc": 0.493940660259089
+        },
+        "hbeag": {
+          "n": 2624,
+          "n_nonfinite": 0,
+          "nll": 0.011221961727757836,
+          "brier": 0.002316618662778319,
+          "accuracy": 0.9988567073170732,
+          "auroc": 0.5,
+          "auprc": 0.0011432926829268292
+        },
+        "hbeab": {
+          "n": 2685,
+          "n_nonfinite": 0,
+          "nll": 0.5532688354841522,
+          "brier": 0.3666346414443507,
+          "accuracy": 0.758659217877095,
+          "auroc": 0.5,
+          "auprc": 0.24134078212290502
+        },
+        "hbcab": {
+          "n": 2630,
+          "n_nonfinite": 0,
+          "nll": 0.5123417659956261,
+          "brier": 0.33011096843210547,
+          "accuracy": 0.7920152091254753,
+          "auroc": 0.5,
+          "auprc": 0.2079847908745247
+        },
+        "hs_crp": {
+          "n": 8620,
+          "n_nonfinite": 0,
+          "nll": 1.423044765291695,
+          "mae": 1.2375226452615855,
+          "rmse": 3.434580966134244,
+          "coverage90": 0.9296983758700696
+        },
+        "intraocular_pressure_left": {
+          "n": 9179,
+          "n_nonfinite": 0,
+          "nll": 1.4086535130425093,
+          "mae": 2.280423957208803,
+          "rmse": 2.9067530162709625,
+          "coverage90": 0.8782002396775248
+        },
+        "intraocular_pressure_right": {
+          "n": 9184,
+          "n_nonfinite": 0,
+          "nll": 1.4189799316591607,
+          "mae": 2.2535268404757933,
+          "rmse": 2.900654470227806,
+          "coverage90": 0.8780487804878049
+        }
+      },
+      "community_basic": {
+        "height": {
+          "n": 0
+        },
+        "body_weight": {
+          "n": 0
+        },
+        "waist_circumference": {
+          "n": 0
+        },
+        "hip_circumference": {
+          "n": 0
+        },
+        "systolic_blood_pressure": {
+          "n": 0
+        },
+        "diastolic_blood_pressure": {
+          "n": 0
+        },
+        "heart_rate": {
+          "n": 0
+        },
+        "fasting_blood_glucose": {
+          "n": 19241,
+          "n_nonfinite": 0,
+          "nll": 1.4403349174341766,
+          "mae": 0.6920195994087927,
+          "rmse": 1.2283621836554381,
+          "coverage90": 0.9505742944753391
+        },
+        "glycated_hemoglobin": {
+          "n": 16310,
+          "n_nonfinite": 0,
+          "nll": 1.427971599004881,
+          "mae": 0.44190870588502584,
+          "rmse": 0.7527978044943238,
+          "coverage90": 0.9496014714898835
+        },
+        "total_cholesterol": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.4152283814281916,
+          "mae": 0.7258160801059719,
+          "rmse": 0.924225004070645,
+          "coverage90": 0.9079145663358105
+        },
+        "triglycerides": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.423165503255773,
+          "mae": 0.8186900900242354,
+          "rmse": 1.4505139887791338,
+          "coverage90": 0.9326508340695318
+        },
+        "hdl_cholesterol": {
+          "n": 19192,
+          "n_nonfinite": 0,
+          "nll": 1.4285570559847536,
+          "mae": 0.29096677704011964,
+          "rmse": 0.3730501846903573,
+          "coverage90": 0.9203834931221342
+        },
+        "ldl_cholesterol": {
+          "n": 19191,
+          "n_nonfinite": 0,
+          "nll": 1.411120450275743,
+          "mae": 0.6105860747324346,
+          "rmse": 0.7721393952873745,
+          "coverage90": 0.9063623573550101
+        },
+        "creatinine": {
+          "n": 19244,
+          "n_nonfinite": 0,
+          "nll": 1.3261716220920972,
+          "mae": 12.070550576437785,
+          "rmse": 15.032004305365422,
+          "coverage90": 0.952088962793598
+        },
+        "urea_nitrogen": {
+          "n": 19245,
+          "n_nonfinite": 0,
+          "nll": 1.4049738908533773,
+          "mae": 0.9395234297516749,
+          "rmse": 1.2164301294184892,
+          "coverage90": 0.9198233307352559
+        },
+        "uric_acid": {
+          "n": 19245,
+          "n_nonfinite": 0,
+          "nll": 1.421383671531406,
+          "mae": 73.16319033473336,
+          "rmse": 90.93025752263488,
+          "coverage90": 0.9113016367887763
+        },
+        "alt": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.4195397076214917,
+          "mae": 11.04971490766266,
+          "rmse": 20.44048946833727,
+          "coverage90": 0.9087460375201372
+        },
+        "ast": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.41067679248848,
+          "mae": 5.567480172474033,
+          "rmse": 11.066928070989857,
+          "coverage90": 0.914618302759445
+        },
+        "ggt": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.4124405366490094,
+          "mae": 17.968757409172888,
+          "rmse": 36.16073917214094,
+          "coverage90": 0.9185158239359767
+        },
+        "alkaline_phosphatase": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.3935648537654286,
+          "mae": 15.480611654104292,
+          "rmse": 20.345434264670164,
+          "coverage90": 0.932183131528348
+        },
+        "albumin": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.413242544743794,
+          "mae": 2.045805658761611,
+          "rmse": 2.587291380358666,
+          "coverage90": 0.9077586654887492
+        },
+        "total_bilirubin": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.5781267253955247,
+          "mae": 3.98508739311606,
+          "rmse": 6.124037825410392,
+          "coverage90": 0.931455594242062
+        },
+        "urine_protein": {
+          "n": 18796,
+          "n_nonfinite": 0,
+          "nll": 0.5794464079649875,
+          "mae": 0.2461693977442009,
+          "rmse": 0.7434540899250915,
+          "brier": 0.2632517414520565,
+          "accuracy": 0.8531602468610343
+        },
+        "urine_glucose": {
+          "n": 18796,
+          "n_nonfinite": 0,
+          "nll": 0.20668878653581702,
+          "mae": 0.11662055756543946,
+          "rmse": 0.6894301245041001,
+          "brier": 0.0692147229544325,
+          "accuracy": 0.9646201319429666
+        },
+        "urine_ketone": {
+          "n": 18796,
+          "n_nonfinite": 0,
+          "nll": 0.30628870189514634,
+          "mae": 0.11811023622047244,
+          "rmse": 0.5340103527279224,
+          "brier": 0.11710116048726613,
+          "accuracy": 0.9389763779527559
+        },
+        "urine_specific_gravity": {
+          "n": 18794,
+          "n_nonfinite": 0,
+          "nll": 1.4225240228852103,
+          "mae": 0.005196374376314656,
+          "rmse": 0.00638376634088623,
+          "coverage90": 0.9078429285942322
+        },
+        "urine_occult_blood": {
+          "n": 4299,
+          "n_nonfinite": 0,
+          "nll": 0.6639362829546128,
+          "mae": 0.4868574086996976,
+          "rmse": 1.2499825539605989,
+          "brier": 0.3039671483463994,
+          "accuracy": 0.8278669458013491
+        },
+        "urine_leukocyte": {
+          "n": 18796,
+          "n_nonfinite": 0,
+          "nll": 0.41770232581564665,
+          "mae": 0.21685464992551606,
+          "rmse": 0.8052551380849521,
+          "brier": 0.16520417219704525,
+          "accuracy": 0.912640987444137
+        },
+        "urine_ph": {
+          "n": 18796,
+          "n_nonfinite": 0,
+          "nll": 1.4213452634037818,
+          "mae": 0.4595724573843681,
+          "rmse": 0.6009462972685414,
+          "coverage90": 0.8901894020004256
+        },
+        "tsh": {
+          "n": 9422,
+          "n_nonfinite": 0,
+          "nll": 1.3956369650478724,
+          "mae": 0.9466329857066356,
+          "rmse": 2.1797478610257426,
+          "coverage90": 0.942581192952664
+        },
+        "free_t3": {
+          "n": 9088,
+          "n_nonfinite": 0,
+          "nll": 1.3376025589715952,
+          "mae": 0.48276834155787046,
+          "rmse": 0.6368835907758499,
+          "coverage90": 0.9438820422535211
+        },
+        "free_t4": {
+          "n": 9083,
+          "n_nonfinite": 0,
+          "nll": 1.3769440736649237,
+          "mae": 2.31519030826438,
+          "rmse": 2.9864500145937165,
+          "coverage90": 0.9245843884179236
+        },
+        "hbsag": {
+          "n": 4832,
+          "n_nonfinite": 0,
+          "nll": 0.2310371438266683,
+          "brier": 0.11538180476486,
+          "accuracy": 0.9385347682119205,
+          "auroc": 0.5,
+          "auprc": 0.06146523178807947
+        },
+        "hbsab": {
+          "n": 4828,
+          "n_nonfinite": 0,
+          "nll": 0.6936122631353425,
+          "brier": 0.5004387237058007,
+          "accuracy": 0.49461474730737365,
+          "auroc": 0.5,
+          "auprc": 0.5053852526926264
+        },
+        "hbeag": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.0121592335830552,
+          "brier": 0.0026693437586766218,
+          "accuracy": 0.9986784972626015,
+          "auroc": 0.5,
+          "auprc": 0.0013215027373985274
+        },
+        "hbeab": {
+          "n": 5298,
+          "n_nonfinite": 0,
+          "nll": 0.5473270886176461,
+          "brier": 0.36134249361516774,
+          "accuracy": 0.7634956587391468,
+          "auroc": 0.5,
+          "auprc": 0.23650434126085315
+        },
+        "hbcab": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.4962640394940589,
+          "brier": 0.31636464173160167,
+          "accuracy": 0.8030960921276195,
+          "auroc": 0.5,
+          "auprc": 0.1969039078723806
+        },
+        "hs_crp": {
+          "n": 17134,
+          "n_nonfinite": 0,
+          "nll": 1.420914269711442,
+          "mae": 1.2487624130270676,
+          "rmse": 3.771441398179464,
+          "coverage90": 0.9310143574179993
+        },
+        "intraocular_pressure_left": {
+          "n": 18145,
+          "n_nonfinite": 0,
+          "nll": 1.4051120848218075,
+          "mae": 2.2781787937487015,
+          "rmse": 2.896223691479799,
+          "coverage90": 0.8801322678423809
+        },
+        "intraocular_pressure_right": {
+          "n": 18151,
+          "n_nonfinite": 0,
+          "nll": 1.4131940725650447,
+          "mae": 2.240205895177629,
+          "rmse": 2.883824256518085,
+          "coverage90": 0.8827061869869429
+        }
+      },
+      "community_plus_routine": {
+        "height": {
+          "n": 0
+        },
+        "body_weight": {
+          "n": 0
+        },
+        "waist_circumference": {
+          "n": 0
+        },
+        "hip_circumference": {
+          "n": 0
+        },
+        "systolic_blood_pressure": {
+          "n": 0
+        },
+        "diastolic_blood_pressure": {
+          "n": 0
+        },
+        "heart_rate": {
+          "n": 0
+        },
+        "fasting_blood_glucose": {
+          "n": 0
+        },
+        "glycated_hemoglobin": {
+          "n": 16310,
+          "n_nonfinite": 0,
+          "nll": 1.427971599004881,
+          "mae": 0.44190870588502584,
+          "rmse": 0.7527978044943238,
+          "coverage90": 0.9496014714898835
+        },
+        "total_cholesterol": {
+          "n": 0
+        },
+        "triglycerides": {
+          "n": 0
+        },
+        "hdl_cholesterol": {
+          "n": 0
+        },
+        "ldl_cholesterol": {
+          "n": 0
+        },
+        "creatinine": {
+          "n": 0
+        },
+        "urea_nitrogen": {
+          "n": 0
+        },
+        "uric_acid": {
+          "n": 0
+        },
+        "alt": {
+          "n": 0
+        },
+        "ast": {
+          "n": 0
+        },
+        "ggt": {
+          "n": 0
+        },
+        "alkaline_phosphatase": {
+          "n": 0
+        },
+        "albumin": {
+          "n": 0
+        },
+        "total_bilirubin": {
+          "n": 0
+        },
+        "urine_protein": {
+          "n": 0
+        },
+        "urine_glucose": {
+          "n": 0
+        },
+        "urine_ketone": {
+          "n": 0
+        },
+        "urine_specific_gravity": {
+          "n": 0
+        },
+        "urine_occult_blood": {
+          "n": 0
+        },
+        "urine_leukocyte": {
+          "n": 0
+        },
+        "urine_ph": {
+          "n": 0
+        },
+        "tsh": {
+          "n": 9422,
+          "n_nonfinite": 0,
+          "nll": 1.3956369650478724,
+          "mae": 0.9466329857066356,
+          "rmse": 2.1797478610257426,
+          "coverage90": 0.942581192952664
+        },
+        "free_t3": {
+          "n": 9088,
+          "n_nonfinite": 0,
+          "nll": 1.3376025589715952,
+          "mae": 0.48276834155787046,
+          "rmse": 0.6368835907758499,
+          "coverage90": 0.9438820422535211
+        },
+        "free_t4": {
+          "n": 9083,
+          "n_nonfinite": 0,
+          "nll": 1.3769440736649237,
+          "mae": 2.31519030826438,
+          "rmse": 2.9864500145937165,
+          "coverage90": 0.9245843884179236
+        },
+        "hbsag": {
+          "n": 4832,
+          "n_nonfinite": 0,
+          "nll": 0.2310371438266683,
+          "brier": 0.11538180476486,
+          "accuracy": 0.9385347682119205,
+          "auroc": 0.5,
+          "auprc": 0.06146523178807947
+        },
+        "hbsab": {
+          "n": 4828,
+          "n_nonfinite": 0,
+          "nll": 0.6936122631353425,
+          "brier": 0.5004387237058007,
+          "accuracy": 0.49461474730737365,
+          "auroc": 0.5,
+          "auprc": 0.5053852526926264
+        },
+        "hbeag": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.0121592335830552,
+          "brier": 0.0026693437586766218,
+          "accuracy": 0.9986784972626015,
+          "auroc": 0.5,
+          "auprc": 0.0013215027373985274
+        },
+        "hbeab": {
+          "n": 5298,
+          "n_nonfinite": 0,
+          "nll": 0.5473270886176461,
+          "brier": 0.36134249361516774,
+          "accuracy": 0.7634956587391468,
+          "auroc": 0.5,
+          "auprc": 0.23650434126085315
+        },
+        "hbcab": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.4962640394940589,
+          "brier": 0.31636464173160167,
+          "accuracy": 0.8030960921276195,
+          "auroc": 0.5,
+          "auprc": 0.1969039078723806
+        },
+        "hs_crp": {
+          "n": 17134,
+          "n_nonfinite": 0,
+          "nll": 1.420914269711442,
+          "mae": 1.2487624130270676,
+          "rmse": 3.771441398179464,
+          "coverage90": 0.9310143574179993
+        },
+        "intraocular_pressure_left": {
+          "n": 18145,
+          "n_nonfinite": 0,
+          "nll": 1.4051120848218075,
+          "mae": 2.2781787937487015,
+          "rmse": 2.896223691479799,
+          "coverage90": 0.8801322678423809
+        },
+        "intraocular_pressure_right": {
+          "n": 18151,
+          "n_nonfinite": 0,
+          "nll": 1.4131940725650447,
+          "mae": 2.240205895177629,
+          "rmse": 2.883824256518085,
+          "coverage90": 0.8827061869869429
+        }
+      }
+    },
+    "conditional": {
+      "random": {
+        "height": {
+          "n": 7759,
+          "n_nonfinite": 0,
+          "nll": 1.083905022512601,
+          "mae": 4.50466642674851,
+          "rmse": 5.687480124616991,
+          "coverage90": 0.8954762211625209
+        },
+        "body_weight": {
+          "n": 7700,
+          "n_nonfinite": 0,
+          "nll": 1.099479512217148,
+          "mae": 7.119176647754048,
+          "rmse": 9.206700625119481,
+          "coverage90": 0.9203896103896104
+        },
+        "waist_circumference": {
+          "n": 7758,
+          "n_nonfinite": 0,
+          "nll": 1.134754287988747,
+          "mae": 5.725615323827112,
+          "rmse": 7.369276103944058,
+          "coverage90": 0.9104150554266563
+        },
+        "hip_circumference": {
+          "n": 7730,
+          "n_nonfinite": 0,
+          "nll": 1.3182535338687864,
+          "mae": 4.11823348647612,
+          "rmse": 5.2909078915297565,
+          "coverage90": 0.9131953428201811
+        },
+        "systolic_blood_pressure": {
+          "n": 9615,
+          "n_nonfinite": 0,
+          "nll": 1.308357525349119,
+          "mae": 11.263143924717946,
+          "rmse": 14.443180836128489,
+          "coverage90": 0.9089963598543942
+        },
+        "diastolic_blood_pressure": {
+          "n": 9652,
+          "n_nonfinite": 0,
+          "nll": 1.3630334575947927,
+          "mae": 7.923463228859077,
+          "rmse": 9.962588551619163,
+          "coverage90": 0.90748031496063
+        },
+        "heart_rate": {
+          "n": 9524,
+          "n_nonfinite": 0,
+          "nll": 1.4183265340322062,
+          "mae": 8.670122417002016,
+          "rmse": 11.015322307654827,
+          "coverage90": 0.9024569508609828
+        },
+        "fasting_blood_glucose": {
+          "n": 9680,
+          "n_nonfinite": 0,
+          "nll": 1.3052328813390497,
+          "mae": 0.6551752978595424,
+          "rmse": 1.1831795099268276,
+          "coverage90": 0.9549586776859504
+        },
+        "glycated_hemoglobin": {
+          "n": 8077,
+          "n_nonfinite": 0,
+          "nll": 1.2868233328883585,
+          "mae": 0.40988798824547185,
+          "rmse": 0.7091983967120051,
+          "coverage90": 0.9518385539185341
+        },
+        "total_cholesterol": {
+          "n": 9626,
+          "n_nonfinite": 0,
+          "nll": 1.3805963553680198,
+          "mae": 0.7024422260190065,
+          "rmse": 0.8928831629956835,
+          "coverage90": 0.908996467899439
+        },
+        "triglycerides": {
+          "n": 9768,
+          "n_nonfinite": 0,
+          "nll": 1.3061705800053307,
+          "mae": 0.7405062108523501,
+          "rmse": 1.3489732103465502,
+          "coverage90": 0.9320229320229321
+        },
+        "hdl_cholesterol": {
+          "n": 9724,
+          "n_nonfinite": 0,
+          "nll": 1.3039543846484556,
+          "mae": 0.25696386003454236,
+          "rmse": 0.3333282064501354,
+          "coverage90": 0.9209173179761415
+        },
+        "ldl_cholesterol": {
+          "n": 9643,
+          "n_nonfinite": 0,
+          "nll": 1.3865182285499502,
+          "mae": 0.5935740534493771,
+          "rmse": 0.7534235794862643,
+          "coverage90": 0.9054236233537281
+        },
+        "creatinine": {
+          "n": 9677,
+          "n_nonfinite": 0,
+          "nll": 0.9808923595512733,
+          "mae": 8.101411793764143,
+          "rmse": 10.80080036273864,
+          "coverage90": 0.9506045261961351
+        },
+        "urea_nitrogen": {
+          "n": 9677,
+          "n_nonfinite": 0,
+          "nll": 1.3411134563410763,
+          "mae": 0.8957814419596228,
+          "rmse": 1.1543825739968616,
+          "coverage90": 0.9119561847680067
+        },
+        "uric_acid": {
+          "n": 9552,
+          "n_nonfinite": 0,
+          "nll": 1.1694381723595786,
+          "mae": 55.84928082363467,
+          "rmse": 71.90339048682854,
+          "coverage90": 0.9141541038525963
+        },
+        "alt": {
+          "n": 9670,
+          "n_nonfinite": 0,
+          "nll": 1.3082545146412137,
+          "mae": 10.117945624263978,
+          "rmse": 19.570646443347773,
+          "coverage90": 0.9111685625646329
+        },
+        "ast": {
+          "n": 9693,
+          "n_nonfinite": 0,
+          "nll": 1.3584545823026692,
+          "mae": 5.268455975284485,
+          "rmse": 10.757793968660126,
+          "coverage90": 0.9199422263489115
+        },
+        "ggt": {
+          "n": 9684,
+          "n_nonfinite": 0,
+          "nll": 1.2462525833007263,
+          "mae": 15.954575856434,
+          "rmse": 34.38420101325149,
+          "coverage90": 0.9221396117306898
+        },
+        "alkaline_phosphatase": {
+          "n": 9738,
+          "n_nonfinite": 0,
+          "nll": 1.318639322315327,
+          "mae": 14.313224885817899,
+          "rmse": 18.990651497325217,
+          "coverage90": 0.9267816800164305
+        },
+        "albumin": {
+          "n": 9557,
+          "n_nonfinite": 0,
+          "nll": 1.3334512323981411,
+          "mae": 1.8795693447053274,
+          "rmse": 2.3948526487394126,
+          "coverage90": 0.9076069896411008
+        },
+        "total_bilirubin": {
+          "n": 9640,
+          "n_nonfinite": 0,
+          "nll": 1.4662956210583915,
+          "mae": 3.8533394225699213,
+          "rmse": 5.656623279884728,
+          "coverage90": 0.9304979253112033
+        },
+        "urine_protein": {
+          "n": 9452,
+          "n_nonfinite": 0,
+          "nll": 0.5719721970617184,
+          "mae": 0.24682606855691916,
+          "rmse": 0.7498765591743441,
+          "brier": 0.26201113355731126,
+          "accuracy": 0.8528353787558188
+        },
+        "urine_glucose": {
+          "n": 9477,
+          "n_nonfinite": 0,
+          "nll": 0.20722495574444588,
+          "mae": 0.12187401076289965,
+          "rmse": 0.7008489101745815,
+          "brier": 0.07262904497842429,
+          "accuracy": 0.9624353698427772
+        },
+        "urine_ketone": {
+          "n": 9461,
+          "n_nonfinite": 0,
+          "nll": 0.30277651432901165,
+          "mae": 0.12081175351442765,
+          "rmse": 0.5374663694579198,
+          "brier": 0.1190366837243526,
+          "accuracy": 0.9368988479019131
+        },
+        "urine_specific_gravity": {
+          "n": 9388,
+          "n_nonfinite": 0,
+          "nll": 1.3955178456596542,
+          "mae": 0.005052776834957829,
+          "rmse": 0.006217765072033392,
+          "coverage90": 0.9037068598210481
+        },
+        "urine_occult_blood": {
+          "n": 2116,
+          "n_nonfinite": 0,
+          "nll": 0.6849928990390596,
+          "mae": 0.5302457466918714,
+          "rmse": 1.3108533418853334,
+          "brier": 0.3178032997435401,
+          "accuracy": 0.8142722117202268
+        },
+        "urine_leukocyte": {
+          "n": 9395,
+          "n_nonfinite": 0,
+          "nll": 0.35621637018616087,
+          "mae": 0.2163916977115487,
+          "rmse": 0.8034650875343881,
+          "brier": 0.15095770531217984,
+          "accuracy": 0.9131452900478978
+        },
+        "urine_ph": {
+          "n": 9468,
+          "n_nonfinite": 0,
+          "nll": 1.4102143788465582,
+          "mae": 0.4622763026044905,
+          "rmse": 0.5993868635076502,
+          "coverage90": 0.8554076890578791
+        },
+        "tsh": {
+          "n": 4748,
+          "n_nonfinite": 0,
+          "nll": 1.3504005724907224,
+          "mae": 0.9251298803198558,
+          "rmse": 2.096235362916028,
+          "coverage90": 0.9422914911541702
+        },
+        "free_t3": {
+          "n": 4536,
+          "n_nonfinite": 0,
+          "nll": 1.264530418768583,
+          "mae": 0.4526067763853968,
+          "rmse": 0.5880111526112851,
+          "coverage90": 0.9417989417989417
+        },
+        "free_t4": {
+          "n": 4586,
+          "n_nonfinite": 0,
+          "nll": 1.4099047393467745,
+          "mae": 2.361362624269746,
+          "rmse": 3.0881113597276286,
+          "coverage90": 0.9269515918011338
+        },
+        "hbsag": {
+          "n": 2400,
+          "n_nonfinite": 0,
+          "nll": 0.21284579420607608,
+          "brier": 0.10528818453888335,
+          "accuracy": 0.94375,
+          "auroc": 0.6169225737879159,
+          "auprc": 0.07990360445943293
+        },
+        "hbsab": {
+          "n": 2393,
+          "n_nonfinite": 0,
+          "nll": 0.6944171929592925,
+          "brier": 0.5010575333989051,
+          "accuracy": 0.5144170497283744,
+          "auroc": 0.49575276547049674,
+          "auprc": 0.49349280515372473
+        },
+        "hbeag": {
+          "n": 2624,
+          "n_nonfinite": 0,
+          "nll": 0.011766147905726375,
+          "brier": 0.002331811705181689,
+          "accuracy": 0.9988567073170732,
+          "auroc": 0.48569248378481494,
+          "auprc": 0.0019509566313384004
+        },
+        "hbeab": {
+          "n": 2685,
+          "n_nonfinite": 0,
+          "nll": 0.548505022553917,
+          "brier": 0.3632465766828253,
+          "accuracy": 0.758659217877095,
+          "auroc": 0.5629973575277126,
+          "auprc": 0.2769735490869146
+        },
+        "hbcab": {
+          "n": 2630,
+          "n_nonfinite": 0,
+          "nll": 0.5075698521644285,
+          "brier": 0.32716039984329515,
+          "accuracy": 0.7920152091254753,
+          "auroc": 0.5574885400311216,
+          "auprc": 0.22977985604244971
+        },
+        "hs_crp": {
+          "n": 8620,
+          "n_nonfinite": 0,
+          "nll": 1.3964112273675389,
+          "mae": 1.2188049409138344,
+          "rmse": 3.4178460866876677,
+          "coverage90": 0.9327146171693735
+        },
+        "intraocular_pressure_left": {
+          "n": 9179,
+          "n_nonfinite": 0,
+          "nll": 1.4046285954051811,
+          "mae": 2.2809267478865602,
+          "rmse": 2.894999443742893,
+          "coverage90": 0.9032574354504848
+        },
+        "intraocular_pressure_right": {
+          "n": 9184,
+          "n_nonfinite": 0,
+          "nll": 1.4130477208622043,
+          "mae": 2.266122354134175,
+          "rmse": 2.8829940010459034,
+          "coverage90": 0.8968858885017421
+        }
+      },
+      "community_basic": {
+        "height": {
+          "n": 0
+        },
+        "body_weight": {
+          "n": 0
+        },
+        "waist_circumference": {
+          "n": 0
+        },
+        "hip_circumference": {
+          "n": 0
+        },
+        "systolic_blood_pressure": {
+          "n": 0
+        },
+        "diastolic_blood_pressure": {
+          "n": 0
+        },
+        "heart_rate": {
+          "n": 0
+        },
+        "fasting_blood_glucose": {
+          "n": 19241,
+          "n_nonfinite": 0,
+          "nll": 1.3009822630099022,
+          "mae": 0.6520796208984269,
+          "rmse": 1.1801159097165714,
+          "coverage90": 0.956707031859051
+        },
+        "glycated_hemoglobin": {
+          "n": 16310,
+          "n_nonfinite": 0,
+          "nll": 1.2888163925406055,
+          "mae": 0.4072970992257261,
+          "rmse": 0.7137609715204436,
+          "coverage90": 0.9528510116492949
+        },
+        "total_cholesterol": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.3905031067972191,
+          "mae": 0.7071464609548748,
+          "rmse": 0.9027532452664141,
+          "coverage90": 0.9066153926102999
+        },
+        "triglycerides": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.3092972231820108,
+          "mae": 0.7517305626601084,
+          "rmse": 1.3854963620580247,
+          "coverage90": 0.9308839578028374
+        },
+        "hdl_cholesterol": {
+          "n": 19192,
+          "n_nonfinite": 0,
+          "nll": 1.3154400633007182,
+          "mae": 0.25804070192579415,
+          "rmse": 0.3365055797643019,
+          "coverage90": 0.9185598165902459
+        },
+        "ldl_cholesterol": {
+          "n": 19191,
+          "n_nonfinite": 0,
+          "nll": 1.3859638989089438,
+          "mae": 0.592857383804222,
+          "rmse": 0.7536843902293454,
+          "coverage90": 0.905424417695795
+        },
+        "creatinine": {
+          "n": 19244,
+          "n_nonfinite": 0,
+          "nll": 0.9798551349920637,
+          "mae": 8.104459693525069,
+          "rmse": 10.786682223530379,
+          "coverage90": 0.9481396799002286
+        },
+        "urea_nitrogen": {
+          "n": 19245,
+          "n_nonfinite": 0,
+          "nll": 1.3368232153762565,
+          "mae": 0.8889715045669009,
+          "rmse": 1.147906314752332,
+          "coverage90": 0.9154585606651078
+        },
+        "uric_acid": {
+          "n": 19245,
+          "n_nonfinite": 0,
+          "nll": 1.1779032936843161,
+          "mae": 56.36180619354586,
+          "rmse": 72.50874852516935,
+          "coverage90": 0.9124967524032216
+        },
+        "alt": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.3037569306020134,
+          "mae": 10.059284036236855,
+          "rmse": 19.45559934774143,
+          "coverage90": 0.9120719222574443
+        },
+        "ast": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.360418798900136,
+          "mae": 5.304842502775949,
+          "rmse": 10.84853546406686,
+          "coverage90": 0.9199708985085485
+        },
+        "ggt": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.2588996174204534,
+          "mae": 16.203875121562735,
+          "rmse": 34.40194823883948,
+          "coverage90": 0.9205425349477732
+        },
+        "alkaline_phosphatase": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.3246973628535226,
+          "mae": 14.298501515081334,
+          "rmse": 19.14561942510484,
+          "coverage90": 0.928493478147898
+        },
+        "albumin": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.335508702834295,
+          "mae": 1.8905935125927433,
+          "rmse": 2.3981726354231268,
+          "coverage90": 0.9064075248142182
+        },
+        "total_bilirubin": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.537177448404183,
+          "mae": 3.8781647438099314,
+          "rmse": 6.009441861262656,
+          "coverage90": 0.9312996933950007
+        },
+        "urine_protein": {
+          "n": 18796,
+          "n_nonfinite": 0,
+          "nll": 0.5716631834683292,
+          "mae": 0.2461693977442009,
+          "rmse": 0.7434540899250915,
+          "brier": 0.2618982588256756,
+          "accuracy": 0.8531602468610343
+        },
+        "urine_glucose": {
+          "n": 18796,
+          "n_nonfinite": 0,
+          "nll": 0.19676965807452906,
+          "mae": 0.11662055756543946,
+          "rmse": 0.6894301245041001,
+          "brier": 0.06850137970300924,
+          "accuracy": 0.9646201319429666
+        },
+        "urine_ketone": {
+          "n": 18796,
+          "n_nonfinite": 0,
+          "nll": 0.29405487845812817,
+          "mae": 0.11811023622047244,
+          "rmse": 0.5340103527279224,
+          "brier": 0.11509888893547715,
+          "accuracy": 0.9389763779527559
+        },
+        "urine_specific_gravity": {
+          "n": 18794,
+          "n_nonfinite": 0,
+          "nll": 1.3892141296277178,
+          "mae": 0.005025744408450598,
+          "rmse": 0.006180207329022898,
+          "coverage90": 0.9051825050548047
+        },
+        "urine_occult_blood": {
+          "n": 4299,
+          "n_nonfinite": 0,
+          "nll": 0.6414656973041215,
+          "mae": 0.4868574086996976,
+          "rmse": 1.2499825539605989,
+          "brier": 0.29625102388942814,
+          "accuracy": 0.8278669458013491
+        },
+        "urine_leukocyte": {
+          "n": 18796,
+          "n_nonfinite": 0,
+          "nll": 0.35795536704736824,
+          "mae": 0.21685464992551606,
+          "rmse": 0.8052551380849521,
+          "brier": 0.15165790144434663,
+          "accuracy": 0.912640987444137
+        },
+        "urine_ph": {
+          "n": 18796,
+          "n_nonfinite": 0,
+          "nll": 1.4085718389767303,
+          "mae": 0.46026184490144545,
+          "rmse": 0.5974199545647144,
+          "coverage90": 0.8567248350712917
+        },
+        "tsh": {
+          "n": 9422,
+          "n_nonfinite": 0,
+          "nll": 1.3753736714219216,
+          "mae": 0.9413435272047865,
+          "rmse": 2.170876872062404,
+          "coverage90": 0.9404585013797495
+        },
+        "free_t3": {
+          "n": 9088,
+          "n_nonfinite": 0,
+          "nll": 1.2849816770116658,
+          "mae": 0.4516757230832219,
+          "rmse": 0.6010509729391116,
+          "coverage90": 0.9417913732394366
+        },
+        "free_t4": {
+          "n": 9083,
+          "n_nonfinite": 0,
+          "nll": 1.3739500845826083,
+          "mae": 2.3097928866565653,
+          "rmse": 2.9765514448614887,
+          "coverage90": 0.927336783001211
+        },
+        "hbsag": {
+          "n": 4832,
+          "n_nonfinite": 0,
+          "nll": 0.22706201422578498,
+          "brier": 0.11440226445395278,
+          "accuracy": 0.9385347682119205,
+          "auroc": 0.6094840355038812,
+          "auprc": 0.08348546874837068
+        },
+        "hbsab": {
+          "n": 4828,
+          "n_nonfinite": 0,
+          "nll": 0.6938632936994396,
+          "brier": 0.5005065879578554,
+          "accuracy": 0.5118061309030655,
+          "auroc": 0.5111160309745448,
+          "auprc": 0.5112558648537648
+        },
+        "hbeag": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.012601641044408167,
+          "brier": 0.002681741658331643,
+          "accuracy": 0.9986784972626015,
+          "auroc": 0.540939778557926,
+          "auprc": 0.0028965114174637208
+        },
+        "hbeab": {
+          "n": 5298,
+          "n_nonfinite": 0,
+          "nll": 0.5415325216625706,
+          "brier": 0.357420555931221,
+          "accuracy": 0.7634956587391468,
+          "auroc": 0.5685921649598442,
+          "auprc": 0.2737497910026525
+        },
+        "hbcab": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.4893293598602833,
+          "brier": 0.3122838064890783,
+          "accuracy": 0.8030960921276195,
+          "auroc": 0.5774363398770589,
+          "auprc": 0.22778734799151418
+        },
+        "hs_crp": {
+          "n": 17134,
+          "n_nonfinite": 0,
+          "nll": 1.3952837328943328,
+          "mae": 1.2307430166003166,
+          "rmse": 3.756284698968122,
+          "coverage90": 0.9328236255398623
+        },
+        "intraocular_pressure_left": {
+          "n": 18145,
+          "n_nonfinite": 0,
+          "nll": 1.4010003123949404,
+          "mae": 2.2772607085834844,
+          "rmse": 2.8836807828152335,
+          "coverage90": 0.9047120418848168
+        },
+        "intraocular_pressure_right": {
+          "n": 18151,
+          "n_nonfinite": 0,
+          "nll": 1.4074268244735177,
+          "mae": 2.253348513420875,
+          "rmse": 2.8675986456145472,
+          "coverage90": 0.9005013497878904
+        }
+      },
+      "community_plus_routine": {
+        "height": {
+          "n": 0
+        },
+        "body_weight": {
+          "n": 0
+        },
+        "waist_circumference": {
+          "n": 0
+        },
+        "hip_circumference": {
+          "n": 0
+        },
+        "systolic_blood_pressure": {
+          "n": 0
+        },
+        "diastolic_blood_pressure": {
+          "n": 0
+        },
+        "heart_rate": {
+          "n": 0
+        },
+        "fasting_blood_glucose": {
+          "n": 0
+        },
+        "glycated_hemoglobin": {
+          "n": 16310,
+          "n_nonfinite": 0,
+          "nll": 1.2888163925406055,
+          "mae": 0.4072970992257261,
+          "rmse": 0.7137609715204436,
+          "coverage90": 0.9528510116492949
+        },
+        "total_cholesterol": {
+          "n": 0
+        },
+        "triglycerides": {
+          "n": 0
+        },
+        "hdl_cholesterol": {
+          "n": 0
+        },
+        "ldl_cholesterol": {
+          "n": 0
+        },
+        "creatinine": {
+          "n": 0
+        },
+        "urea_nitrogen": {
+          "n": 0
+        },
+        "uric_acid": {
+          "n": 0
+        },
+        "alt": {
+          "n": 0
+        },
+        "ast": {
+          "n": 0
+        },
+        "ggt": {
+          "n": 0
+        },
+        "alkaline_phosphatase": {
+          "n": 0
+        },
+        "albumin": {
+          "n": 0
+        },
+        "total_bilirubin": {
+          "n": 0
+        },
+        "urine_protein": {
+          "n": 0
+        },
+        "urine_glucose": {
+          "n": 0
+        },
+        "urine_ketone": {
+          "n": 0
+        },
+        "urine_specific_gravity": {
+          "n": 0
+        },
+        "urine_occult_blood": {
+          "n": 0
+        },
+        "urine_leukocyte": {
+          "n": 0
+        },
+        "urine_ph": {
+          "n": 0
+        },
+        "tsh": {
+          "n": 9422,
+          "n_nonfinite": 0,
+          "nll": 1.3753736714219216,
+          "mae": 0.9413435272047865,
+          "rmse": 2.170876872062404,
+          "coverage90": 0.9404585013797495
+        },
+        "free_t3": {
+          "n": 9088,
+          "n_nonfinite": 0,
+          "nll": 1.2849816770116658,
+          "mae": 0.4516757230832219,
+          "rmse": 0.6010509729391116,
+          "coverage90": 0.9417913732394366
+        },
+        "free_t4": {
+          "n": 9083,
+          "n_nonfinite": 0,
+          "nll": 1.3739500845826083,
+          "mae": 2.3097928866565653,
+          "rmse": 2.9765514448614887,
+          "coverage90": 0.927336783001211
+        },
+        "hbsag": {
+          "n": 4832,
+          "n_nonfinite": 0,
+          "nll": 0.22706201422578498,
+          "brier": 0.11440226445395278,
+          "accuracy": 0.9385347682119205,
+          "auroc": 0.6094840355038812,
+          "auprc": 0.08348546874837068
+        },
+        "hbsab": {
+          "n": 4828,
+          "n_nonfinite": 0,
+          "nll": 0.6938632936994396,
+          "brier": 0.5005065879578554,
+          "accuracy": 0.5118061309030655,
+          "auroc": 0.5111160309745448,
+          "auprc": 0.5112558648537648
+        },
+        "hbeag": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.012601641044408167,
+          "brier": 0.002681741658331643,
+          "accuracy": 0.9986784972626015,
+          "auroc": 0.540939778557926,
+          "auprc": 0.0028965114174637208
+        },
+        "hbeab": {
+          "n": 5298,
+          "n_nonfinite": 0,
+          "nll": 0.5415325216625706,
+          "brier": 0.357420555931221,
+          "accuracy": 0.7634956587391468,
+          "auroc": 0.5685921649598442,
+          "auprc": 0.2737497910026525
+        },
+        "hbcab": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.4893293598602833,
+          "brier": 0.3122838064890783,
+          "accuracy": 0.8030960921276195,
+          "auroc": 0.5774363398770589,
+          "auprc": 0.22778734799151418
+        },
+        "hs_crp": {
+          "n": 17134,
+          "n_nonfinite": 0,
+          "nll": 1.3952837328943328,
+          "mae": 1.2307430166003166,
+          "rmse": 3.756284698968122,
+          "coverage90": 0.9328236255398623
+        },
+        "intraocular_pressure_left": {
+          "n": 18145,
+          "n_nonfinite": 0,
+          "nll": 1.4010003123949404,
+          "mae": 2.2772607085834844,
+          "rmse": 2.8836807828152335,
+          "coverage90": 0.9047120418848168
+        },
+        "intraocular_pressure_right": {
+          "n": 18151,
+          "n_nonfinite": 0,
+          "nll": 1.4074268244735177,
+          "mae": 2.253348513420875,
+          "rmse": 2.8675986456145472,
+          "coverage90": 0.9005013497878904
+        }
+      }
+    },
+    "tabular": {
+      "random": {
+        "height": {
+          "n": 7759,
+          "n_nonfinite": 0,
+          "nll": 1.0310334675755097,
+          "mae": 4.2438275220292025,
+          "rmse": 5.354894879044604,
+          "coverage90": 0.9160974352364996
+        },
+        "body_weight": {
+          "n": 7700,
+          "n_nonfinite": 0,
+          "nll": 0.6529766367993988,
+          "mae": 4.614038689268459,
+          "rmse": 6.22454566145515,
+          "coverage90": 0.945064935064935
+        },
+        "waist_circumference": {
+          "n": 7758,
+          "n_nonfinite": 0,
+          "nll": 0.7143400020976737,
+          "mae": 3.8669705740055935,
+          "rmse": 5.079232428326065,
+          "coverage90": 0.8972673369425109
+        },
+        "hip_circumference": {
+          "n": 7730,
+          "n_nonfinite": 0,
+          "nll": 0.960417346088632,
+          "mae": 2.9410257396318693,
+          "rmse": 3.9128768015637188,
+          "coverage90": 0.9231565329883571
+        },
+        "systolic_blood_pressure": {
+          "n": 9615,
+          "n_nonfinite": 0,
+          "nll": 1.164230177392783,
+          "mae": 9.84904926240125,
+          "rmse": 12.561911207004059,
+          "coverage90": 0.8889235569422776
+        },
+        "diastolic_blood_pressure": {
+          "n": 9652,
+          "n_nonfinite": 0,
+          "nll": 1.2087934507395681,
+          "mae": 6.8660579588160635,
+          "rmse": 8.666263602129709,
+          "coverage90": 0.8993990882718608
+        },
+        "heart_rate": {
+          "n": 9524,
+          "n_nonfinite": 0,
+          "nll": 1.4033729825667134,
+          "mae": 8.46757286368015,
+          "rmse": 10.809551148891547,
+          "coverage90": 0.875892482150357
+        },
+        "fasting_blood_glucose": {
+          "n": 9680,
+          "n_nonfinite": 0,
+          "nll": 0.8931900329434345,
+          "mae": 0.5562789980610933,
+          "rmse": 0.9840973014791627,
+          "coverage90": 0.9349173553719008
+        },
+        "glycated_hemoglobin": {
+          "n": 8077,
+          "n_nonfinite": 0,
+          "nll": 0.8841146306811758,
+          "mae": 0.3349814454737008,
+          "rmse": 0.5505409229494087,
+          "coverage90": 0.9406958028971153
+        },
+        "total_cholesterol": {
+          "n": 9626,
+          "n_nonfinite": 0,
+          "nll": 0.9451916294345657,
+          "mae": 0.49122685874662336,
+          "rmse": 0.6974507269970155,
+          "coverage90": 0.894452524413048
+        },
+        "triglycerides": {
+          "n": 9768,
+          "n_nonfinite": 0,
+          "nll": 1.1051198473104038,
+          "mae": 0.6401260903962727,
+          "rmse": 1.222113396320588,
+          "coverage90": 0.9313063063063063
+        },
+        "hdl_cholesterol": {
+          "n": 9724,
+          "n_nonfinite": 0,
+          "nll": 1.1862657874158777,
+          "mae": 0.232657229718767,
+          "rmse": 0.302006146681076,
+          "coverage90": 0.9235911147675854
+        },
+        "ldl_cholesterol": {
+          "n": 9643,
+          "n_nonfinite": 0,
+          "nll": 0.9754093031584096,
+          "mae": 0.42821516947553223,
+          "rmse": 0.604641977957902,
+          "coverage90": 0.9003422171523385
+        },
+        "creatinine": {
+          "n": 9677,
+          "n_nonfinite": 0,
+          "nll": 0.9200944473502343,
+          "mae": 7.939374143091622,
+          "rmse": 10.539443211965239,
+          "coverage90": 0.9151596569184665
+        },
+        "urea_nitrogen": {
+          "n": 9677,
+          "n_nonfinite": 0,
+          "nll": 1.2976700898802198,
+          "mae": 0.8653842219882578,
+          "rmse": 1.1049865484568224,
+          "coverage90": 0.9224966415211325
+        },
+        "uric_acid": {
+          "n": 9552,
+          "n_nonfinite": 0,
+          "nll": 1.079012179164686,
+          "mae": 51.05450206332679,
+          "rmse": 66.10011628594297,
+          "coverage90": 0.9155150753768844
+        },
+        "alt": {
+          "n": 9670,
+          "n_nonfinite": 0,
+          "nll": 1.0556934454962157,
+          "mae": 7.910149317332701,
+          "rmse": 15.624053947334874,
+          "coverage90": 0.9127197518097208
+        },
+        "ast": {
+          "n": 9693,
+          "n_nonfinite": 0,
+          "nll": 1.1592481011612774,
+          "mae": 4.341641242617612,
+          "rmse": 9.545786965053638,
+          "coverage90": 0.9320127927370268
+        },
+        "ggt": {
+          "n": 9684,
+          "n_nonfinite": 0,
+          "nll": 1.0843179617879846,
+          "mae": 14.31970774761222,
+          "rmse": 31.52207941997031,
+          "coverage90": 0.9147046674927716
+        },
+        "alkaline_phosphatase": {
+          "n": 9738,
+          "n_nonfinite": 0,
+          "nll": 1.3035000641850545,
+          "mae": 14.319048823489295,
+          "rmse": 18.726902438163023,
+          "coverage90": 0.9143561306223044
+        },
+        "albumin": {
+          "n": 9557,
+          "n_nonfinite": 0,
+          "nll": 1.2906561850573854,
+          "mae": 1.7915703523217634,
+          "rmse": 2.28944304200781,
+          "coverage90": 0.9102228732865962
+        },
+        "total_bilirubin": {
+          "n": 9640,
+          "n_nonfinite": 0,
+          "nll": 1.451236335957714,
+          "mae": 3.830086682694637,
+          "rmse": 5.576540609721432,
+          "coverage90": 0.9317427385892116
+        },
+        "urine_protein": {
+          "n": 9452,
+          "n_nonfinite": 0,
+          "nll": 0.4854378588133513,
+          "mae": 0.20567075751163774,
+          "rmse": 0.6439930449126722,
+          "brier": 0.22733128703541022,
+          "accuracy": 0.8641557342361404
+        },
+        "urine_glucose": {
+          "n": 9477,
+          "n_nonfinite": 0,
+          "nll": 0.15561563584056645,
+          "mae": 0.09486124300939115,
+          "rmse": 0.5967623950328608,
+          "brier": 0.05761548124441837,
+          "accuracy": 0.9675002637965601
+        },
+        "urine_ketone": {
+          "n": 9461,
+          "n_nonfinite": 0,
+          "nll": 0.2864871377748341,
+          "mae": 0.12017757108128105,
+          "rmse": 0.5351012694487752,
+          "brier": 0.11633631884676816,
+          "accuracy": 0.9370045449741042
+        },
+        "urine_specific_gravity": {
+          "n": 9388,
+          "n_nonfinite": 0,
+          "nll": 1.326085155094962,
+          "mae": 0.004721927287311198,
+          "rmse": 0.005816909997835499,
+          "coverage90": 0.8835747763101832
+        },
+        "urine_occult_blood": {
+          "n": 2116,
+          "n_nonfinite": 0,
+          "nll": 0.5289305092662879,
+          "mae": 0.3534971644612476,
+          "rmse": 1.0302604879193726,
+          "brier": 0.23655387268416642,
+          "accuracy": 0.8586956521739131
+        },
+        "urine_leukocyte": {
+          "n": 9395,
+          "n_nonfinite": 0,
+          "nll": 0.3599467322592603,
+          "mae": 0.2163916977115487,
+          "rmse": 0.8034650875343881,
+          "brier": 0.15193099534941754,
+          "accuracy": 0.9131452900478978
+        },
+        "urine_ph": {
+          "n": 9468,
+          "n_nonfinite": 0,
+          "nll": 1.386926420063591,
+          "mae": 0.465033252462423,
+          "rmse": 0.5890101675618835,
+          "coverage90": 0.8812843261512463
+        },
+        "tsh": {
+          "n": 4748,
+          "n_nonfinite": 0,
+          "nll": 1.3431202724187228,
+          "mae": 0.9263567647758052,
+          "rmse": 2.0968150619289276,
+          "coverage90": 0.9357624262847515
+        },
+        "free_t3": {
+          "n": 4536,
+          "n_nonfinite": 0,
+          "nll": 1.2256535600455927,
+          "mae": 0.43964370979731177,
+          "rmse": 0.5687223905457756,
+          "coverage90": 0.9166666666666666
+        },
+        "free_t4": {
+          "n": 4586,
+          "n_nonfinite": 0,
+          "nll": 1.2594791846209328,
+          "mae": 1.9551348238531698,
+          "rmse": 2.710880045556452,
+          "coverage90": 0.9036197121674662
+        },
+        "hbsag": {
+          "n": 2400,
+          "n_nonfinite": 0,
+          "nll": 0.1943470863640473,
+          "brier": 0.0994350477051934,
+          "accuracy": 0.94375,
+          "auroc": 0.7505289837298668,
+          "auprc": 0.2103492196563341
+        },
+        "hbsab": {
+          "n": 2393,
+          "n_nonfinite": 0,
+          "nll": 0.6993248819461357,
+          "brier": 0.5055506905029826,
+          "accuracy": 0.5148349352277476,
+          "auroc": 0.5205225366458899,
+          "auprc": 0.5183900469720333
+        },
+        "hbeag": {
+          "n": 2624,
+          "n_nonfinite": 0,
+          "nll": 0.010767607671410308,
+          "brier": 0.0023263474237219563,
+          "accuracy": 0.9988567073170732,
+          "auroc": 0.560727457713341,
+          "auprc": 0.003069081513978656
+        },
+        "hbeab": {
+          "n": 2685,
+          "n_nonfinite": 0,
+          "nll": 0.5172747187681814,
+          "brier": 0.337745097060954,
+          "accuracy": 0.7664804469273743,
+          "auroc": 0.6654151287599168,
+          "auprc": 0.45595084197504054
+        },
+        "hbcab": {
+          "n": 2630,
+          "n_nonfinite": 0,
+          "nll": 0.4752552556795792,
+          "brier": 0.303565118460995,
+          "accuracy": 0.7961977186311787,
+          "auroc": 0.6812886771206976,
+          "auprc": 0.42136652762862387
+        },
+        "hs_crp": {
+          "n": 8620,
+          "n_nonfinite": 0,
+          "nll": 1.332717709417208,
+          "mae": 1.154678611007962,
+          "rmse": 3.375851141746402,
+          "coverage90": 0.9244779582366589
+        },
+        "intraocular_pressure_left": {
+          "n": 9179,
+          "n_nonfinite": 0,
+          "nll": 1.2387491838963551,
+          "mae": 1.9207313229945835,
+          "rmse": 2.4834282694741843,
+          "coverage90": 0.9040200457566183
+        },
+        "intraocular_pressure_right": {
+          "n": 9184,
+          "n_nonfinite": 0,
+          "nll": 1.2508284112019465,
+          "mae": 1.9184406889378325,
+          "rmse": 2.479645224463166,
+          "coverage90": 0.9061411149825784
+        }
+      },
+      "community_basic": {
+        "height": {
+          "n": 0
+        },
+        "body_weight": {
+          "n": 0
+        },
+        "waist_circumference": {
+          "n": 0
+        },
+        "hip_circumference": {
+          "n": 0
+        },
+        "systolic_blood_pressure": {
+          "n": 0
+        },
+        "diastolic_blood_pressure": {
+          "n": 0
+        },
+        "heart_rate": {
+          "n": 0
+        },
+        "fasting_blood_glucose": {
+          "n": 19241,
+          "n_nonfinite": 0,
+          "nll": 1.273274630985477,
+          "mae": 0.6052536139154007,
+          "rmse": 1.1564432312718163,
+          "coverage90": 0.9353463957174784
+        },
+        "glycated_hemoglobin": {
+          "n": 16310,
+          "n_nonfinite": 0,
+          "nll": 1.1966845153259453,
+          "mae": 0.38381974050494255,
+          "rmse": 0.6937525654250717,
+          "coverage90": 0.9426732066217045
+        },
+        "total_cholesterol": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.4074423315823983,
+          "mae": 0.7052467807307254,
+          "rmse": 0.903808374263078,
+          "coverage90": 0.8755911240451073
+        },
+        "triglycerides": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.2322476116422612,
+          "mae": 0.7001111758942843,
+          "rmse": 1.3445832243276816,
+          "coverage90": 0.9333783713558177
+        },
+        "hdl_cholesterol": {
+          "n": 19192,
+          "n_nonfinite": 0,
+          "nll": 1.2619145442332227,
+          "mae": 0.24571997251337607,
+          "rmse": 0.31989542778454394,
+          "coverage90": 0.9346081700708628
+        },
+        "ldl_cholesterol": {
+          "n": 19191,
+          "n_nonfinite": 0,
+          "nll": 1.382340023196093,
+          "mae": 0.5885924951429458,
+          "rmse": 0.7513861916212978,
+          "coverage90": 0.907404512531916
+        },
+        "creatinine": {
+          "n": 19244,
+          "n_nonfinite": 0,
+          "nll": 0.9577966552735968,
+          "mae": 8.088674815011162,
+          "rmse": 10.75594066724765,
+          "coverage90": 0.9417480773228019
+        },
+        "urea_nitrogen": {
+          "n": 19245,
+          "n_nonfinite": 0,
+          "nll": 1.3370672647439283,
+          "mae": 0.8891747948971764,
+          "rmse": 1.1397174389086608,
+          "coverage90": 0.9289685632631852
+        },
+        "uric_acid": {
+          "n": 19245,
+          "n_nonfinite": 0,
+          "nll": 1.1264583734033136,
+          "mae": 53.70027410636611,
+          "rmse": 69.28141516741228,
+          "coverage90": 0.915874253052741
+        },
+        "alt": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.2433620045672,
+          "mae": 9.464649245201812,
+          "rmse": 18.711344545195104,
+          "coverage90": 0.9082783349789534
+        },
+        "ast": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.3352595417981823,
+          "mae": 5.175921176943258,
+          "rmse": 10.722006944362423,
+          "coverage90": 0.9257911967988359
+        },
+        "ggt": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.1969113684370847,
+          "mae": 15.40062881717389,
+          "rmse": 33.45105815341549,
+          "coverage90": 0.9218936756223042
+        },
+        "alkaline_phosphatase": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.323497301555185,
+          "mae": 14.403851062252755,
+          "rmse": 19.16168645276509,
+          "coverage90": 0.9253234942576521
+        },
+        "albumin": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.3175317839844332,
+          "mae": 1.8476948185898892,
+          "rmse": 2.347191925096056,
+          "coverage90": 0.9043808138024216
+        },
+        "total_bilirubin": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.5367445360929883,
+          "mae": 3.9271493236168182,
+          "rmse": 6.000752376440276,
+          "coverage90": 0.9329106688146339
+        },
+        "urine_protein": {
+          "n": 18796,
+          "n_nonfinite": 0,
+          "nll": 0.5702500836889163,
+          "mae": 0.2461693977442009,
+          "rmse": 0.7434540899250915,
+          "brier": 0.26138902001874453,
+          "accuracy": 0.8531602468610343
+        },
+        "urine_glucose": {
+          "n": 18796,
+          "n_nonfinite": 0,
+          "nll": 0.19038455831598758,
+          "mae": 0.11662055756543946,
+          "rmse": 0.6894301245041001,
+          "brier": 0.06757676174585796,
+          "accuracy": 0.9646201319429666
+        },
+        "urine_ketone": {
+          "n": 18796,
+          "n_nonfinite": 0,
+          "nll": 0.2940249264679985,
+          "mae": 0.11811023622047244,
+          "rmse": 0.5340103527279224,
+          "brier": 0.11508125266104588,
+          "accuracy": 0.9389763779527559
+        },
+        "urine_specific_gravity": {
+          "n": 18794,
+          "n_nonfinite": 0,
+          "nll": 1.3837314905653588,
+          "mae": 0.004974683536786123,
+          "rmse": 0.006131930740227461,
+          "coverage90": 0.8938491007768437
+        },
+        "urine_occult_blood": {
+          "n": 4299,
+          "n_nonfinite": 0,
+          "nll": 0.6441006086865283,
+          "mae": 0.4868574086996976,
+          "rmse": 1.2499825539605989,
+          "brier": 0.29602496424835234,
+          "accuracy": 0.8278669458013491
+        },
+        "urine_leukocyte": {
+          "n": 18796,
+          "n_nonfinite": 0,
+          "nll": 0.3634378502857786,
+          "mae": 0.21685464992551606,
+          "rmse": 0.8052551380849521,
+          "brier": 0.1531325506407187,
+          "accuracy": 0.912640987444137
+        },
+        "urine_ph": {
+          "n": 18796,
+          "n_nonfinite": 0,
+          "nll": 1.4032063470997522,
+          "mae": 0.4636908297594815,
+          "rmse": 0.5941706324863278,
+          "coverage90": 0.8900297935731006
+        },
+        "tsh": {
+          "n": 9422,
+          "n_nonfinite": 0,
+          "nll": 1.3674643131364308,
+          "mae": 0.9406468217131814,
+          "rmse": 2.168714459382795,
+          "coverage90": 0.9232646996391425
+        },
+        "free_t3": {
+          "n": 9088,
+          "n_nonfinite": 0,
+          "nll": 1.2460024887731245,
+          "mae": 0.4421499784041168,
+          "rmse": 0.587656950948487,
+          "coverage90": 0.9391505281690141
+        },
+        "free_t4": {
+          "n": 9083,
+          "n_nonfinite": 0,
+          "nll": 1.3570939288111006,
+          "mae": 2.2661692505896203,
+          "rmse": 2.951634128975858,
+          "coverage90": 0.9053176263349114
+        },
+        "hbsag": {
+          "n": 4832,
+          "n_nonfinite": 0,
+          "nll": 0.22954400985121728,
+          "brier": 0.11491990365840525,
+          "accuracy": 0.9385347682119205,
+          "auroc": 0.586433240898511,
+          "auprc": 0.0814667905378022
+        },
+        "hbsab": {
+          "n": 4828,
+          "n_nonfinite": 0,
+          "nll": 0.7088764581779637,
+          "brier": 0.5145704475070612,
+          "accuracy": 0.4944076222038111,
+          "auroc": 0.4923504990801,
+          "auprc": 0.5036231897408353
+        },
+        "hbeag": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.013460311651542912,
+          "brier": 0.002698414321687016,
+          "accuracy": 0.9986784972626015,
+          "auroc": 0.3753173102889549,
+          "auprc": 0.0011393518790088633
+        },
+        "hbeab": {
+          "n": 5298,
+          "n_nonfinite": 0,
+          "nll": 0.5422897294605933,
+          "brier": 0.3575009336744422,
+          "accuracy": 0.7634956587391468,
+          "auroc": 0.5645479773142726,
+          "auprc": 0.2685868669516245
+        },
+        "hbcab": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.4900200541503314,
+          "brier": 0.3130840250961032,
+          "accuracy": 0.8030960921276195,
+          "auroc": 0.5835431634813504,
+          "auprc": 0.22816252835559483
+        },
+        "hs_crp": {
+          "n": 17134,
+          "n_nonfinite": 0,
+          "nll": 1.3302476222363624,
+          "mae": 1.1767006240569655,
+          "rmse": 3.7150128094078965,
+          "coverage90": 0.9339325318081009
+        },
+        "intraocular_pressure_left": {
+          "n": 18145,
+          "n_nonfinite": 0,
+          "nll": 1.382673550122509,
+          "mae": 2.236698032360862,
+          "rmse": 2.8298203968209656,
+          "coverage90": 0.9019013502342244
+        },
+        "intraocular_pressure_right": {
+          "n": 18151,
+          "n_nonfinite": 0,
+          "nll": 1.3917001162624025,
+          "mae": 2.210084559441066,
+          "rmse": 2.8166988806445037,
+          "coverage90": 0.8888766459148256
+        }
+      },
+      "community_plus_routine": {
+        "height": {
+          "n": 0
+        },
+        "body_weight": {
+          "n": 0
+        },
+        "waist_circumference": {
+          "n": 0
+        },
+        "hip_circumference": {
+          "n": 0
+        },
+        "systolic_blood_pressure": {
+          "n": 0
+        },
+        "diastolic_blood_pressure": {
+          "n": 0
+        },
+        "heart_rate": {
+          "n": 0
+        },
+        "fasting_blood_glucose": {
+          "n": 0
+        },
+        "glycated_hemoglobin": {
+          "n": 16310,
+          "n_nonfinite": 0,
+          "nll": 0.5738994705220293,
+          "mae": 0.2602422156753408,
+          "rmse": 0.3690428771801191,
+          "coverage90": 0.9256284488044144
+        },
+        "total_cholesterol": {
+          "n": 0
+        },
+        "triglycerides": {
+          "n": 0
+        },
+        "hdl_cholesterol": {
+          "n": 0
+        },
+        "ldl_cholesterol": {
+          "n": 0
+        },
+        "creatinine": {
+          "n": 0
+        },
+        "urea_nitrogen": {
+          "n": 0
+        },
+        "uric_acid": {
+          "n": 0
+        },
+        "alt": {
+          "n": 0
+        },
+        "ast": {
+          "n": 0
+        },
+        "ggt": {
+          "n": 0
+        },
+        "alkaline_phosphatase": {
+          "n": 0
+        },
+        "albumin": {
+          "n": 0
+        },
+        "total_bilirubin": {
+          "n": 0
+        },
+        "urine_protein": {
+          "n": 0
+        },
+        "urine_glucose": {
+          "n": 0
+        },
+        "urine_ketone": {
+          "n": 0
+        },
+        "urine_specific_gravity": {
+          "n": 0
+        },
+        "urine_occult_blood": {
+          "n": 0
+        },
+        "urine_leukocyte": {
+          "n": 0
+        },
+        "urine_ph": {
+          "n": 0
+        },
+        "tsh": {
+          "n": 9422,
+          "n_nonfinite": 0,
+          "nll": 1.3521026723101965,
+          "mae": 0.9384489446626462,
+          "rmse": 2.1609350439441095,
+          "coverage90": 0.9435364041604755
+        },
+        "free_t3": {
+          "n": 9088,
+          "n_nonfinite": 0,
+          "nll": 1.1980834281957389,
+          "mae": 0.42553531557644614,
+          "rmse": 0.5680636022391605,
+          "coverage90": 0.8955765845070423
+        },
+        "free_t4": {
+          "n": 9083,
+          "n_nonfinite": 0,
+          "nll": 0.9744581918190806,
+          "mae": 1.5075874846230704,
+          "rmse": 2.1111028514925967,
+          "coverage90": 0.9391170318176814
+        },
+        "hbsag": {
+          "n": 4832,
+          "n_nonfinite": 0,
+          "nll": 0.22581633067360019,
+          "brier": 0.1133780415646769,
+          "accuracy": 0.9385347682119205,
+          "auroc": 0.6289948362715727,
+          "auprc": 0.12212015232861695
+        },
+        "hbsab": {
+          "n": 4828,
+          "n_nonfinite": 0,
+          "nll": 0.7045568015481528,
+          "brier": 0.5109575187888059,
+          "accuracy": 0.498135874067937,
+          "auroc": 0.5089355589422523,
+          "auprc": 0.5140274031280789
+        },
+        "hbeag": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.012175103360996108,
+          "brier": 0.0026984815696021592,
+          "accuracy": 0.9986784972626015,
+          "auroc": 0.4668647042938158,
+          "auprc": 0.0015062483954131544
+        },
+        "hbeab": {
+          "n": 5298,
+          "n_nonfinite": 0,
+          "nll": 0.5413237852695534,
+          "brier": 0.3571495617159029,
+          "accuracy": 0.7634956587391468,
+          "auroc": 0.5782277786711152,
+          "auprc": 0.280166369895611
+        },
+        "hbcab": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.4855803594998021,
+          "brier": 0.310077036372789,
+          "accuracy": 0.8030960921276195,
+          "auroc": 0.6003166158882216,
+          "auprc": 0.25532473198605693
+        },
+        "hs_crp": {
+          "n": 17134,
+          "n_nonfinite": 0,
+          "nll": 1.2452012445645984,
+          "mae": 1.1233202740875106,
+          "rmse": 3.6698300921149825,
+          "coverage90": 0.9299638146375627
+        },
+        "intraocular_pressure_left": {
+          "n": 18145,
+          "n_nonfinite": 0,
+          "nll": 1.3690063385045854,
+          "mae": 2.2086840274898867,
+          "rmse": 2.793576325633798,
+          "coverage90": 0.8916505924497107
+        },
+        "intraocular_pressure_right": {
+          "n": 18151,
+          "n_nonfinite": 0,
+          "nll": 1.3805217043924793,
+          "mae": 2.189453373620366,
+          "rmse": 2.7812849462902234,
+          "coverage90": 0.9136135750096414
+        }
+      }
+    },
+    "careo_pwm": {
+      "random": {
+        "height": {
+          "n": 7759,
+          "n_nonfinite": 0,
+          "nll": 1.0041115485773675,
+          "mae": 4.184966498695248,
+          "rmse": 5.260592540104203,
+          "coverage90": 0.8953473385745586
+        },
+        "body_weight": {
+          "n": 7700,
+          "n_nonfinite": 0,
+          "nll": 0.5910209575969125,
+          "mae": 4.517498188037931,
+          "rmse": 6.098279481694537,
+          "coverage90": 0.8963636363636364
+        },
+        "waist_circumference": {
+          "n": 7758,
+          "n_nonfinite": 0,
+          "nll": 0.6734141409346729,
+          "mae": 3.7742488234693212,
+          "rmse": 4.979566909133359,
+          "coverage90": 0.9020366073730343
+        },
+        "hip_circumference": {
+          "n": 7730,
+          "n_nonfinite": 0,
+          "nll": 0.8966513063013015,
+          "mae": 2.82085713068911,
+          "rmse": 3.7642321495314803,
+          "coverage90": 0.9050452781371281
+        },
+        "systolic_blood_pressure": {
+          "n": 9615,
+          "n_nonfinite": 0,
+          "nll": 1.109796133397495,
+          "mae": 9.441733276567597,
+          "rmse": 12.194267445833633,
+          "coverage90": 0.9065002600104004
+        },
+        "diastolic_blood_pressure": {
+          "n": 9652,
+          "n_nonfinite": 0,
+          "nll": 1.167455393317797,
+          "mae": 6.638553037313043,
+          "rmse": 8.418052861639572,
+          "coverage90": 0.9056154164939909
+        },
+        "heart_rate": {
+          "n": 9524,
+          "n_nonfinite": 0,
+          "nll": 1.3855868169731356,
+          "mae": 8.474453500556212,
+          "rmse": 10.713181922691016,
+          "coverage90": 0.9036119277614447
+        },
+        "fasting_blood_glucose": {
+          "n": 9680,
+          "n_nonfinite": 0,
+          "nll": 0.8719457709611467,
+          "mae": 0.5495458449101929,
+          "rmse": 0.9268782728903074,
+          "coverage90": 0.9298553719008265
+        },
+        "glycated_hemoglobin": {
+          "n": 8077,
+          "n_nonfinite": 0,
+          "nll": 0.8551930025537946,
+          "mae": 0.33100432639386246,
+          "rmse": 0.5345254961630743,
+          "coverage90": 0.9191531509223722
+        },
+        "total_cholesterol": {
+          "n": 9626,
+          "n_nonfinite": 0,
+          "nll": 0.946892766935417,
+          "mae": 0.5039980473197615,
+          "rmse": 0.6959044845018079,
+          "coverage90": 0.8996467899439019
+        },
+        "triglycerides": {
+          "n": 9768,
+          "n_nonfinite": 0,
+          "nll": 1.1181140654364041,
+          "mae": 0.6501310002873818,
+          "rmse": 1.2043566527429406,
+          "coverage90": 0.9498361998361998
+        },
+        "hdl_cholesterol": {
+          "n": 9724,
+          "n_nonfinite": 0,
+          "nll": 1.1963627761767757,
+          "mae": 0.23042019407657222,
+          "rmse": 0.30361854101374575,
+          "coverage90": 0.9091937474290416
+        },
+        "ldl_cholesterol": {
+          "n": 9643,
+          "n_nonfinite": 0,
+          "nll": 0.9245315294074884,
+          "mae": 0.4186887366028166,
+          "rmse": 0.5855666505448415,
+          "coverage90": 0.927304780669916
+        },
+        "creatinine": {
+          "n": 9677,
+          "n_nonfinite": 0,
+          "nll": 0.9086662164104863,
+          "mae": 7.981474521845749,
+          "rmse": 10.536626870793167,
+          "coverage90": 0.927353518652475
+        },
+        "urea_nitrogen": {
+          "n": 9677,
+          "n_nonfinite": 0,
+          "nll": 1.3063749100122928,
+          "mae": 0.8732029723276241,
+          "rmse": 1.1230506376513532,
+          "coverage90": 0.9143329544280252
+        },
+        "uric_acid": {
+          "n": 9552,
+          "n_nonfinite": 0,
+          "nll": 1.091039945811458,
+          "mae": 52.00563273764258,
+          "rmse": 66.85631789444089,
+          "coverage90": 0.9188651591289783
+        },
+        "alt": {
+          "n": 9670,
+          "n_nonfinite": 0,
+          "nll": 1.0194653140405772,
+          "mae": 7.673888441658543,
+          "rmse": 15.397545753242184,
+          "coverage90": 0.8922440537745605
+        },
+        "ast": {
+          "n": 9693,
+          "n_nonfinite": 0,
+          "nll": 1.1174508557518392,
+          "mae": 4.287189330472666,
+          "rmse": 9.368570869355088,
+          "coverage90": 0.9130300216651192
+        },
+        "ggt": {
+          "n": 9684,
+          "n_nonfinite": 0,
+          "nll": 1.0747181260070615,
+          "mae": 14.284442196482315,
+          "rmse": 31.211288057336912,
+          "coverage90": 0.9181123502684841
+        },
+        "alkaline_phosphatase": {
+          "n": 9738,
+          "n_nonfinite": 0,
+          "nll": 1.2786209639007888,
+          "mae": 13.987933489379941,
+          "rmse": 18.52791082281386,
+          "coverage90": 0.9176422263298418
+        },
+        "albumin": {
+          "n": 9557,
+          "n_nonfinite": 0,
+          "nll": 1.2938662037786757,
+          "mae": 1.8032318061253623,
+          "rmse": 2.2994089776526683,
+          "coverage90": 0.9177566181856232
+        },
+        "total_bilirubin": {
+          "n": 9640,
+          "n_nonfinite": 0,
+          "nll": 1.4513806250822,
+          "mae": 3.750001230822331,
+          "rmse": 5.572876574482155,
+          "coverage90": 0.9318464730290457
+        },
+        "urine_protein": {
+          "n": 9452,
+          "n_nonfinite": 0,
+          "nll": 0.4704763166596338,
+          "mae": 0.1998518831993229,
+          "rmse": 0.6366404364171522,
+          "brier": 0.22168265140033816,
+          "accuracy": 0.8681760473973762
+        },
+        "urine_glucose": {
+          "n": 9477,
+          "n_nonfinite": 0,
+          "nll": 0.15459936439943858,
+          "mae": 0.09728817136224543,
+          "rmse": 0.6068442946008701,
+          "brier": 0.057559072532698236,
+          "accuracy": 0.9670781893004116
+        },
+        "urine_ketone": {
+          "n": 9461,
+          "n_nonfinite": 0,
+          "nll": 0.28224982585931957,
+          "mae": 0.12081175351442765,
+          "rmse": 0.5374663694579198,
+          "brier": 0.1156846518237978,
+          "accuracy": 0.9368988479019131
+        },
+        "urine_specific_gravity": {
+          "n": 9388,
+          "n_nonfinite": 0,
+          "nll": 1.35068464876938,
+          "mae": 0.0048602742383100405,
+          "rmse": 0.005972676482704469,
+          "coverage90": 0.9170217298679165
+        },
+        "urine_occult_blood": {
+          "n": 2116,
+          "n_nonfinite": 0,
+          "nll": 0.4795159888061963,
+          "mae": 0.31616257088846883,
+          "rmse": 0.996923433721574,
+          "brier": 0.20532825554593326,
+          "accuracy": 0.8818525519848771
+        },
+        "urine_leukocyte": {
+          "n": 9395,
+          "n_nonfinite": 0,
+          "nll": 0.3529941259079614,
+          "mae": 0.2163916977115487,
+          "rmse": 0.8034650875343881,
+          "brier": 0.15008854929540882,
+          "accuracy": 0.9131452900478978
+        },
+        "urine_ph": {
+          "n": 9468,
+          "n_nonfinite": 0,
+          "nll": 1.3871560837902799,
+          "mae": 0.4652089087262238,
+          "rmse": 0.5900774204345893,
+          "coverage90": 0.8916349809885932
+        },
+        "tsh": {
+          "n": 4748,
+          "n_nonfinite": 0,
+          "nll": 1.3268149598333043,
+          "mae": 0.9238738656489515,
+          "rmse": 2.0861555596007855,
+          "coverage90": 0.9323925863521483
+        },
+        "free_t3": {
+          "n": 4536,
+          "n_nonfinite": 0,
+          "nll": 1.215868702022274,
+          "mae": 0.43802552983569104,
+          "rmse": 0.5709064592003597,
+          "coverage90": 0.9045414462081128
+        },
+        "free_t4": {
+          "n": 4586,
+          "n_nonfinite": 0,
+          "nll": 1.2651833255322658,
+          "mae": 1.9644963344021615,
+          "rmse": 2.770646381943516,
+          "coverage90": 0.9044919319668556
+        },
+        "hbsag": {
+          "n": 2400,
+          "n_nonfinite": 0,
+          "nll": 0.20981181848982286,
+          "brier": 0.10487563789528162,
+          "accuracy": 0.94375,
+          "auroc": 0.6576240699861009,
+          "auprc": 0.10153955685337471
+        },
+        "hbsab": {
+          "n": 2393,
+          "n_nonfinite": 0,
+          "nll": 0.6931329332130393,
+          "brier": 0.4999744162600877,
+          "accuracy": 0.5156707062264939,
+          "auroc": 0.522404258202797,
+          "auprc": 0.5193845385040464
+        },
+        "hbeag": {
+          "n": 2624,
+          "n_nonfinite": 0,
+          "nll": 0.010105677848826215,
+          "brier": 0.002311187008337637,
+          "accuracy": 0.9988567073170732,
+          "auroc": 0.5525880707109245,
+          "auprc": 0.001969102387270144
+        },
+        "hbeab": {
+          "n": 2685,
+          "n_nonfinite": 0,
+          "nll": 0.5437801959251527,
+          "brier": 0.3599979505969751,
+          "accuracy": 0.758659217877095,
+          "auroc": 0.590341794093226,
+          "auprc": 0.2982684926302833
+        },
+        "hbcab": {
+          "n": 2630,
+          "n_nonfinite": 0,
+          "nll": 0.5059452487256548,
+          "brier": 0.3259012544391471,
+          "accuracy": 0.7923954372623574,
+          "auroc": 0.5863738929490144,
+          "auprc": 0.2699326720019839
+        },
+        "hs_crp": {
+          "n": 8620,
+          "n_nonfinite": 0,
+          "nll": 1.322818305439836,
+          "mae": 1.166791851519636,
+          "rmse": 3.3550975073830194,
+          "coverage90": 0.9435034802784222
+        },
+        "intraocular_pressure_left": {
+          "n": 9179,
+          "n_nonfinite": 0,
+          "nll": 1.248207095291661,
+          "mae": 1.9460469385885362,
+          "rmse": 2.519570977240074,
+          "coverage90": 0.9050005447216473
+        },
+        "intraocular_pressure_right": {
+          "n": 9184,
+          "n_nonfinite": 0,
+          "nll": 1.2662685127314295,
+          "mae": 1.9661758833087213,
+          "rmse": 2.5170455287248656,
+          "coverage90": 0.912020905923345
+        }
+      },
+      "community_basic": {
+        "height": {
+          "n": 0
+        },
+        "body_weight": {
+          "n": 0
+        },
+        "waist_circumference": {
+          "n": 0
+        },
+        "hip_circumference": {
+          "n": 0
+        },
+        "systolic_blood_pressure": {
+          "n": 0
+        },
+        "diastolic_blood_pressure": {
+          "n": 0
+        },
+        "heart_rate": {
+          "n": 0
+        },
+        "fasting_blood_glucose": {
+          "n": 19241,
+          "n_nonfinite": 0,
+          "nll": 1.2019982555234194,
+          "mae": 0.6263396179813139,
+          "rmse": 1.148312602951135,
+          "coverage90": 0.9458448105607816
+        },
+        "glycated_hemoglobin": {
+          "n": 16310,
+          "n_nonfinite": 0,
+          "nll": 1.182957915384642,
+          "mae": 0.38974569680649773,
+          "rmse": 0.6918405988939239,
+          "coverage90": 0.9366033108522379
+        },
+        "total_cholesterol": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.380965906209462,
+          "mae": 0.7022141820479825,
+          "rmse": 0.8947770469661868,
+          "coverage90": 0.9134230629319753
+        },
+        "triglycerides": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.2289985576687477,
+          "mae": 0.707678838324402,
+          "rmse": 1.327398634786614,
+          "coverage90": 0.9468378111521073
+        },
+        "hdl_cholesterol": {
+          "n": 19192,
+          "n_nonfinite": 0,
+          "nll": 1.2586190267975814,
+          "mae": 0.24442048626246607,
+          "rmse": 0.3202518743754174,
+          "coverage90": 0.9131929970821175
+        },
+        "ldl_cholesterol": {
+          "n": 19191,
+          "n_nonfinite": 0,
+          "nll": 1.3742793686107562,
+          "mae": 0.5853086958975171,
+          "rmse": 0.7448854797524003,
+          "coverage90": 0.9172528789536762
+        },
+        "creatinine": {
+          "n": 19244,
+          "n_nonfinite": 0,
+          "nll": 0.9297444980318951,
+          "mae": 8.07454798785222,
+          "rmse": 10.68025967581392,
+          "coverage90": 0.9240802327998338
+        },
+        "urea_nitrogen": {
+          "n": 19245,
+          "n_nonfinite": 0,
+          "nll": 1.324917502870043,
+          "mae": 0.8814400180305358,
+          "rmse": 1.136917688817549,
+          "coverage90": 0.9202390231228891
+        },
+        "uric_acid": {
+          "n": 19245,
+          "n_nonfinite": 0,
+          "nll": 1.125401890635545,
+          "mae": 53.695255569695064,
+          "rmse": 69.1514517308868,
+          "coverage90": 0.9212262925435178
+        },
+        "alt": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.2356134831255925,
+          "mae": 9.479489468430751,
+          "rmse": 18.460701794468502,
+          "coverage90": 0.9229849815517331
+        },
+        "ast": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.3333630120626703,
+          "mae": 5.208009996415144,
+          "rmse": 10.651868050122623,
+          "coverage90": 0.9312477264459803
+        },
+        "ggt": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.1955415899343722,
+          "mae": 15.539314075598197,
+          "rmse": 33.13502514360375,
+          "coverage90": 0.926778568830224
+        },
+        "alkaline_phosphatase": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.3073560529219357,
+          "mae": 14.12560050702179,
+          "rmse": 18.93193128498932,
+          "coverage90": 0.9235566179909578
+        },
+        "albumin": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.3110077759390528,
+          "mae": 1.8404427845526503,
+          "rmse": 2.3361223563996893,
+          "coverage90": 0.9165410798732007
+        },
+        "total_bilirubin": {
+          "n": 19243,
+          "n_nonfinite": 0,
+          "nll": 1.5251014933177747,
+          "mae": 3.866097851967924,
+          "rmse": 5.988591487137689,
+          "coverage90": 0.9330146027126748
+        },
+        "urine_protein": {
+          "n": 18796,
+          "n_nonfinite": 0,
+          "nll": 0.5681228343586384,
+          "mae": 0.2461693977442009,
+          "rmse": 0.7434540899250915,
+          "brier": 0.26115481954061953,
+          "accuracy": 0.8531602468610343
+        },
+        "urine_glucose": {
+          "n": 18796,
+          "n_nonfinite": 0,
+          "nll": 0.19053038055504107,
+          "mae": 0.11662055756543946,
+          "rmse": 0.6894301245041001,
+          "brier": 0.06763946266584772,
+          "accuracy": 0.9646201319429666
+        },
+        "urine_ketone": {
+          "n": 18796,
+          "n_nonfinite": 0,
+          "nll": 0.29343255296687615,
+          "mae": 0.11811023622047244,
+          "rmse": 0.5340103527279224,
+          "brier": 0.11510879587694722,
+          "accuracy": 0.9389763779527559
+        },
+        "urine_specific_gravity": {
+          "n": 18794,
+          "n_nonfinite": 0,
+          "nll": 1.3795380003602087,
+          "mae": 0.0049729871270988045,
+          "rmse": 0.006123903370535424,
+          "coverage90": 0.9164627008619772
+        },
+        "urine_occult_blood": {
+          "n": 4299,
+          "n_nonfinite": 0,
+          "nll": 0.6530854873417576,
+          "mae": 0.4868574086996976,
+          "rmse": 1.2499825539605989,
+          "brier": 0.2962226675225254,
+          "accuracy": 0.8278669458013491
+        },
+        "urine_leukocyte": {
+          "n": 18796,
+          "n_nonfinite": 0,
+          "nll": 0.3575687311648069,
+          "mae": 0.21685464992551606,
+          "rmse": 0.8052551380849521,
+          "brier": 0.1515534236508368,
+          "accuracy": 0.912640987444137
+        },
+        "urine_ph": {
+          "n": 18796,
+          "n_nonfinite": 0,
+          "nll": 1.401246322441215,
+          "mae": 0.4610058290378107,
+          "rmse": 0.5938235608587986,
+          "coverage90": 0.8692274952117471
+        },
+        "tsh": {
+          "n": 9422,
+          "n_nonfinite": 0,
+          "nll": 1.3707816433274718,
+          "mae": 0.9417132640592376,
+          "rmse": 2.1668218369109185,
+          "coverage90": 0.9374867331776693
+        },
+        "free_t3": {
+          "n": 9088,
+          "n_nonfinite": 0,
+          "nll": 1.2389616846219742,
+          "mae": 0.43943522915465605,
+          "rmse": 0.5842861004034865,
+          "coverage90": 0.9239656690140845
+        },
+        "free_t4": {
+          "n": 9083,
+          "n_nonfinite": 0,
+          "nll": 1.3542369897961477,
+          "mae": 2.260705757929712,
+          "rmse": 2.9449362865960382,
+          "coverage90": 0.9244742926345921
+        },
+        "hbsag": {
+          "n": 4832,
+          "n_nonfinite": 0,
+          "nll": 0.22779323019829176,
+          "brier": 0.11471578387576216,
+          "accuracy": 0.9385347682119205,
+          "auroc": 0.6137286128465842,
+          "auprc": 0.0884443662791998
+        },
+        "hbsab": {
+          "n": 4828,
+          "n_nonfinite": 0,
+          "nll": 0.6957230335012434,
+          "brier": 0.5025580699719392,
+          "accuracy": 0.5072493786246893,
+          "auroc": 0.5227167257050279,
+          "auprc": 0.5315401925241094
+        },
+        "hbeag": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.012178578692625827,
+          "brier": 0.0026727262772428964,
+          "accuracy": 0.9986784972626015,
+          "auroc": 0.5237915203888739,
+          "auprc": 0.017912585125062223
+        },
+        "hbeab": {
+          "n": 5298,
+          "n_nonfinite": 0,
+          "nll": 0.5411742485230766,
+          "brier": 0.3572949514097781,
+          "accuracy": 0.7634956587391468,
+          "auroc": 0.5748523444844857,
+          "auprc": 0.27561404605276096
+        },
+        "hbcab": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.4888228117537545,
+          "brier": 0.3125507414617981,
+          "accuracy": 0.8030960921276195,
+          "auroc": 0.5834392626239542,
+          "auprc": 0.23439674689674772
+        },
+        "hs_crp": {
+          "n": 17134,
+          "n_nonfinite": 0,
+          "nll": 1.3306566755252975,
+          "mae": 1.1800182475105678,
+          "rmse": 3.7128578336105282,
+          "coverage90": 0.9380179759542431
+        },
+        "intraocular_pressure_left": {
+          "n": 18145,
+          "n_nonfinite": 0,
+          "nll": 1.383677217223791,
+          "mae": 2.2412665904270628,
+          "rmse": 2.8359133657227877,
+          "coverage90": 0.9084045191512814
+        },
+        "intraocular_pressure_right": {
+          "n": 18151,
+          "n_nonfinite": 0,
+          "nll": 1.392334686424973,
+          "mae": 2.2251581202664106,
+          "rmse": 2.823040223525638,
+          "coverage90": 0.9098121315629993
+        }
+      },
+      "community_plus_routine": {
+        "height": {
+          "n": 0
+        },
+        "body_weight": {
+          "n": 0
+        },
+        "waist_circumference": {
+          "n": 0
+        },
+        "hip_circumference": {
+          "n": 0
+        },
+        "systolic_blood_pressure": {
+          "n": 0
+        },
+        "diastolic_blood_pressure": {
+          "n": 0
+        },
+        "heart_rate": {
+          "n": 0
+        },
+        "fasting_blood_glucose": {
+          "n": 0
+        },
+        "glycated_hemoglobin": {
+          "n": 16310,
+          "n_nonfinite": 0,
+          "nll": 0.5661150528842783,
+          "mae": 0.2585800461203495,
+          "rmse": 0.3734776702298811,
+          "coverage90": 0.9160024524831392
+        },
+        "total_cholesterol": {
+          "n": 0
+        },
+        "triglycerides": {
+          "n": 0
+        },
+        "hdl_cholesterol": {
+          "n": 0
+        },
+        "ldl_cholesterol": {
+          "n": 0
+        },
+        "creatinine": {
+          "n": 0
+        },
+        "urea_nitrogen": {
+          "n": 0
+        },
+        "uric_acid": {
+          "n": 0
+        },
+        "alt": {
+          "n": 0
+        },
+        "ast": {
+          "n": 0
+        },
+        "ggt": {
+          "n": 0
+        },
+        "alkaline_phosphatase": {
+          "n": 0
+        },
+        "albumin": {
+          "n": 0
+        },
+        "total_bilirubin": {
+          "n": 0
+        },
+        "urine_protein": {
+          "n": 0
+        },
+        "urine_glucose": {
+          "n": 0
+        },
+        "urine_ketone": {
+          "n": 0
+        },
+        "urine_specific_gravity": {
+          "n": 0
+        },
+        "urine_occult_blood": {
+          "n": 0
+        },
+        "urine_leukocyte": {
+          "n": 0
+        },
+        "urine_ph": {
+          "n": 0
+        },
+        "tsh": {
+          "n": 9422,
+          "n_nonfinite": 0,
+          "nll": 1.3448176017625713,
+          "mae": 0.9381640324797974,
+          "rmse": 2.159917451026021,
+          "coverage90": 0.926873275313097
+        },
+        "free_t3": {
+          "n": 9088,
+          "n_nonfinite": 0,
+          "nll": 1.1850227720134368,
+          "mae": 0.42556837955469723,
+          "rmse": 0.5688425530410813,
+          "coverage90": 0.9086707746478874
+        },
+        "free_t4": {
+          "n": 9083,
+          "n_nonfinite": 0,
+          "nll": 0.9369895080833461,
+          "mae": 1.4761225305495527,
+          "rmse": 2.090948743466531,
+          "coverage90": 0.9179786414180336
+        },
+        "hbsag": {
+          "n": 4832,
+          "n_nonfinite": 0,
+          "nll": 0.22152212408536928,
+          "brier": 0.11255123909920794,
+          "accuracy": 0.9381208609271523,
+          "auroc": 0.6593928999662186,
+          "auprc": 0.13209139748626786
+        },
+        "hbsab": {
+          "n": 4828,
+          "n_nonfinite": 0,
+          "nll": 0.6955229140517253,
+          "brier": 0.5023511770605412,
+          "accuracy": 0.5068351284175642,
+          "auroc": 0.5179526388774474,
+          "auprc": 0.5225431348971452
+        },
+        "hbeag": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.011380618319275525,
+          "brier": 0.0026956469258489018,
+          "accuracy": 0.9986784972626015,
+          "auroc": 0.7076964623278423,
+          "auprc": 0.005371687648509916
+        },
+        "hbeab": {
+          "n": 5298,
+          "n_nonfinite": 0,
+          "nll": 0.540535442733558,
+          "brier": 0.35640077501623596,
+          "accuracy": 0.763684409211023,
+          "auroc": 0.5817353062168719,
+          "auprc": 0.2895083070239636
+        },
+        "hbcab": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.4878841225540653,
+          "brier": 0.3113490758614085,
+          "accuracy": 0.8030960921276195,
+          "auroc": 0.5971714174826602,
+          "auprc": 0.2582364356707124
+        },
+        "hs_crp": {
+          "n": 17134,
+          "n_nonfinite": 0,
+          "nll": 1.2561359544979176,
+          "mae": 1.1536542409392059,
+          "rmse": 3.64522647124292,
+          "coverage90": 0.9458970468075172
+        },
+        "intraocular_pressure_left": {
+          "n": 18145,
+          "n_nonfinite": 0,
+          "nll": 1.3616464281236411,
+          "mae": 2.2005747617506053,
+          "rmse": 2.7867596911876564,
+          "coverage90": 0.8983742077707357
+        },
+        "intraocular_pressure_right": {
+          "n": 18151,
+          "n_nonfinite": 0,
+          "nll": 1.373596025040263,
+          "mae": 2.1945013114711185,
+          "rmse": 2.782478209338103,
+          "coverage90": 0.9041375130846785
+        }
+      }
+    }
+  },
+  "task_nll": {
+    "population": {
+      "random": {
+        "n": 315486,
+        "nll": 1.2434720414321943
+      },
+      "community_basic": {
+        "n": 509260,
+        "nll": 1.205882515522089
+      },
+      "community_plus_routine": {
+        "n": 122885,
+        "nll": 1.1934198747390843
+      }
+    },
+    "conditional": {
+      "random": {
+        "n": 315486,
+        "nll": 1.1553707779983065
+      },
+      "community_basic": {
+        "n": 509260,
+        "nll": 1.1337416724490306
+      },
+      "community_plus_routine": {
+        "n": 122885,
+        "nll": 1.1635750342070825
+      }
+    },
+    "tabular": {
+      "random": {
+        "n": 315486,
+        "nll": 1.0057338816028838
+      },
+      "community_basic": {
+        "n": 509260,
+        "nll": 1.1114155107765473
+      },
+      "community_plus_routine": {
+        "n": 122885,
+        "nll": 1.0015057503864673
+      }
+    },
+    "careo_pwm": {
+      "random": {
+        "n": 315486,
+        "nll": 0.9925655416329517
+      },
+      "community_basic": {
+        "n": 509260,
+        "nll": 1.1027753912349756
+      },
+      "community_plus_routine": {
+        "n": 122885,
+        "nll": 0.995100798178264
+      }
+    }
+  },
+  "thyroid_nll": {
+    "population": {
+      "thyroid": {
+        "n": 13870,
+        "nll": 1.36649699257732
+      },
+      "other": {
+        "n": 301616,
+        "nll": 1.2378146622733204
+      }
+    },
+    "conditional": {
+      "thyroid": {
+        "n": 13870,
+        "nll": 1.3419924320378191
+      },
+      "other": {
+        "n": 301616,
+        "nll": 1.1467888647658255
+      }
+    },
+    "tabular": {
+      "thyroid": {
+        "n": 13870,
+        "nll": 1.2770491090470444
+      },
+      "other": {
+        "n": 301616,
+        "nll": 0.9932572815397226
+      }
+    },
+    "careo_pwm": {
+      "thyroid": {
+        "n": 13870,
+        "nll": 1.2701534673794186
+      },
+      "other": {
+        "n": 301616,
+        "nll": 0.9798004876235374
+      }
+    }
+  },
+  "evidence_gain": {
+    "glycated_hemoglobin": {
+      "population": {
+        "community_basic": {
+          "n": 16310,
+          "n_nonfinite": 0,
+          "nll": 1.427971599004881,
+          "mae": 0.44190870588502584,
+          "rmse": 0.7527978044943238,
+          "coverage90": 0.9496014714898835
+        },
+        "community_plus_routine": {
+          "n": 16310,
+          "n_nonfinite": 0,
+          "nll": 1.427971599004881,
+          "mae": 0.44190870588502584,
+          "rmse": 0.7527978044943238,
+          "coverage90": 0.9496014714898835
+        }
+      },
+      "conditional": {
+        "community_basic": {
+          "n": 16310,
+          "n_nonfinite": 0,
+          "nll": 1.2888163925406055,
+          "mae": 0.4072970992257261,
+          "rmse": 0.7137609715204436,
+          "coverage90": 0.9528510116492949
+        },
+        "community_plus_routine": {
+          "n": 16310,
+          "n_nonfinite": 0,
+          "nll": 1.2888163925406055,
+          "mae": 0.4072970992257261,
+          "rmse": 0.7137609715204436,
+          "coverage90": 0.9528510116492949
+        }
+      },
+      "tabular": {
+        "community_basic": {
+          "n": 16310,
+          "n_nonfinite": 0,
+          "nll": 1.1966845153259453,
+          "mae": 0.38381974050494255,
+          "rmse": 0.6937525654250717,
+          "coverage90": 0.9426732066217045
+        },
+        "community_plus_routine": {
+          "n": 16310,
+          "n_nonfinite": 0,
+          "nll": 0.5738994705220293,
+          "mae": 0.2602422156753408,
+          "rmse": 0.3690428771801191,
+          "coverage90": 0.9256284488044144
+        }
+      },
+      "careo_pwm": {
+        "community_basic": {
+          "n": 16310,
+          "n_nonfinite": 0,
+          "nll": 1.182957915384642,
+          "mae": 0.38974569680649773,
+          "rmse": 0.6918405988939239,
+          "coverage90": 0.9366033108522379
+        },
+        "community_plus_routine": {
+          "n": 16310,
+          "n_nonfinite": 0,
+          "nll": 0.5661150528842783,
+          "mae": 0.2585800461203495,
+          "rmse": 0.3734776702298811,
+          "coverage90": 0.9160024524831392
+        }
+      }
+    },
+    "tsh": {
+      "population": {
+        "community_basic": {
+          "n": 9422,
+          "n_nonfinite": 0,
+          "nll": 1.3956369650478724,
+          "mae": 0.9466329857066356,
+          "rmse": 2.1797478610257426,
+          "coverage90": 0.942581192952664
+        },
+        "community_plus_routine": {
+          "n": 9422,
+          "n_nonfinite": 0,
+          "nll": 1.3956369650478724,
+          "mae": 0.9466329857066356,
+          "rmse": 2.1797478610257426,
+          "coverage90": 0.942581192952664
+        }
+      },
+      "conditional": {
+        "community_basic": {
+          "n": 9422,
+          "n_nonfinite": 0,
+          "nll": 1.3753736714219216,
+          "mae": 0.9413435272047865,
+          "rmse": 2.170876872062404,
+          "coverage90": 0.9404585013797495
+        },
+        "community_plus_routine": {
+          "n": 9422,
+          "n_nonfinite": 0,
+          "nll": 1.3753736714219216,
+          "mae": 0.9413435272047865,
+          "rmse": 2.170876872062404,
+          "coverage90": 0.9404585013797495
+        }
+      },
+      "tabular": {
+        "community_basic": {
+          "n": 9422,
+          "n_nonfinite": 0,
+          "nll": 1.3674643131364308,
+          "mae": 0.9406468217131814,
+          "rmse": 2.168714459382795,
+          "coverage90": 0.9232646996391425
+        },
+        "community_plus_routine": {
+          "n": 9422,
+          "n_nonfinite": 0,
+          "nll": 1.3521026723101965,
+          "mae": 0.9384489446626462,
+          "rmse": 2.1609350439441095,
+          "coverage90": 0.9435364041604755
+        }
+      },
+      "careo_pwm": {
+        "community_basic": {
+          "n": 9422,
+          "n_nonfinite": 0,
+          "nll": 1.3707816433274718,
+          "mae": 0.9417132640592376,
+          "rmse": 2.1668218369109185,
+          "coverage90": 0.9374867331776693
+        },
+        "community_plus_routine": {
+          "n": 9422,
+          "n_nonfinite": 0,
+          "nll": 1.3448176017625713,
+          "mae": 0.9381640324797974,
+          "rmse": 2.159917451026021,
+          "coverage90": 0.926873275313097
+        }
+      }
+    },
+    "free_t3": {
+      "population": {
+        "community_basic": {
+          "n": 9088,
+          "n_nonfinite": 0,
+          "nll": 1.3376025589715952,
+          "mae": 0.48276834155787046,
+          "rmse": 0.6368835907758499,
+          "coverage90": 0.9438820422535211
+        },
+        "community_plus_routine": {
+          "n": 9088,
+          "n_nonfinite": 0,
+          "nll": 1.3376025589715952,
+          "mae": 0.48276834155787046,
+          "rmse": 0.6368835907758499,
+          "coverage90": 0.9438820422535211
+        }
+      },
+      "conditional": {
+        "community_basic": {
+          "n": 9088,
+          "n_nonfinite": 0,
+          "nll": 1.2849816770116658,
+          "mae": 0.4516757230832219,
+          "rmse": 0.6010509729391116,
+          "coverage90": 0.9417913732394366
+        },
+        "community_plus_routine": {
+          "n": 9088,
+          "n_nonfinite": 0,
+          "nll": 1.2849816770116658,
+          "mae": 0.4516757230832219,
+          "rmse": 0.6010509729391116,
+          "coverage90": 0.9417913732394366
+        }
+      },
+      "tabular": {
+        "community_basic": {
+          "n": 9088,
+          "n_nonfinite": 0,
+          "nll": 1.2460024887731245,
+          "mae": 0.4421499784041168,
+          "rmse": 0.587656950948487,
+          "coverage90": 0.9391505281690141
+        },
+        "community_plus_routine": {
+          "n": 9088,
+          "n_nonfinite": 0,
+          "nll": 1.1980834281957389,
+          "mae": 0.42553531557644614,
+          "rmse": 0.5680636022391605,
+          "coverage90": 0.8955765845070423
+        }
+      },
+      "careo_pwm": {
+        "community_basic": {
+          "n": 9088,
+          "n_nonfinite": 0,
+          "nll": 1.2389616846219742,
+          "mae": 0.43943522915465605,
+          "rmse": 0.5842861004034865,
+          "coverage90": 0.9239656690140845
+        },
+        "community_plus_routine": {
+          "n": 9088,
+          "n_nonfinite": 0,
+          "nll": 1.1850227720134368,
+          "mae": 0.42556837955469723,
+          "rmse": 0.5688425530410813,
+          "coverage90": 0.9086707746478874
+        }
+      }
+    },
+    "free_t4": {
+      "population": {
+        "community_basic": {
+          "n": 9083,
+          "n_nonfinite": 0,
+          "nll": 1.3769440736649237,
+          "mae": 2.31519030826438,
+          "rmse": 2.9864500145937165,
+          "coverage90": 0.9245843884179236
+        },
+        "community_plus_routine": {
+          "n": 9083,
+          "n_nonfinite": 0,
+          "nll": 1.3769440736649237,
+          "mae": 2.31519030826438,
+          "rmse": 2.9864500145937165,
+          "coverage90": 0.9245843884179236
+        }
+      },
+      "conditional": {
+        "community_basic": {
+          "n": 9083,
+          "n_nonfinite": 0,
+          "nll": 1.3739500845826083,
+          "mae": 2.3097928866565653,
+          "rmse": 2.9765514448614887,
+          "coverage90": 0.927336783001211
+        },
+        "community_plus_routine": {
+          "n": 9083,
+          "n_nonfinite": 0,
+          "nll": 1.3739500845826083,
+          "mae": 2.3097928866565653,
+          "rmse": 2.9765514448614887,
+          "coverage90": 0.927336783001211
+        }
+      },
+      "tabular": {
+        "community_basic": {
+          "n": 9083,
+          "n_nonfinite": 0,
+          "nll": 1.3570939288111006,
+          "mae": 2.2661692505896203,
+          "rmse": 2.951634128975858,
+          "coverage90": 0.9053176263349114
+        },
+        "community_plus_routine": {
+          "n": 9083,
+          "n_nonfinite": 0,
+          "nll": 0.9744581918190806,
+          "mae": 1.5075874846230704,
+          "rmse": 2.1111028514925967,
+          "coverage90": 0.9391170318176814
+        }
+      },
+      "careo_pwm": {
+        "community_basic": {
+          "n": 9083,
+          "n_nonfinite": 0,
+          "nll": 1.3542369897961477,
+          "mae": 2.260705757929712,
+          "rmse": 2.9449362865960382,
+          "coverage90": 0.9244742926345921
+        },
+        "community_plus_routine": {
+          "n": 9083,
+          "n_nonfinite": 0,
+          "nll": 0.9369895080833461,
+          "mae": 1.4761225305495527,
+          "rmse": 2.090948743466531,
+          "coverage90": 0.9179786414180336
+        }
+      }
+    },
+    "hbsag": {
+      "population": {
+        "community_basic": {
+          "n": 4832,
+          "n_nonfinite": 0,
+          "nll": 0.2310371438266683,
+          "brier": 0.11538180476486,
+          "accuracy": 0.9385347682119205,
+          "auroc": 0.5,
+          "auprc": 0.06146523178807947
+        },
+        "community_plus_routine": {
+          "n": 4832,
+          "n_nonfinite": 0,
+          "nll": 0.2310371438266683,
+          "brier": 0.11538180476486,
+          "accuracy": 0.9385347682119205,
+          "auroc": 0.5,
+          "auprc": 0.06146523178807947
+        }
+      },
+      "conditional": {
+        "community_basic": {
+          "n": 4832,
+          "n_nonfinite": 0,
+          "nll": 0.22706201422578498,
+          "brier": 0.11440226445395278,
+          "accuracy": 0.9385347682119205,
+          "auroc": 0.6094840355038812,
+          "auprc": 0.08348546874837068
+        },
+        "community_plus_routine": {
+          "n": 4832,
+          "n_nonfinite": 0,
+          "nll": 0.22706201422578498,
+          "brier": 0.11440226445395278,
+          "accuracy": 0.9385347682119205,
+          "auroc": 0.6094840355038812,
+          "auprc": 0.08348546874837068
+        }
+      },
+      "tabular": {
+        "community_basic": {
+          "n": 4832,
+          "n_nonfinite": 0,
+          "nll": 0.22954400985121728,
+          "brier": 0.11491990365840525,
+          "accuracy": 0.9385347682119205,
+          "auroc": 0.586433240898511,
+          "auprc": 0.0814667905378022
+        },
+        "community_plus_routine": {
+          "n": 4832,
+          "n_nonfinite": 0,
+          "nll": 0.22581633067360019,
+          "brier": 0.1133780415646769,
+          "accuracy": 0.9385347682119205,
+          "auroc": 0.6289948362715727,
+          "auprc": 0.12212015232861695
+        }
+      },
+      "careo_pwm": {
+        "community_basic": {
+          "n": 4832,
+          "n_nonfinite": 0,
+          "nll": 0.22779323019829176,
+          "brier": 0.11471578387576216,
+          "accuracy": 0.9385347682119205,
+          "auroc": 0.6137286128465842,
+          "auprc": 0.0884443662791998
+        },
+        "community_plus_routine": {
+          "n": 4832,
+          "n_nonfinite": 0,
+          "nll": 0.22152212408536928,
+          "brier": 0.11255123909920794,
+          "accuracy": 0.9381208609271523,
+          "auroc": 0.6593928999662186,
+          "auprc": 0.13209139748626786
+        }
+      }
+    },
+    "hbsab": {
+      "population": {
+        "community_basic": {
+          "n": 4828,
+          "n_nonfinite": 0,
+          "nll": 0.6936122631353425,
+          "brier": 0.5004387237058007,
+          "accuracy": 0.49461474730737365,
+          "auroc": 0.5,
+          "auprc": 0.5053852526926264
+        },
+        "community_plus_routine": {
+          "n": 4828,
+          "n_nonfinite": 0,
+          "nll": 0.6936122631353425,
+          "brier": 0.5004387237058007,
+          "accuracy": 0.49461474730737365,
+          "auroc": 0.5,
+          "auprc": 0.5053852526926264
+        }
+      },
+      "conditional": {
+        "community_basic": {
+          "n": 4828,
+          "n_nonfinite": 0,
+          "nll": 0.6938632936994396,
+          "brier": 0.5005065879578554,
+          "accuracy": 0.5118061309030655,
+          "auroc": 0.5111160309745448,
+          "auprc": 0.5112558648537648
+        },
+        "community_plus_routine": {
+          "n": 4828,
+          "n_nonfinite": 0,
+          "nll": 0.6938632936994396,
+          "brier": 0.5005065879578554,
+          "accuracy": 0.5118061309030655,
+          "auroc": 0.5111160309745448,
+          "auprc": 0.5112558648537648
+        }
+      },
+      "tabular": {
+        "community_basic": {
+          "n": 4828,
+          "n_nonfinite": 0,
+          "nll": 0.7088764581779637,
+          "brier": 0.5145704475070612,
+          "accuracy": 0.4944076222038111,
+          "auroc": 0.4923504990801,
+          "auprc": 0.5036231897408353
+        },
+        "community_plus_routine": {
+          "n": 4828,
+          "n_nonfinite": 0,
+          "nll": 0.7045568015481528,
+          "brier": 0.5109575187888059,
+          "accuracy": 0.498135874067937,
+          "auroc": 0.5089355589422523,
+          "auprc": 0.5140274031280789
+        }
+      },
+      "careo_pwm": {
+        "community_basic": {
+          "n": 4828,
+          "n_nonfinite": 0,
+          "nll": 0.6957230335012434,
+          "brier": 0.5025580699719392,
+          "accuracy": 0.5072493786246893,
+          "auroc": 0.5227167257050279,
+          "auprc": 0.5315401925241094
+        },
+        "community_plus_routine": {
+          "n": 4828,
+          "n_nonfinite": 0,
+          "nll": 0.6955229140517253,
+          "brier": 0.5023511770605412,
+          "accuracy": 0.5068351284175642,
+          "auroc": 0.5179526388774474,
+          "auprc": 0.5225431348971452
+        }
+      }
+    },
+    "hbeag": {
+      "population": {
+        "community_basic": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.0121592335830552,
+          "brier": 0.0026693437586766218,
+          "accuracy": 0.9986784972626015,
+          "auroc": 0.5,
+          "auprc": 0.0013215027373985274
+        },
+        "community_plus_routine": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.0121592335830552,
+          "brier": 0.0026693437586766218,
+          "accuracy": 0.9986784972626015,
+          "auroc": 0.5,
+          "auprc": 0.0013215027373985274
+        }
+      },
+      "conditional": {
+        "community_basic": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.012601641044408167,
+          "brier": 0.002681741658331643,
+          "accuracy": 0.9986784972626015,
+          "auroc": 0.540939778557926,
+          "auprc": 0.0028965114174637208
+        },
+        "community_plus_routine": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.012601641044408167,
+          "brier": 0.002681741658331643,
+          "accuracy": 0.9986784972626015,
+          "auroc": 0.540939778557926,
+          "auprc": 0.0028965114174637208
+        }
+      },
+      "tabular": {
+        "community_basic": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.013460311651542912,
+          "brier": 0.002698414321687016,
+          "accuracy": 0.9986784972626015,
+          "auroc": 0.3753173102889549,
+          "auprc": 0.0011393518790088633
+        },
+        "community_plus_routine": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.012175103360996108,
+          "brier": 0.0026984815696021592,
+          "accuracy": 0.9986784972626015,
+          "auroc": 0.4668647042938158,
+          "auprc": 0.0015062483954131544
+        }
+      },
+      "careo_pwm": {
+        "community_basic": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.012178578692625827,
+          "brier": 0.0026727262772428964,
+          "accuracy": 0.9986784972626015,
+          "auroc": 0.5237915203888739,
+          "auprc": 0.017912585125062223
+        },
+        "community_plus_routine": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.011380618319275525,
+          "brier": 0.0026956469258489018,
+          "accuracy": 0.9986784972626015,
+          "auroc": 0.7076964623278423,
+          "auprc": 0.005371687648509916
+        }
+      }
+    },
+    "hbeab": {
+      "population": {
+        "community_basic": {
+          "n": 5298,
+          "n_nonfinite": 0,
+          "nll": 0.5473270886176461,
+          "brier": 0.36134249361516774,
+          "accuracy": 0.7634956587391468,
+          "auroc": 0.5,
+          "auprc": 0.23650434126085315
+        },
+        "community_plus_routine": {
+          "n": 5298,
+          "n_nonfinite": 0,
+          "nll": 0.5473270886176461,
+          "brier": 0.36134249361516774,
+          "accuracy": 0.7634956587391468,
+          "auroc": 0.5,
+          "auprc": 0.23650434126085315
+        }
+      },
+      "conditional": {
+        "community_basic": {
+          "n": 5298,
+          "n_nonfinite": 0,
+          "nll": 0.5415325216625706,
+          "brier": 0.357420555931221,
+          "accuracy": 0.7634956587391468,
+          "auroc": 0.5685921649598442,
+          "auprc": 0.2737497910026525
+        },
+        "community_plus_routine": {
+          "n": 5298,
+          "n_nonfinite": 0,
+          "nll": 0.5415325216625706,
+          "brier": 0.357420555931221,
+          "accuracy": 0.7634956587391468,
+          "auroc": 0.5685921649598442,
+          "auprc": 0.2737497910026525
+        }
+      },
+      "tabular": {
+        "community_basic": {
+          "n": 5298,
+          "n_nonfinite": 0,
+          "nll": 0.5422897294605933,
+          "brier": 0.3575009336744422,
+          "accuracy": 0.7634956587391468,
+          "auroc": 0.5645479773142726,
+          "auprc": 0.2685868669516245
+        },
+        "community_plus_routine": {
+          "n": 5298,
+          "n_nonfinite": 0,
+          "nll": 0.5413237852695534,
+          "brier": 0.3571495617159029,
+          "accuracy": 0.7634956587391468,
+          "auroc": 0.5782277786711152,
+          "auprc": 0.280166369895611
+        }
+      },
+      "careo_pwm": {
+        "community_basic": {
+          "n": 5298,
+          "n_nonfinite": 0,
+          "nll": 0.5411742485230766,
+          "brier": 0.3572949514097781,
+          "accuracy": 0.7634956587391468,
+          "auroc": 0.5748523444844857,
+          "auprc": 0.27561404605276096
+        },
+        "community_plus_routine": {
+          "n": 5298,
+          "n_nonfinite": 0,
+          "nll": 0.540535442733558,
+          "brier": 0.35640077501623596,
+          "accuracy": 0.763684409211023,
+          "auroc": 0.5817353062168719,
+          "auprc": 0.2895083070239636
+        }
+      }
+    },
+    "hbcab": {
+      "population": {
+        "community_basic": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.4962640394940589,
+          "brier": 0.31636464173160167,
+          "accuracy": 0.8030960921276195,
+          "auroc": 0.5,
+          "auprc": 0.1969039078723806
+        },
+        "community_plus_routine": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.4962640394940589,
+          "brier": 0.31636464173160167,
+          "accuracy": 0.8030960921276195,
+          "auroc": 0.5,
+          "auprc": 0.1969039078723806
+        }
+      },
+      "conditional": {
+        "community_basic": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.4893293598602833,
+          "brier": 0.3122838064890783,
+          "accuracy": 0.8030960921276195,
+          "auroc": 0.5774363398770589,
+          "auprc": 0.22778734799151418
+        },
+        "community_plus_routine": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.4893293598602833,
+          "brier": 0.3122838064890783,
+          "accuracy": 0.8030960921276195,
+          "auroc": 0.5774363398770589,
+          "auprc": 0.22778734799151418
+        }
+      },
+      "tabular": {
+        "community_basic": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.4900200541503314,
+          "brier": 0.3130840250961032,
+          "accuracy": 0.8030960921276195,
+          "auroc": 0.5835431634813504,
+          "auprc": 0.22816252835559483
+        },
+        "community_plus_routine": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.4855803594998021,
+          "brier": 0.310077036372789,
+          "accuracy": 0.8030960921276195,
+          "auroc": 0.6003166158882216,
+          "auprc": 0.25532473198605693
+        }
+      },
+      "careo_pwm": {
+        "community_basic": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.4888228117537545,
+          "brier": 0.3125507414617981,
+          "accuracy": 0.8030960921276195,
+          "auroc": 0.5834392626239542,
+          "auprc": 0.23439674689674772
+        },
+        "community_plus_routine": {
+          "n": 5297,
+          "n_nonfinite": 0,
+          "nll": 0.4878841225540653,
+          "brier": 0.3113490758614085,
+          "accuracy": 0.8030960921276195,
+          "auroc": 0.5971714174826602,
+          "auprc": 0.2582364356707124
+        }
+      }
+    },
+    "hs_crp": {
+      "population": {
+        "community_basic": {
+          "n": 17134,
+          "n_nonfinite": 0,
+          "nll": 1.420914269711442,
+          "mae": 1.2487624130270676,
+          "rmse": 3.771441398179464,
+          "coverage90": 0.9310143574179993
+        },
+        "community_plus_routine": {
+          "n": 17134,
+          "n_nonfinite": 0,
+          "nll": 1.420914269711442,
+          "mae": 1.2487624130270676,
+          "rmse": 3.771441398179464,
+          "coverage90": 0.9310143574179993
+        }
+      },
+      "conditional": {
+        "community_basic": {
+          "n": 17134,
+          "n_nonfinite": 0,
+          "nll": 1.3952837328943328,
+          "mae": 1.2307430166003166,
+          "rmse": 3.756284698968122,
+          "coverage90": 0.9328236255398623
+        },
+        "community_plus_routine": {
+          "n": 17134,
+          "n_nonfinite": 0,
+          "nll": 1.3952837328943328,
+          "mae": 1.2307430166003166,
+          "rmse": 3.756284698968122,
+          "coverage90": 0.9328236255398623
+        }
+      },
+      "tabular": {
+        "community_basic": {
+          "n": 17134,
+          "n_nonfinite": 0,
+          "nll": 1.3302476222363624,
+          "mae": 1.1767006240569655,
+          "rmse": 3.7150128094078965,
+          "coverage90": 0.9339325318081009
+        },
+        "community_plus_routine": {
+          "n": 17134,
+          "n_nonfinite": 0,
+          "nll": 1.2452012445645984,
+          "mae": 1.1233202740875106,
+          "rmse": 3.6698300921149825,
+          "coverage90": 0.9299638146375627
+        }
+      },
+      "careo_pwm": {
+        "community_basic": {
+          "n": 17134,
+          "n_nonfinite": 0,
+          "nll": 1.3306566755252975,
+          "mae": 1.1800182475105678,
+          "rmse": 3.7128578336105282,
+          "coverage90": 0.9380179759542431
+        },
+        "community_plus_routine": {
+          "n": 17134,
+          "n_nonfinite": 0,
+          "nll": 1.2561359544979176,
+          "mae": 1.1536542409392059,
+          "rmse": 3.64522647124292,
+          "coverage90": 0.9458970468075172
+        }
+      }
+    },
+    "intraocular_pressure_left": {
+      "population": {
+        "community_basic": {
+          "n": 18145,
+          "n_nonfinite": 0,
+          "nll": 1.4051120848218075,
+          "mae": 2.2781787937487015,
+          "rmse": 2.896223691479799,
+          "coverage90": 0.8801322678423809
+        },
+        "community_plus_routine": {
+          "n": 18145,
+          "n_nonfinite": 0,
+          "nll": 1.4051120848218075,
+          "mae": 2.2781787937487015,
+          "rmse": 2.896223691479799,
+          "coverage90": 0.8801322678423809
+        }
+      },
+      "conditional": {
+        "community_basic": {
+          "n": 18145,
+          "n_nonfinite": 0,
+          "nll": 1.4010003123949404,
+          "mae": 2.2772607085834844,
+          "rmse": 2.8836807828152335,
+          "coverage90": 0.9047120418848168
+        },
+        "community_plus_routine": {
+          "n": 18145,
+          "n_nonfinite": 0,
+          "nll": 1.4010003123949404,
+          "mae": 2.2772607085834844,
+          "rmse": 2.8836807828152335,
+          "coverage90": 0.9047120418848168
+        }
+      },
+      "tabular": {
+        "community_basic": {
+          "n": 18145,
+          "n_nonfinite": 0,
+          "nll": 1.382673550122509,
+          "mae": 2.236698032360862,
+          "rmse": 2.8298203968209656,
+          "coverage90": 0.9019013502342244
+        },
+        "community_plus_routine": {
+          "n": 18145,
+          "n_nonfinite": 0,
+          "nll": 1.3690063385045854,
+          "mae": 2.2086840274898867,
+          "rmse": 2.793576325633798,
+          "coverage90": 0.8916505924497107
+        }
+      },
+      "careo_pwm": {
+        "community_basic": {
+          "n": 18145,
+          "n_nonfinite": 0,
+          "nll": 1.383677217223791,
+          "mae": 2.2412665904270628,
+          "rmse": 2.8359133657227877,
+          "coverage90": 0.9084045191512814
+        },
+        "community_plus_routine": {
+          "n": 18145,
+          "n_nonfinite": 0,
+          "nll": 1.3616464281236411,
+          "mae": 2.2005747617506053,
+          "rmse": 2.7867596911876564,
+          "coverage90": 0.8983742077707357
+        }
+      }
+    },
+    "intraocular_pressure_right": {
+      "population": {
+        "community_basic": {
+          "n": 18151,
+          "n_nonfinite": 0,
+          "nll": 1.4131940725650447,
+          "mae": 2.240205895177629,
+          "rmse": 2.883824256518085,
+          "coverage90": 0.8827061869869429
+        },
+        "community_plus_routine": {
+          "n": 18151,
+          "n_nonfinite": 0,
+          "nll": 1.4131940725650447,
+          "mae": 2.240205895177629,
+          "rmse": 2.883824256518085,
+          "coverage90": 0.8827061869869429
+        }
+      },
+      "conditional": {
+        "community_basic": {
+          "n": 18151,
+          "n_nonfinite": 0,
+          "nll": 1.4074268244735177,
+          "mae": 2.253348513420875,
+          "rmse": 2.8675986456145472,
+          "coverage90": 0.9005013497878904
+        },
+        "community_plus_routine": {
+          "n": 18151,
+          "n_nonfinite": 0,
+          "nll": 1.4074268244735177,
+          "mae": 2.253348513420875,
+          "rmse": 2.8675986456145472,
+          "coverage90": 0.9005013497878904
+        }
+      },
+      "tabular": {
+        "community_basic": {
+          "n": 18151,
+          "n_nonfinite": 0,
+          "nll": 1.3917001162624025,
+          "mae": 2.210084559441066,
+          "rmse": 2.8166988806445037,
+          "coverage90": 0.8888766459148256
+        },
+        "community_plus_routine": {
+          "n": 18151,
+          "n_nonfinite": 0,
+          "nll": 1.3805217043924793,
+          "mae": 2.189453373620366,
+          "rmse": 2.7812849462902234,
+          "coverage90": 0.9136135750096414
+        }
+      },
+      "careo_pwm": {
+        "community_basic": {
+          "n": 18151,
+          "n_nonfinite": 0,
+          "nll": 1.392334686424973,
+          "mae": 2.2251581202664106,
+          "rmse": 2.823040223525638,
+          "coverage90": 0.9098121315629993
+        },
+        "community_plus_routine": {
+          "n": 18151,
+          "n_nonfinite": 0,
+          "nll": 1.373596025040263,
+          "mae": 2.1945013114711185,
+          "rmse": 2.782478209338103,
+          "coverage90": 0.9041375130846785
+        }
+      }
+    }
+  },
+  "paired_evidence": {
+    "by_concept": {
+      "tabular": {
+        "community_basic": {
+          "height": {
+            "n": 0
+          },
+          "body_weight": {
+            "n": 0
+          },
+          "waist_circumference": {
+            "n": 0
+          },
+          "hip_circumference": {
+            "n": 0
+          },
+          "systolic_blood_pressure": {
+            "n": 0
+          },
+          "diastolic_blood_pressure": {
+            "n": 0
+          },
+          "heart_rate": {
+            "n": 0
+          },
+          "fasting_blood_glucose": {
+            "n": 0
+          },
+          "glycated_hemoglobin": {
+            "n": 16310,
+            "n_nonfinite": 0,
+            "nll": 1.1966845153259453,
+            "mae": 0.38381974050494255,
+            "rmse": 0.6937525654250717,
+            "coverage90": 0.9426732066217045
+          },
+          "total_cholesterol": {
+            "n": 0
+          },
+          "triglycerides": {
+            "n": 0
+          },
+          "hdl_cholesterol": {
+            "n": 0
+          },
+          "ldl_cholesterol": {
+            "n": 0
+          },
+          "creatinine": {
+            "n": 0
+          },
+          "urea_nitrogen": {
+            "n": 0
+          },
+          "uric_acid": {
+            "n": 0
+          },
+          "alt": {
+            "n": 0
+          },
+          "ast": {
+            "n": 0
+          },
+          "ggt": {
+            "n": 0
+          },
+          "alkaline_phosphatase": {
+            "n": 0
+          },
+          "albumin": {
+            "n": 0
+          },
+          "total_bilirubin": {
+            "n": 0
+          },
+          "urine_protein": {
+            "n": 0
+          },
+          "urine_glucose": {
+            "n": 0
+          },
+          "urine_ketone": {
+            "n": 0
+          },
+          "urine_specific_gravity": {
+            "n": 0
+          },
+          "urine_occult_blood": {
+            "n": 0
+          },
+          "urine_leukocyte": {
+            "n": 0
+          },
+          "urine_ph": {
+            "n": 0
+          },
+          "tsh": {
+            "n": 9422,
+            "n_nonfinite": 0,
+            "nll": 1.3674643131364308,
+            "mae": 0.9406468217131814,
+            "rmse": 2.168714459382795,
+            "coverage90": 0.9232646996391425
+          },
+          "free_t3": {
+            "n": 9088,
+            "n_nonfinite": 0,
+            "nll": 1.2460024887731245,
+            "mae": 0.4421499784041168,
+            "rmse": 0.587656950948487,
+            "coverage90": 0.9391505281690141
+          },
+          "free_t4": {
+            "n": 9083,
+            "n_nonfinite": 0,
+            "nll": 1.3570939288111006,
+            "mae": 2.2661692505896203,
+            "rmse": 2.951634128975858,
+            "coverage90": 0.9053176263349114
+          },
+          "hbsag": {
+            "n": 4832,
+            "n_nonfinite": 0,
+            "nll": 0.22954400985121728,
+            "brier": 0.11491990365840525,
+            "accuracy": 0.9385347682119205,
+            "auroc": 0.586433240898511,
+            "auprc": 0.0814667905378022
+          },
+          "hbsab": {
+            "n": 4828,
+            "n_nonfinite": 0,
+            "nll": 0.7088764581779637,
+            "brier": 0.5145704475070612,
+            "accuracy": 0.4944076222038111,
+            "auroc": 0.4923504990801,
+            "auprc": 0.5036231897408353
+          },
+          "hbeag": {
+            "n": 5297,
+            "n_nonfinite": 0,
+            "nll": 0.013460311651542912,
+            "brier": 0.002698414321687016,
+            "accuracy": 0.9986784972626015,
+            "auroc": 0.3753173102889549,
+            "auprc": 0.0011393518790088633
+          },
+          "hbeab": {
+            "n": 5298,
+            "n_nonfinite": 0,
+            "nll": 0.5422897294605933,
+            "brier": 0.3575009336744422,
+            "accuracy": 0.7634956587391468,
+            "auroc": 0.5645479773142726,
+            "auprc": 0.2685868669516245
+          },
+          "hbcab": {
+            "n": 5297,
+            "n_nonfinite": 0,
+            "nll": 0.4900200541503314,
+            "brier": 0.3130840250961032,
+            "accuracy": 0.8030960921276195,
+            "auroc": 0.5835431634813504,
+            "auprc": 0.22816252835559483
+          },
+          "hs_crp": {
+            "n": 17134,
+            "n_nonfinite": 0,
+            "nll": 1.3302476222363624,
+            "mae": 1.1767006240569655,
+            "rmse": 3.7150128094078965,
+            "coverage90": 0.9339325318081009
+          },
+          "intraocular_pressure_left": {
+            "n": 18145,
+            "n_nonfinite": 0,
+            "nll": 1.382673550122509,
+            "mae": 2.236698032360862,
+            "rmse": 2.8298203968209656,
+            "coverage90": 0.9019013502342244
+          },
+          "intraocular_pressure_right": {
+            "n": 18151,
+            "n_nonfinite": 0,
+            "nll": 1.3917001162624025,
+            "mae": 2.210084559441066,
+            "rmse": 2.8166988806445037,
+            "coverage90": 0.8888766459148256
+          }
+        },
+        "community_plus_routine": {
+          "height": {
+            "n": 0
+          },
+          "body_weight": {
+            "n": 0
+          },
+          "waist_circumference": {
+            "n": 0
+          },
+          "hip_circumference": {
+            "n": 0
+          },
+          "systolic_blood_pressure": {
+            "n": 0
+          },
+          "diastolic_blood_pressure": {
+            "n": 0
+          },
+          "heart_rate": {
+            "n": 0
+          },
+          "fasting_blood_glucose": {
+            "n": 0
+          },
+          "glycated_hemoglobin": {
+            "n": 16310,
+            "n_nonfinite": 0,
+            "nll": 0.5738994705220293,
+            "mae": 0.2602422156753408,
+            "rmse": 0.3690428771801191,
+            "coverage90": 0.9256284488044144
+          },
+          "total_cholesterol": {
+            "n": 0
+          },
+          "triglycerides": {
+            "n": 0
+          },
+          "hdl_cholesterol": {
+            "n": 0
+          },
+          "ldl_cholesterol": {
+            "n": 0
+          },
+          "creatinine": {
+            "n": 0
+          },
+          "urea_nitrogen": {
+            "n": 0
+          },
+          "uric_acid": {
+            "n": 0
+          },
+          "alt": {
+            "n": 0
+          },
+          "ast": {
+            "n": 0
+          },
+          "ggt": {
+            "n": 0
+          },
+          "alkaline_phosphatase": {
+            "n": 0
+          },
+          "albumin": {
+            "n": 0
+          },
+          "total_bilirubin": {
+            "n": 0
+          },
+          "urine_protein": {
+            "n": 0
+          },
+          "urine_glucose": {
+            "n": 0
+          },
+          "urine_ketone": {
+            "n": 0
+          },
+          "urine_specific_gravity": {
+            "n": 0
+          },
+          "urine_occult_blood": {
+            "n": 0
+          },
+          "urine_leukocyte": {
+            "n": 0
+          },
+          "urine_ph": {
+            "n": 0
+          },
+          "tsh": {
+            "n": 9422,
+            "n_nonfinite": 0,
+            "nll": 1.3521026723101965,
+            "mae": 0.9384489446626462,
+            "rmse": 2.1609350439441095,
+            "coverage90": 0.9435364041604755
+          },
+          "free_t3": {
+            "n": 9088,
+            "n_nonfinite": 0,
+            "nll": 1.1980834281957389,
+            "mae": 0.42553531557644614,
+            "rmse": 0.5680636022391605,
+            "coverage90": 0.8955765845070423
+          },
+          "free_t4": {
+            "n": 9083,
+            "n_nonfinite": 0,
+            "nll": 0.9744581918190806,
+            "mae": 1.5075874846230704,
+            "rmse": 2.1111028514925967,
+            "coverage90": 0.9391170318176814
+          },
+          "hbsag": {
+            "n": 4832,
+            "n_nonfinite": 0,
+            "nll": 0.22581633067360019,
+            "brier": 0.1133780415646769,
+            "accuracy": 0.9385347682119205,
+            "auroc": 0.6289948362715727,
+            "auprc": 0.12212015232861695
+          },
+          "hbsab": {
+            "n": 4828,
+            "n_nonfinite": 0,
+            "nll": 0.7045568015481528,
+            "brier": 0.5109575187888059,
+            "accuracy": 0.498135874067937,
+            "auroc": 0.5089355589422523,
+            "auprc": 0.5140274031280789
+          },
+          "hbeag": {
+            "n": 5297,
+            "n_nonfinite": 0,
+            "nll": 0.012175103360996108,
+            "brier": 0.0026984815696021592,
+            "accuracy": 0.9986784972626015,
+            "auroc": 0.4668647042938158,
+            "auprc": 0.0015062483954131544
+          },
+          "hbeab": {
+            "n": 5298,
+            "n_nonfinite": 0,
+            "nll": 0.5413237852695534,
+            "brier": 0.3571495617159029,
+            "accuracy": 0.7634956587391468,
+            "auroc": 0.5782277786711152,
+            "auprc": 0.280166369895611
+          },
+          "hbcab": {
+            "n": 5297,
+            "n_nonfinite": 0,
+            "nll": 0.4855803594998021,
+            "brier": 0.310077036372789,
+            "accuracy": 0.8030960921276195,
+            "auroc": 0.6003166158882216,
+            "auprc": 0.25532473198605693
+          },
+          "hs_crp": {
+            "n": 17134,
+            "n_nonfinite": 0,
+            "nll": 1.2452012445645984,
+            "mae": 1.1233202740875106,
+            "rmse": 3.6698300921149825,
+            "coverage90": 0.9299638146375627
+          },
+          "intraocular_pressure_left": {
+            "n": 18145,
+            "n_nonfinite": 0,
+            "nll": 1.3690063385045854,
+            "mae": 2.2086840274898867,
+            "rmse": 2.793576325633798,
+            "coverage90": 0.8916505924497107
+          },
+          "intraocular_pressure_right": {
+            "n": 18151,
+            "n_nonfinite": 0,
+            "nll": 1.3805217043924793,
+            "mae": 2.189453373620366,
+            "rmse": 2.7812849462902234,
+            "coverage90": 0.9136135750096414
+          }
+        }
+      },
+      "careo_pwm": {
+        "community_basic": {
+          "height": {
+            "n": 0
+          },
+          "body_weight": {
+            "n": 0
+          },
+          "waist_circumference": {
+            "n": 0
+          },
+          "hip_circumference": {
+            "n": 0
+          },
+          "systolic_blood_pressure": {
+            "n": 0
+          },
+          "diastolic_blood_pressure": {
+            "n": 0
+          },
+          "heart_rate": {
+            "n": 0
+          },
+          "fasting_blood_glucose": {
+            "n": 0
+          },
+          "glycated_hemoglobin": {
+            "n": 16310,
+            "n_nonfinite": 0,
+            "nll": 1.1829579219428654,
+            "mae": 0.38974569418596816,
+            "rmse": 0.6918406001020453,
+            "coverage90": 0.9366033108522379
+          },
+          "total_cholesterol": {
+            "n": 0
+          },
+          "triglycerides": {
+            "n": 0
+          },
+          "hdl_cholesterol": {
+            "n": 0
+          },
+          "ldl_cholesterol": {
+            "n": 0
+          },
+          "creatinine": {
+            "n": 0
+          },
+          "urea_nitrogen": {
+            "n": 0
+          },
+          "uric_acid": {
+            "n": 0
+          },
+          "alt": {
+            "n": 0
+          },
+          "ast": {
+            "n": 0
+          },
+          "ggt": {
+            "n": 0
+          },
+          "alkaline_phosphatase": {
+            "n": 0
+          },
+          "albumin": {
+            "n": 0
+          },
+          "total_bilirubin": {
+            "n": 0
+          },
+          "urine_protein": {
+            "n": 0
+          },
+          "urine_glucose": {
+            "n": 0
+          },
+          "urine_ketone": {
+            "n": 0
+          },
+          "urine_specific_gravity": {
+            "n": 0
+          },
+          "urine_occult_blood": {
+            "n": 0
+          },
+          "urine_leukocyte": {
+            "n": 0
+          },
+          "urine_ph": {
+            "n": 0
+          },
+          "tsh": {
+            "n": 9422,
+            "n_nonfinite": 0,
+            "nll": 1.3707816450381405,
+            "mae": 0.9417132652108449,
+            "rmse": 2.166821844140002,
+            "coverage90": 0.9374867331776693
+          },
+          "free_t3": {
+            "n": 9088,
+            "n_nonfinite": 0,
+            "nll": 1.2389616915085941,
+            "mae": 0.43943522975364735,
+            "rmse": 0.5842861007810257,
+            "coverage90": 0.9239656690140845
+          },
+          "free_t4": {
+            "n": 9083,
+            "n_nonfinite": 0,
+            "nll": 1.3542369878884646,
+            "mae": 2.2607057603956826,
+            "rmse": 2.9449362868138733,
+            "coverage90": 0.9244742926345921
+          },
+          "hbsag": {
+            "n": 4832,
+            "n_nonfinite": 0,
+            "nll": 0.22779322931899926,
+            "brier": 0.11471578364475735,
+            "accuracy": 0.9385347682119205,
+            "auroc": 0.6137286128465842,
+            "auprc": 0.0884443662791998
+          },
+          "hbsab": {
+            "n": 4828,
+            "n_nonfinite": 0,
+            "nll": 0.6957230324385221,
+            "brier": 0.502558068922104,
+            "accuracy": 0.5072493786246893,
+            "auroc": 0.5227169831397425,
+            "auprc": 0.5315404140670765
+          },
+          "hbeag": {
+            "n": 5297,
+            "n_nonfinite": 0,
+            "nll": 0.012178578812489545,
+            "brier": 0.002672726290449234,
+            "accuracy": 0.9986784972626015,
+            "auroc": 0.5237915203888739,
+            "auprc": 0.017912585125062223
+          },
+          "hbeab": {
+            "n": 5298,
+            "n_nonfinite": 0,
+            "nll": 0.5411742474492587,
+            "brier": 0.35729495076028556,
+            "accuracy": 0.7634956587391468,
+            "auroc": 0.5748521471829784,
+            "auprc": 0.27561371952121005
+          },
+          "hbcab": {
+            "n": 5297,
+            "n_nonfinite": 0,
+            "nll": 0.4888228090264478,
+            "brier": 0.31255073992400106,
+            "accuracy": 0.8030960921276195,
+            "auroc": 0.5834396006961583,
+            "auprc": 0.23439691774077168
+          },
+          "hs_crp": {
+            "n": 17134,
+            "n_nonfinite": 0,
+            "nll": 1.330656674894489,
+            "mae": 1.1800182442797442,
+            "rmse": 3.712857833542034,
+            "coverage90": 0.9380179759542431
+          },
+          "intraocular_pressure_left": {
+            "n": 18145,
+            "n_nonfinite": 0,
+            "nll": 1.3836772176945982,
+            "mae": 2.241266595169725,
+            "rmse": 2.83591336850524,
+            "coverage90": 0.9084045191512814
+          },
+          "intraocular_pressure_right": {
+            "n": 18151,
+            "n_nonfinite": 0,
+            "nll": 1.3923346836098036,
+            "mae": 2.225158105431718,
+            "rmse": 2.823040212727033,
+            "coverage90": 0.9098121315629993
+          }
+        },
+        "community_plus_routine": {
+          "height": {
+            "n": 0
+          },
+          "body_weight": {
+            "n": 0
+          },
+          "waist_circumference": {
+            "n": 0
+          },
+          "hip_circumference": {
+            "n": 0
+          },
+          "systolic_blood_pressure": {
+            "n": 0
+          },
+          "diastolic_blood_pressure": {
+            "n": 0
+          },
+          "heart_rate": {
+            "n": 0
+          },
+          "fasting_blood_glucose": {
+            "n": 0
+          },
+          "glycated_hemoglobin": {
+            "n": 16310,
+            "n_nonfinite": 0,
+            "nll": 0.5661150528842783,
+            "mae": 0.2585800461203495,
+            "rmse": 0.3734776702298811,
+            "coverage90": 0.9160024524831392
+          },
+          "total_cholesterol": {
+            "n": 0
+          },
+          "triglycerides": {
+            "n": 0
+          },
+          "hdl_cholesterol": {
+            "n": 0
+          },
+          "ldl_cholesterol": {
+            "n": 0
+          },
+          "creatinine": {
+            "n": 0
+          },
+          "urea_nitrogen": {
+            "n": 0
+          },
+          "uric_acid": {
+            "n": 0
+          },
+          "alt": {
+            "n": 0
+          },
+          "ast": {
+            "n": 0
+          },
+          "ggt": {
+            "n": 0
+          },
+          "alkaline_phosphatase": {
+            "n": 0
+          },
+          "albumin": {
+            "n": 0
+          },
+          "total_bilirubin": {
+            "n": 0
+          },
+          "urine_protein": {
+            "n": 0
+          },
+          "urine_glucose": {
+            "n": 0
+          },
+          "urine_ketone": {
+            "n": 0
+          },
+          "urine_specific_gravity": {
+            "n": 0
+          },
+          "urine_occult_blood": {
+            "n": 0
+          },
+          "urine_leukocyte": {
+            "n": 0
+          },
+          "urine_ph": {
+            "n": 0
+          },
+          "tsh": {
+            "n": 9422,
+            "n_nonfinite": 0,
+            "nll": 1.3448176017625713,
+            "mae": 0.9381640324797974,
+            "rmse": 2.159917451026021,
+            "coverage90": 0.926873275313097
+          },
+          "free_t3": {
+            "n": 9088,
+            "n_nonfinite": 0,
+            "nll": 1.1850227720134368,
+            "mae": 0.42556837955469723,
+            "rmse": 0.5688425530410813,
+            "coverage90": 0.9086707746478874
+          },
+          "free_t4": {
+            "n": 9083,
+            "n_nonfinite": 0,
+            "nll": 0.9369895080833461,
+            "mae": 1.4761225305495527,
+            "rmse": 2.090948743466531,
+            "coverage90": 0.9179786414180336
+          },
+          "hbsag": {
+            "n": 4832,
+            "n_nonfinite": 0,
+            "nll": 0.22152212408536928,
+            "brier": 0.11255123909920794,
+            "accuracy": 0.9381208609271523,
+            "auroc": 0.6593928999662186,
+            "auprc": 0.13209139748626786
+          },
+          "hbsab": {
+            "n": 4828,
+            "n_nonfinite": 0,
+            "nll": 0.6955229140517253,
+            "brier": 0.5023511770605412,
+            "accuracy": 0.5068351284175642,
+            "auroc": 0.5179526388774474,
+            "auprc": 0.5225431348971452
+          },
+          "hbeag": {
+            "n": 5297,
+            "n_nonfinite": 0,
+            "nll": 0.011380618319275525,
+            "brier": 0.0026956469258489018,
+            "accuracy": 0.9986784972626015,
+            "auroc": 0.7076964623278423,
+            "auprc": 0.005371687648509916
+          },
+          "hbeab": {
+            "n": 5298,
+            "n_nonfinite": 0,
+            "nll": 0.540535442733558,
+            "brier": 0.35640077501623596,
+            "accuracy": 0.763684409211023,
+            "auroc": 0.5817353062168719,
+            "auprc": 0.2895083070239636
+          },
+          "hbcab": {
+            "n": 5297,
+            "n_nonfinite": 0,
+            "nll": 0.4878841225540653,
+            "brier": 0.3113490758614085,
+            "accuracy": 0.8030960921276195,
+            "auroc": 0.5971714174826602,
+            "auprc": 0.2582364356707124
+          },
+          "hs_crp": {
+            "n": 17134,
+            "n_nonfinite": 0,
+            "nll": 1.2561359544979176,
+            "mae": 1.1536542409392059,
+            "rmse": 3.64522647124292,
+            "coverage90": 0.9458970468075172
+          },
+          "intraocular_pressure_left": {
+            "n": 18145,
+            "n_nonfinite": 0,
+            "nll": 1.3616464281236411,
+            "mae": 2.2005747617506053,
+            "rmse": 2.7867596911876564,
+            "coverage90": 0.8983742077707357
+          },
+          "intraocular_pressure_right": {
+            "n": 18151,
+            "n_nonfinite": 0,
+            "nll": 1.373596025040263,
+            "mae": 2.1945013114711185,
+            "rmse": 2.782478209338103,
+            "coverage90": 0.9041375130846785
+          }
+        }
+      }
+    },
+    "patient_bootstrap": {
+      "careo_pwm": {
+        "n_patients": 9140,
+        "mean_nll_drop": 0.18174990141940842,
+        "ci95_low": 0.16152857460027226,
+        "ci95_high": 0.20558537778174996
+      },
+      "tabular": {
+        "n_patients": 9140,
+        "mean_nll_drop": 0.17963369285526518,
+        "ci95_low": 0.16058195198477027,
+        "ci95_high": 0.20017041584581619
+      },
+      "advantage": {
+        "n_patients": 9140,
+        "mean_nll_drop": 0.0021162085641432656,
+        "ci95_low": -0.005850490875443456,
+        "ci95_high": 0.0107666204717542
+      }
+    }
+  }
+}

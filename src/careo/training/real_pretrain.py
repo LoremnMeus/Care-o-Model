@@ -69,9 +69,7 @@ def assert_model_capacity(model_cfg: dict[str, Any], spec: TensorSpec, contract:
 
 
 def build_real_model(model_cfg: dict[str, Any], contract: TargetContract) -> PatientWorldModel:
-    model = build_patient(model_cfg)
-    attach_concept_head(model, contract, model_cfg)
-    return model
+    return build_patient(model_cfg, contract=contract)
 
 
 def attach_concept_head(model: PatientWorldModel, contract: TargetContract, model_cfg: dict[str, Any]) -> ConceptObservationHead:

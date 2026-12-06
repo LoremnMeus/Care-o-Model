@@ -50,14 +50,18 @@ def load_checkpoint(
     clinical_optimizer: Optimizer | None = None,
     clinic_rng: np.random.Generator | None = None,
     restore_rng: bool = True,
+    strict: bool = False,
 ) -> dict[str, Any]:
     try:
         payload = torch.load(path, map_location="cpu", weights_only=False)
     except TypeError:
         payload = torch.load(path, map_location="cpu")
-    current = model.state_dict()
-    current.update({key: value for key, value in payload["model"].items() if key in current})
-    model.load_state_dict(current)
+    if strict:
+        model.load_state_dict(payload["model"])
+    else:
+        current = model.state_dict()
+        current.update({key: value for key, value in payload["model"].items() if key in current})
+        model.load_state_dict(current)
     if patient_optimizer is not None and "patient_optimizer" in payload:
         patient_optimizer.load_state_dict(payload["patient_optimizer"])
     if clinical_optimizer is not None and "clinical_optimizer" in payload:

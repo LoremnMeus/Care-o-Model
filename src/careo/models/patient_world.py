@@ -73,6 +73,13 @@ class PatientWorldModel(nn.Module):
         self.lambda_kl = lambda_kl
         self.lambda_clinical = lambda_clinical
         self.lambda_heldout = lambda_heldout
+        self.posterior_draw = "sample"
+
+    def _reject_fixed_head(self) -> None:
+        if getattr(self, "concept_head", None) is not None:
+            raise RuntimeError(
+                "概念条件化模型不能使用固定预测头。同期查询使用 query_observation()，已有状态使用 decode_observation()。"
+            )
 
     def initial_state(self, batch: dict[str, Tensor]) -> LatentState:
         tokens = self.representation.encode_tokens(batch)
@@ -107,6 +114,7 @@ class PatientWorldModel(nn.Module):
         time_horizon: Tensor,
         latent: str = "mean",
     ) -> PatientPrediction:
+        self._reject_fixed_head()
         context = self.context_proj(
             torch.cat([action_emb, time_horizon.to(dtype=action_emb.dtype).unsqueeze(-1)], dim=-1)
         )
@@ -129,8 +137,7 @@ class PatientWorldModel(nn.Module):
         action_time: Tensor,
         latent: str = "mean",
     ) -> PatientPrediction:
-        if getattr(self, "concept_head", None) is not None:
-            raise RuntimeError("概念条件化模型的医学查询使用 query_observation()。固定预测头没有经过真实数据训练。")
+        self._reject_fixed_head()
         action_emb = self.representation.action(action_type, action_target, action_time)
         return self.predict_observation(state, action_emb, action_time, latent=latent)
 
@@ -171,6 +178,7 @@ class PatientWorldModel(nn.Module):
         )
 
     def decode(self, h_bar: Tensor, z: Tensor, action_emb: Tensor) -> ObservationDistribution:
+        self._reject_fixed_head()
         features = self.feature_proj(torch.cat([h_bar, z, action_emb], dim=-1))
         return self.obs_head(features)
 
@@ -186,7 +194,8 @@ class PatientWorldModel(nn.Module):
         )
         deterministic = self.rssm.transition_hidden(state, context)
         posterior = self.rssm.posterior(deterministic, obs_emb, context)
-        stochastic = posterior.rsample() if self.training else posterior.mean
+        draw = self.training and self.posterior_draw != "mean"
+        stochastic = posterior.rsample() if draw else posterior.mean
         return LatentState(deterministic, stochastic)
 
     def simulate_update(

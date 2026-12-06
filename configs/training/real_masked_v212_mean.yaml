@@ -1,0 +1,32 @@
+model_config: configs/model_real_v21.yaml
+data_root: F:/Care-o_Data/careo_processed/v1
+training:
+  seed: 7
+  batch_size: 64
+  lr: 0.0001
+  weight_decay: 0.01
+  grad_clip: 1.0
+  epochs: 30
+  early_stop_patience: 5
+  queries: 8
+  tasks:
+    random: 0.5
+    community_basic: 0.25
+    community_plus_routine: 0.25
+  hide_ratio_min: 0.2
+  hide_ratio_max: 0.8
+  device: cuda:0
+  precision: bf16
+  posterior: mean
+  layout: compact
+  output_dir: runs/real_masked_v212_mean
+  log_every: 200
+  checkpoint: runs/real_masked_v212_mean/best.pt
+  overfit_visits: 256
+  overfit_steps: 40
+  overfit_lr: 0.001
+evaluation:
+  test_visits: 2048
+  seed: 20261206
+  tabular_epochs: 3
+  tabular_batch_size: 256

@@ -20,10 +20,14 @@ class ConceptObservationHead(nn.Module):
         num_concepts: int,
         max_ordinal_cuts: int,
         max_categories: int,
+        calibrate: bool = False,
     ) -> None:
         super().__init__()
         self.max_ordinal_cuts = max_ordinal_cuts
         self.max_categories = max_categories
+        self.gaussian_scale = nn.Parameter(torch.ones(num_concepts)) if calibrate else None
+        self.gaussian_bias = nn.Parameter(torch.zeros(num_concepts)) if calibrate else None
+        self.gaussian_log_std_shift = nn.Parameter(torch.zeros(num_concepts)) if calibrate else None
         self.fuse = nn.Sequential(
             nn.Linear(hidden_dim + latent_dim + concept_dim + 1, hidden_dim),
             nn.SiLU(),
@@ -77,10 +81,10 @@ class ConceptObservationHead(nn.Module):
         concept_index: Tensor,
     ) -> dict[str, Tensor]:
         fused = self.forward(torch.cat([hidden, stochastic], dim=-1), concept_emb, time_delta)
-        mean, log_std = self.to_gaussian(fused).chunk(2, dim=-1)
+        mean, log_std = self._gaussian_params(fused, concept_index)
         return {
-            "gaussian_mean": mean.squeeze(-1),
-            "gaussian_log_std": log_std.squeeze(-1).clamp(-5.0, 2.0),
+            "gaussian_mean": mean,
+            "gaussian_log_std": log_std.clamp(-5.0, 2.0),
             "bernoulli_logits": self.to_bernoulli(fused).squeeze(-1),
             "ordinal_logits": self.to_ordinal(fused),
             "categorical_logits": self.to_categorical(fused),
@@ -92,8 +96,8 @@ class ConceptObservationHead(nn.Module):
         family = self.family_of[concept_index]
         n_classes = self.classes_of[concept_index]
         zeros = torch.zeros_like(target)
-        mean, log_std = self.to_gaussian(fused).chunk(2, dim=-1)
-        gaussian = _gaussian_elements(mean.squeeze(-1), log_std.squeeze(-1), target)
+        mean, log_std = self._gaussian_params(fused, concept_index)
+        gaussian = _gaussian_elements(mean, log_std, target)
         bernoulli = F.binary_cross_entropy_with_logits(
             self.to_bernoulli(fused).squeeze(-1),
             torch.where(family == 1, target, zeros).clamp(0, 1),
@@ -116,6 +120,15 @@ class ConceptObservationHead(nn.Module):
         out = torch.where(family == 3, categorical, out)
         return out
 
+    def _gaussian_params(self, fused: Tensor, concept_index: Tensor) -> tuple[Tensor, Tensor]:
+        mean, log_std = self.to_gaussian(fused).chunk(2, dim=-1)
+        mean = mean.squeeze(-1)
+        log_std = log_std.squeeze(-1)
+        if self.gaussian_scale is None:
+            return mean, log_std
+        scale = self.gaussian_scale[concept_index]
+        return scale * mean + self.gaussian_bias[concept_index], log_std + self.gaussian_log_std_shift[concept_index]
+
 
 def build_concept_head(contract, model_cfg: dict) -> ConceptObservationHead:
     representation = model_cfg["representation"]
@@ -137,6 +150,7 @@ def build_concept_head(contract, model_cfg: dict) -> ConceptObservationHead:
         num_concepts=representation["num_concepts"],
         max_ordinal_cuts=max(ordinal_cuts, default=1),
         max_categories=max(categories, default=2),
+        calibrate=model_cfg["observation"].get("calibration") == "concept",
     )
     head.load_contract(contract.family, contract.n_classes, contract.input_index)
     return head

@@ -54,6 +54,8 @@ def main() -> None:
     )
     if args.device:
         training["device"] = args.device
+    if training.get("calibration"):
+        model_cfg["observation"]["calibration"] = training["calibration"]
     device = torch.device(training["device"])
     output_dir = ROOT / training.get("output_dir", "runs/real_masked_v1")
     history_path = output_dir / "history.json"
@@ -68,8 +70,14 @@ def main() -> None:
     if args.stage in {"full", "all"}:
         checkpoint = output_dir / "last.pt"
 
-        def _remember(losses: list[float]) -> None:
-            history["full"] = {"epoch_losses": losses, "checkpoint": str(checkpoint)}
+        def _remember(progress: dict) -> None:
+            history["full"] = {
+                "epoch_losses": progress["epoch_losses"],
+                "calib_losses": progress["calib_losses"],
+                "epoch_seconds": progress["epoch_seconds"],
+                "best_calib": progress["best_calib"],
+                "checkpoint": str(checkpoint),
+            }
             history_path.write_text(json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8")
 
         history["full"] = _full(
@@ -162,6 +170,7 @@ def _overfit(model_cfg, contract, batcher, rows, training, device) -> dict:
 
 def _full(model_cfg, prepared, rows, training, device, checkpoint: Path, on_epoch=None, resume: Path | None = None) -> dict:
     model = build_real_model(model_cfg, prepared["contract"]).to(device)
+    model.posterior_draw = str(training.get("posterior", "sample"))
     optimizer = AdamW(
         trainable_parameters(model),
         lr=float(training["lr"]),
@@ -175,16 +184,22 @@ def _full(model_cfg, prepared, rows, training, device, checkpoint: Path, on_epoc
     )
     rng = np.random.default_rng(int(training["seed"]))
     start_epoch = 1
-    if resume is not None:
-        payload = load_checkpoint(resume, model, optimizer, clinic_rng=rng, restore_rng=True)
-        start_epoch = int(payload.get("step", 0)) + 1
-        print(f"resume from epoch {start_epoch - 1}", flush=True)
     epoch_losses = []
+    calib_losses = []
+    epoch_seconds = []
     best_calib = None
     manifest = {
         "concept_ids": list(prepared["contract"].input_index),
         "normalizer": prepared["normalizer"].to_dict(),
     }
+    if resume is not None:
+        payload = load_checkpoint(resume, model, optimizer, clinic_rng=rng, restore_rng=True, strict=True)
+        _assert_resume_contract(payload, manifest)
+        epoch_losses, calib_losses, epoch_seconds, best_calib, start_epoch = _restore_progress(payload)
+        print(f"resume from epoch {start_epoch - 1} best_calib {best_calib:.4f}", flush=True)
+    patience = int(training.get("early_stop_patience", 0))
+    stall = 0
+    stopped = int(training["epochs"])
     for epoch in range(start_epoch, int(training["epochs"]) + 1):
         started = time.perf_counter()
         average = train_epoch(
@@ -197,36 +212,78 @@ def _full(model_cfg, prepared, rows, training, device, checkpoint: Path, on_epoc
             device,
             epoch,
         )
-        epoch_losses.append(average)
         calib_loss = _calib_nll(model, prepared["batcher"], training, device)
-        save_checkpoint(
-            checkpoint,
-            model,
-            epoch,
-            {"stage": "real_masked_v1", "epoch": epoch, "calib_nll": calib_loss},
-            optimizer,
-            clinic_rng=rng,
-            extra=manifest,
-        )
-        if best_calib is None or calib_loss <= best_calib:
+        elapsed = time.perf_counter() - started
+        epoch_losses.append(average)
+        calib_losses.append(calib_loss)
+        epoch_seconds.append(elapsed)
+        progress = {
+            "stage": "real_masked_v1",
+            "epoch": epoch,
+            "calib_nll": calib_loss,
+            "epoch_losses": list(epoch_losses),
+            "calib_losses": list(calib_losses),
+            "epoch_seconds": list(epoch_seconds),
+            "best_calib": best_calib if best_calib is not None else calib_loss,
+        }
+        improved = best_calib is None or calib_loss <= best_calib
+        if improved:
             best_calib = calib_loss
-            save_checkpoint(
-                checkpoint.with_name("best.pt"),
-                model,
-                epoch,
-                {"stage": "real_masked_v1", "epoch": epoch, "calib_nll": calib_loss},
-                extra=manifest,
-            )
+            stall = 0
+            progress["best_calib"] = best_calib
+        else:
+            stall += 1
+        save_checkpoint(checkpoint, model, epoch, progress, optimizer, clinic_rng=rng, extra=manifest)
+        if improved:
+            save_checkpoint(checkpoint.with_name("best.pt"), model, epoch, progress, extra=manifest)
             print(f"epoch {epoch} selected calib_nll {calib_loss:.4f}", flush=True)
+        if epoch == 5:
+            save_checkpoint(checkpoint.with_name("epoch_005.pt"), model, epoch, progress, extra=manifest)
         if on_epoch is not None:
-            on_epoch(list(epoch_losses))
+            on_epoch(progress)
         print(
-            f"epoch {epoch} mean_loss {average:.4f} calib_nll {calib_loss:.4f} "
-            f"seconds {time.perf_counter() - started:.1f}",
+            f"epoch {epoch} mean_loss {average:.4f} calib_nll {calib_loss:.4f} seconds {elapsed:.1f}",
             flush=True,
         )
-        _check_restore(model, model_cfg, prepared["contract"], checkpoint, prepared["batcher"], rows, training, device)
-    return {"epoch_losses": epoch_losses, "checkpoint": str(checkpoint)}
+        devices = [device] if device.type == "cuda" else []
+        with torch.random.fork_rng(devices=devices):
+            _check_restore(
+                model, model_cfg, prepared["contract"], checkpoint, prepared["batcher"], rows, training, device
+            )
+        if patience and stall >= patience:
+            stopped = epoch
+            print(f"early stop at epoch {epoch}", flush=True)
+            break
+    return {
+        "epoch_losses": epoch_losses,
+        "calib_losses": calib_losses,
+        "epoch_seconds": epoch_seconds,
+        "best_calib": best_calib,
+        "stopped_epoch": stopped,
+        "checkpoint": str(checkpoint),
+    }
+
+
+def _restore_progress(payload: dict) -> tuple[list[float], list[float], list[float], float, int]:
+    config = payload.get("config") or {}
+    if "best_calib" not in config or "epoch_losses" not in config:
+        raise RuntimeError("checkpoint 没有 best_calib 和 epoch_losses，不能安全续训")
+    start_epoch = int(payload.get("step", 0)) + 1
+    return (
+        list(config["epoch_losses"]),
+        list(config.get("calib_losses") or []),
+        list(config.get("epoch_seconds") or []),
+        float(config["best_calib"]),
+        start_epoch,
+    )
+
+
+def _assert_resume_contract(payload: dict, manifest: dict) -> None:
+    extra = payload.get("extra") or {}
+    if extra.get("concept_ids") != manifest["concept_ids"]:
+        raise RuntimeError("概念索引与 checkpoint 不一致")
+    if extra.get("normalizer") != manifest["normalizer"]:
+        raise RuntimeError("归一化参数与 checkpoint 不一致")
 
 
 def _calib_nll(model, batcher, training: dict, device: torch.device) -> float:
@@ -253,7 +310,7 @@ def _check_restore(model, model_cfg, contract, checkpoint, batcher, rows, traini
     batch = move_batch(_sample(batcher, rows[:8], training, rng), device)
     model.eval()
     fresh = build_real_model(model_cfg, contract).to(device)
-    load_checkpoint(checkpoint, fresh, restore_rng=False)
+    load_checkpoint(checkpoint, fresh, restore_rng=False, strict=True)
     fresh.eval()
     with torch.no_grad():
         left = concept_nll(model, batch)

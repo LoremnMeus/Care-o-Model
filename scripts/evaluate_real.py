@@ -42,15 +42,22 @@ def main() -> None:
     parser.add_argument("--all-targets", action="store_true")
     parser.add_argument("--paired", action="store_true")
     parser.add_argument("--output", default="")
+    parser.add_argument("--device", default="")
     args = parser.parse_args()
     torch.manual_seed(int(load_yaml(ROOT / args.config)["training"]["seed"]))
     payload = load_yaml(ROOT / args.config)
     model_cfg = load_yaml(ROOT / payload["model_config"])["model"]
     training = payload["training"]
+    if training.get("calibration"):
+        model_cfg["observation"]["calibration"] = training["calibration"]
     evaluation = payload["evaluation"]
     prepared = prepare_real_data(payload["data_root"])
     assert_model_capacity(model_cfg, prepared["spec"], prepared["contract"])
-    checkpoint = Path(args.checkpoint) if args.checkpoint else ROOT / training["checkpoint"]
+    output_dir = ROOT / training.get("output_dir", "runs/real_masked_v1")
+    checkpoint = Path(args.checkpoint) if args.checkpoint else output_dir / "best.pt"
+    if not checkpoint.exists():
+        raise SystemExit(f"缺少权重 {checkpoint}。复现 V2.1 时请显式传入 checkpoint.pt")
+    device = torch.device(args.device or training.get("device", "cpu"))
     normalizer_path = checkpoint.with_name("normalizer.json")
     if not normalizer_path.exists():
         raise SystemExit(f"缺少归一化参数 {normalizer_path}")
@@ -67,11 +74,11 @@ def main() -> None:
     batcher.layout = str(training.get("layout", "compact"))
     lookups = _lookups(prepared["contract"], len(batcher.ids))
     print("training tabular baseline", flush=True)
-    tabular = _train_tabular(batcher, training, evaluation, lookups)
+    tabular = _train_tabular(batcher, training, evaluation, lookups).to(device)
     population = fit_population(batcher)
     conditional = fit_conditional(batcher)
-    model = build_real_model(model_cfg, prepared["contract"])
-    load_checkpoint(checkpoint, model, restore_rng=False)
+    model = build_real_model(model_cfg, prepared["contract"]).to(device)
+    load_checkpoint(checkpoint, model, restore_rng=False, strict=True)
     model.eval()
     visit_limit = 0 if args.all_visits else int(evaluation["test_visits"])
     rows = _eval_rows(batcher, visit_limit, int(evaluation["seed"]))
@@ -97,7 +104,7 @@ def main() -> None:
             )
             with torch.no_grad():
                 pwm = _predict_pwm(model, batch)
-                table = tabular(visible_matrix(batch, len(batcher.ids)))
+                table = _cpu_prediction(tabular, visible_matrix(batch, len(batcher.ids)))
             _score_batch(batcher, task, batch, pwm, table, population, conditional, buckets)
             print(f"scored {task} {start + len(chosen)}/{len(rows)}", flush=True)
     report = _report(prepared, buckets, rows)
@@ -212,6 +219,8 @@ def _predict_pwm(model: PatientWorldModel, batch: dict) -> dict[str, torch.Tenso
         )
         if key in batch
     }
+    device = next(model.parameters()).device
+    payload = {key: value.to(device) for key, value in payload.items()}
     return {key: value.detach().cpu() for key, value in model.query_observation(payload).items()}
 
 
@@ -393,7 +402,7 @@ def _paired(model, tabular, batcher, population, conditional, rows: np.ndarray) 
         }
         for name in MODELS
     }
-    per_patient: dict[str, list[float]] = {}
+    per_patient: dict[str, dict[str, list[float]]] = {}
     chunk = 64
     width = len(batcher.ids)
     for start in range(0, len(rows), chunk):
@@ -404,11 +413,11 @@ def _paired(model, tabular, batcher, population, conditional, rows: np.ndarray) 
         with torch.no_grad():
             pwm_basic = _predict_pwm(model, basic)
             pwm_plus = _predict_pwm(model, plus)
-            table_basic = tabular(visible_matrix(basic, width))
-            table_plus = tabular(visible_matrix(plus, width))
+            table_basic = _cpu_prediction(tabular, visible_matrix(basic, width))
+            table_plus = _cpu_prediction(tabular, visible_matrix(plus, width))
         _score_batch(batcher, "community_basic", basic, pwm_basic, table_basic, population, conditional, buckets)
         _score_batch(batcher, "community_plus_routine", plus, pwm_plus, table_plus, population, conditional, buckets)
-        _collect_patient_delta(batcher, basic, plus, pwm_basic, pwm_plus, per_patient)
+        _collect_patient_delta(batcher, basic, plus, pwm_basic, pwm_plus, per_patient, table_basic, table_plus)
         print(f"paired {min(start + chunk, len(rows))}/{len(rows)}", flush=True)
     exported = {
         model: {
@@ -417,22 +426,42 @@ def _paired(model, tabular, batcher, population, conditional, rows: np.ndarray) 
         }
         for model in ("tabular", "careo_pwm")
     }
-    return {"by_concept": exported, "patient_bootstrap": _bootstrap_patients(per_patient)}
+    return {"by_concept": exported, "patient_bootstrap": _bootstrap_advantage(per_patient)}
 
 
-def _collect_patient_delta(batcher, basic, plus, pwm_basic, pwm_plus, per_patient: dict[str, list[float]]) -> None:
+def _cpu_prediction(model, features: torch.Tensor) -> dict[str, torch.Tensor]:
+    device = next(model.parameters()).device
+    prediction = model(features.to(device))
+    return {key: value.detach().cpu() for key, value in prediction.items()}
+
+
+def _collect_patient_delta(
+    batcher,
+    basic,
+    plus,
+    pwm_basic,
+    pwm_plus,
+    per_patient: dict[str, dict[str, list[float]]],
+    table_basic,
+    table_plus,
+) -> None:
     mask = basic["query_mask"].numpy() & plus["query_mask"].numpy()
     concepts = basic["query_concept"].numpy()
     targets = basic["query_target"].numpy()
     rows = basic["row_index"].numpy()
-    basic_mean = pwm_basic["gaussian_mean"].numpy()
-    plus_mean = pwm_plus["gaussian_mean"].numpy()
-    basic_log_std = pwm_basic["gaussian_log_std"].numpy()
-    plus_log_std = pwm_plus["gaussian_log_std"].numpy()
+    careo_basic = pwm_basic["gaussian_mean"].numpy()
+    careo_plus = pwm_plus["gaussian_mean"].numpy()
+    careo_basic_std = pwm_basic["gaussian_log_std"].numpy()
+    careo_plus_std = pwm_plus["gaussian_log_std"].numpy()
+    table_basic_mean = table_basic["mean"].numpy()
+    table_plus_mean = table_plus["mean"].numpy()
+    table_basic_std = table_basic["log_std"].numpy()
+    table_plus_std = table_plus["log_std"].numpy()
     from careo.training.baselines import gaussian_nll
 
     for row_pos, row in enumerate(rows):
-        total = 0.0
+        careo_total = 0.0
+        table_total = 0.0
         count = 0
         for query in range(mask.shape[1]):
             if not mask[row_pos, query]:
@@ -441,19 +470,30 @@ def _collect_patient_delta(batcher, basic, plus, pwm_basic, pwm_plus, per_patien
             if batcher.contract.family_of(concept_id) != "gaussian":
                 continue
             target = float(targets[row_pos, query])
-            total += gaussian_nll(float(basic_mean[row_pos, query]), float(np.exp(basic_log_std[row_pos, query])), target)
-            total -= gaussian_nll(float(plus_mean[row_pos, query]), float(np.exp(plus_log_std[row_pos, query])), target)
+            slot = batcher.contract.output_slot[concept_id]
+            careo_total += _gaussian_drop(
+                careo_basic[row_pos, query], careo_basic_std[row_pos, query],
+                careo_plus[row_pos, query], careo_plus_std[row_pos, query], target, gaussian_nll,
+            )
+            table_total += _gaussian_drop(
+                table_basic_mean[row_pos, slot], table_basic_std[row_pos, slot],
+                table_plus_mean[row_pos, slot], table_plus_std[row_pos, slot], target, gaussian_nll,
+            )
             count += 1
         if count:
             patient = str(batcher.store.patient_ids[int(row)])
-            per_patient.setdefault(patient, []).append(total / count)
+            slot_patient = per_patient.setdefault(patient, {"careo_pwm": [], "tabular": []})
+            slot_patient["careo_pwm"].append(careo_total / count)
+            slot_patient["tabular"].append(table_total / count)
 
 
-def _bootstrap_patients(per_patient: dict[str, list[float]], draws: int = 1000) -> dict:
-    if not per_patient:
-        return {"n_patients": 0}
-    values = np.array([float(np.mean(items)) for items in per_patient.values()], dtype=np.float64)
-    rng = np.random.default_rng(20261206)
+def _gaussian_drop(basic_mean, basic_log_std, plus_mean, plus_log_std, target, gaussian_nll) -> float:
+    before = gaussian_nll(float(basic_mean), float(np.exp(basic_log_std)), target)
+    after = gaussian_nll(float(plus_mean), float(np.exp(plus_log_std)), target)
+    return before - after
+
+
+def _bootstrap_values(values: np.ndarray, draws: int, rng: np.random.Generator) -> dict:
     means = np.empty(draws, dtype=np.float64)
     for index in range(draws):
         means[index] = rng.choice(values, size=values.size, replace=True).mean()
@@ -463,6 +503,19 @@ def _bootstrap_patients(per_patient: dict[str, list[float]], draws: int = 1000) 
         "mean_nll_drop": float(values.mean()),
         "ci95_low": float(means[int(0.025 * (draws - 1))]),
         "ci95_high": float(means[int(0.975 * (draws - 1))]),
+    }
+
+
+def _bootstrap_advantage(per_patient: dict[str, dict[str, list[float]]], draws: int = 1000) -> dict:
+    if not per_patient:
+        return {"n_patients": 0}
+    careo = np.array([float(np.mean(item["careo_pwm"])) for item in per_patient.values()], dtype=np.float64)
+    tabular = np.array([float(np.mean(item["tabular"])) for item in per_patient.values()], dtype=np.float64)
+    rng = np.random.default_rng(20261206)
+    return {
+        "careo_pwm": _bootstrap_values(careo, draws, rng),
+        "tabular": _bootstrap_values(tabular, draws, np.random.default_rng(20261206)),
+        "advantage": _bootstrap_values(careo - tabular, draws, np.random.default_rng(20261206)),
     }
 
 

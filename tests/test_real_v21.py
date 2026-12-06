@@ -17,12 +17,7 @@ from careo.models.build import build_patient
 from careo.models.heads.concept_observation import _categorical_elements, _ordinal_elements
 from careo.schemas.observation import STATUSES
 from careo.training.checkpoint import load_checkpoint, save_checkpoint
-from careo.training.real_pretrain import (
-    assert_model_capacity,
-    attach_concept_head,
-    build_real_model,
-    concept_nll,
-)
+from careo.training.real_pretrain import assert_model_capacity, concept_nll
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -158,9 +153,9 @@ def test_ordinal_extra_cuts_do_not_enter_the_loss():
 def test_real_batch_backward_and_checkpoint_roundtrip(tmp_path):
     registry, _, contract = _contract()
     model_cfg = yaml.safe_load((ROOT / "configs" / "model_debug.yaml").read_text(encoding="utf-8"))["model"]
-    model = build_patient(model_cfg)
+    model_cfg["observation"]["head_type"] = "concept_conditioned"
+    model = build_patient(model_cfg, contract=contract)
     assert model.obs_head.n_ord_classes == 4
-    attach_concept_head(model, contract, model_cfg)
     glucose = contract.input_index["fasting_blood_glucose"]
     urine = contract.input_index["urine_protein"]
     age = contract.input_index["age_years"]
@@ -189,7 +184,7 @@ def test_real_batch_backward_and_checkpoint_roundtrip(tmp_path):
     assert not torch.equal(before, model.concept_head.to_gaussian.bias)
     path = tmp_path / "checkpoint.pt"
     save_checkpoint(path, model, 1, {"stage": "test"})
-    fresh = build_real_model(model_cfg, contract)
+    fresh = build_patient(model_cfg, contract=contract)
     load_checkpoint(path, fresh, restore_rng=False)
     left = torch.cat([parameter.detach().reshape(-1) for parameter in model.parameters()])
     right = torch.cat([parameter.detach().reshape(-1) for parameter in fresh.parameters()])

@@ -83,7 +83,9 @@ def build_representation(model_cfg: dict[str, Any]) -> Representation:
 
 
 def build_patient(
-    model_cfg: dict[str, Any], representation: Representation | None = None
+    model_cfg: dict[str, Any],
+    representation: Representation | None = None,
+    contract=None,
 ) -> PatientWorldModel:
     rep = model_cfg["representation"]
     obs = model_cfg["observation"]
@@ -120,10 +122,15 @@ def build_patient(
         lambda_clinical=loss["lambda_clinical"],
         lambda_heldout=loss["lambda_heldout"],
     )
-    if obs.get("head_type", "fixed") == "concept_conditioned":
-        model.concept_head = _concept_head(model_cfg)
-    elif obs.get("head_type", "fixed") != "fixed":
-        raise ValueError(f"未知预测头: {obs.get('head_type')}")
+    head_type = obs.get("head_type", "fixed")
+    if head_type == "concept_conditioned":
+        if contract is None:
+            raise ValueError("概念条件化预测头需要显式的医学概念 contract，不能在工厂内读取默认概念表。")
+        from careo.models.heads.concept_observation import build_concept_head
+
+        model.concept_head = build_concept_head(contract, model_cfg)
+    elif head_type != "fixed":
+        raise ValueError(f"未知预测头: {head_type}")
     return model
 
 
@@ -200,22 +207,6 @@ def build_unified(model_cfg: dict[str, Any]) -> UnifiedWorldModel:
         rep_cfg["evidence_dim"],
     )
     return UnifiedWorldModel(patient, head, event, rep_cfg["evidence_dim"])
-
-
-def _concept_head(model_cfg: dict[str, Any]):
-    from careo.data.concepts import load_concepts
-    from careo.data.real_batch import load_normalization_config
-    from careo.data.targets import build_target_contract
-    from careo.models.heads.concept_observation import build_concept_head
-
-    policy = load_normalization_config()
-    contract = build_target_contract(
-        load_concepts(),
-        pinned=tuple(policy["pinned_visible"]),
-        excluded=tuple(policy["excluded_targets"]),
-        anthropometry=tuple(policy["anthropometry_group"]),
-    )
-    return build_concept_head(contract, model_cfg)
 
 
 def _check_latent(model_cfg: dict[str, Any]) -> None:
