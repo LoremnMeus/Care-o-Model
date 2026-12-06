@@ -126,6 +126,14 @@ def _cache_matches(recorded: str, fingerprint: str, cached_ids: tuple[str, ...],
     return bool(recorded) and recorded == fingerprint and cached_ids == registry_ids
 
 
+def concept_definitions(registry: ConceptRegistry) -> list[str]:
+    return _concept_definition_lines(registry)
+
+
+def dataset_fingerprint(root: Path, registry: ConceptRegistry) -> str:
+    return _source_fingerprint(Path(root), registry)
+
+
 def _concept_definition_lines(registry: ConceptRegistry) -> list[str]:
     lines = [f"schema:{CACHE_SCHEMA}"]
     for concept in registry.concepts:

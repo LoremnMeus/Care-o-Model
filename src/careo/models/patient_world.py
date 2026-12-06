@@ -10,6 +10,7 @@ from careo.models.heads.observation import ObservationDistribution, ObservationH
 from careo.models.latent_state import LatentState
 from careo.models.representation import Representation
 from careo.models.rssm import RSSM
+from careo.models.time_encoding import elapsed_units
 from careo.training.losses import LossBundle, bernoulli_nll, kl_normal
 
 
@@ -162,20 +163,97 @@ class PatientWorldModel(nn.Module):
         return {key: value.reshape(batch, queries, *value.shape[1:]) for key, value in prediction.items()}
 
     def concept_nll(self, batch: dict[str, Tensor]) -> Tensor:
+        total, count = self.concept_nll_total(batch)
+        return total / count.clamp(min=1.0)
+
+    def concept_nll_total(self, batch: dict[str, Tensor]) -> tuple[Tensor, Tensor]:
         state = self.initial_state(batch)
-        batch_size, queries = batch["query_concept"].shape
-        expanded = state.expand_queries(queries)
-        concept = batch["query_concept"].reshape(batch_size * queries)
-        embedding = self.representation.numeric.concept(concept)
-        return self.concept_head.nll(
+        return self.nll_from_latent(state.deterministic, state.stochastic, batch, batch["query_time"])
+
+    def nll_from_latent(
+        self,
+        deterministic: Tensor,
+        stochastic: Tensor,
+        batch: dict[str, Tensor],
+        time_delta: Tensor,
+    ) -> tuple[Tensor, Tensor]:
+        if getattr(self, "concept_head", None) is None:
+            raise RuntimeError("当前患者模型没有概念条件化预测头。")
+        queries = batch["query_concept"].shape[1]
+        expanded = LatentState(deterministic, stochastic).expand_queries(queries)
+        concept = batch["query_concept"].reshape(-1)
+        if time_delta.ndim == 1:
+            time = time_delta[:, None].expand(-1, queries).reshape(-1)
+        else:
+            time = time_delta.reshape(-1)
+        return self.concept_head.nll_total(
             expanded.deterministic,
             expanded.stochastic,
-            embedding,
-            batch["query_time"].reshape(batch_size * queries),
+            self.representation.numeric.concept(concept),
+            time,
             concept,
-            batch["query_target"].reshape(batch_size * queries),
-            batch["query_mask"].reshape(batch_size * queries),
+            batch["query_target"].reshape(-1),
+            batch["query_mask"].reshape(-1),
         )
+
+    def evidence_of(self, batch: dict[str, Tensor]) -> Tensor:
+        tokens = self.representation.encode_tokens(batch)
+        visible = batch["token_mask"].bool() & batch["patient_visible"].bool()
+        return self._evidence_summary(tokens, visible)
+
+    def _elapsed_context(self, elapsed_days: Tensor) -> tuple[Tensor, Tensor]:
+        encoded = elapsed_units(elapsed_days)
+        action = encoded.new_zeros(encoded.shape[0], self.action_dim)
+        context = self.context_proj(torch.cat([action, encoded.unsqueeze(-1)], dim=-1))
+        return context, encoded
+
+    def observational_transition(
+        self,
+        state: LatentState,
+        evidence: Tensor,
+        elapsed_days: Tensor,
+    ) -> tuple[Tensor, Normal, Normal, Tensor, Tensor]:
+        """用真实间隔推进状态。动作槽保持为零，未来观察只进入后验。"""
+        context, encoded = self._elapsed_context(elapsed_days)
+        deterministic, prior = self.rssm.prior(state, context)
+        posterior = self.rssm.posterior(deterministic, evidence, context)
+        return deterministic, prior, posterior, context, encoded
+
+    def forecast_observation(
+        self,
+        state: LatentState,
+        elapsed_days: Tensor,
+        concept: Tensor,
+        latent: str = "mean",
+    ) -> dict[str, Tensor]:
+        """从当前患者状态预测下一次访视。不读取那一次的观察，也不构造治疗动作。"""
+        if getattr(self, "concept_head", None) is None:
+            raise RuntimeError("当前患者模型没有概念条件化预测头。")
+        if latent not in {"mean", "sample"}:
+            raise ValueError(f"未知潜变量取值: {latent}")
+        context, encoded = self._elapsed_context(elapsed_days)
+        deterministic, prior = self.rssm.prior(state, context)
+        stochastic = prior.rsample() if latent == "sample" else prior.mean
+        prediction = self.decode_observation(
+            LatentState(deterministic, stochastic),
+            concept,
+            encoded[:, None].expand_as(concept),
+        )
+        prediction["prior_mean"] = prior.mean
+        prediction["prior_stddev"] = prior.stddev
+        return prediction
+
+    def absorb_visit(self, state: LatentState, batch: dict[str, Tensor], elapsed_days: Tensor) -> LatentState:
+        deterministic, _prior, posterior, _context, _encoded = self.observational_transition(
+            state, self.evidence_of(batch), elapsed_days
+        )
+        draw = self.training and self.posterior_draw != "mean"
+        stochastic = posterior.rsample() if draw else posterior.mean
+        return LatentState(deterministic, stochastic)
+
+    def _draw(self, distribution: Normal) -> Tensor:
+        draw = self.training and self.posterior_draw != "mean"
+        return distribution.rsample() if draw else distribution.mean
 
     def decode(self, h_bar: Tensor, z: Tensor, action_emb: Tensor) -> ObservationDistribution:
         self._reject_fixed_head()

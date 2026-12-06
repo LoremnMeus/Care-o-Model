@@ -43,6 +43,13 @@ def save_checkpoint(
     torch.save(payload, file_path)
 
 
+def peek_checkpoint(path: str | Path) -> dict[str, Any]:
+    try:
+        return torch.load(path, map_location="cpu", weights_only=False)
+    except TypeError:
+        return torch.load(path, map_location="cpu")
+
+
 def load_checkpoint(
     path: str | Path,
     model: nn.Module,
@@ -52,10 +59,7 @@ def load_checkpoint(
     restore_rng: bool = True,
     strict: bool = False,
 ) -> dict[str, Any]:
-    try:
-        payload = torch.load(path, map_location="cpu", weights_only=False)
-    except TypeError:
-        payload = torch.load(path, map_location="cpu")
+    payload = peek_checkpoint(path)
     if strict:
         model.load_state_dict(payload["model"])
     else:

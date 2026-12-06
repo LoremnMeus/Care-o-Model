@@ -21,6 +21,7 @@ class ConceptObservationHead(nn.Module):
         max_ordinal_cuts: int,
         max_categories: int,
         calibrate: bool = False,
+        ordinal_likelihood: str = "cumulative",
     ) -> None:
         super().__init__()
         self.max_ordinal_cuts = max_ordinal_cuts
@@ -45,6 +46,9 @@ class ConceptObservationHead(nn.Module):
         nn.init.zeros_(self.to_bernoulli.bias)
         nn.init.zeros_(self.to_categorical.weight)
         nn.init.zeros_(self.to_categorical.bias)
+        if ordinal_likelihood not in {"cumulative", "class"}:
+            raise ValueError(f"未知有序似然: {ordinal_likelihood}")
+        self.ordinal_likelihood = ordinal_likelihood
         self.register_buffer("family_of", torch.zeros(num_concepts, dtype=torch.long))
         self.register_buffer("classes_of", torch.ones(num_concepts, dtype=torch.long))
 
@@ -67,10 +71,25 @@ class ConceptObservationHead(nn.Module):
         target: Tensor,
         mask: Tensor,
     ) -> Tensor:
+        total, count = self.nll_total(
+            hidden, stochastic, concept_emb, time_delta, concept_index, target, mask
+        )
+        return total / count.clamp(min=1.0)
+
+    def nll_total(
+        self,
+        hidden: Tensor,
+        stochastic: Tensor,
+        concept_emb: Tensor,
+        time_delta: Tensor,
+        concept_index: Tensor,
+        target: Tensor,
+        mask: Tensor,
+    ) -> tuple[Tensor, Tensor]:
         fused = self.forward(torch.cat([hidden, stochastic], dim=-1), concept_emb, time_delta)
         per_item = self._per_item_nll(fused, concept_index, target)
         weight = mask.to(dtype=per_item.dtype)
-        return (per_item * weight).sum() / weight.sum().clamp(min=1.0)
+        return (per_item * weight).sum(), weight.sum()
 
     def predict(
         self,
@@ -86,7 +105,7 @@ class ConceptObservationHead(nn.Module):
             "gaussian_mean": mean,
             "gaussian_log_std": log_std.clamp(-5.0, 2.0),
             "bernoulli_logits": self.to_bernoulli(fused).squeeze(-1),
-            "ordinal_logits": self.to_ordinal(fused),
+            "ordinal_logits": self._ordinal_logits(fused),
             "categorical_logits": self.to_categorical(fused),
             "family": self.family_of[concept_index],
             "n_classes": self.classes_of[concept_index],
@@ -103,12 +122,16 @@ class ConceptObservationHead(nn.Module):
             torch.where(family == 1, target, zeros).clamp(0, 1),
             reduction="none",
         )
-        ordinal = _ordinal_elements(
-            self.to_ordinal(fused),
-            torch.where(family == 2, target, zeros),
-            n_classes,
-            self.max_ordinal_cuts,
-        )
+        ordinal_target = torch.where(family == 2, target, zeros)
+        if self.ordinal_likelihood == "class":
+            ordinal = -ordinal_class_log_prob(self.to_ordinal(fused), ordinal_target, n_classes)
+        else:
+            ordinal = _ordinal_elements(
+                self.to_ordinal(fused),
+                ordinal_target,
+                n_classes,
+                self.max_ordinal_cuts,
+            )
         categorical = _categorical_elements(
             self.to_categorical(fused),
             torch.where(family == 3, target, zeros).clamp(0, self.max_categories - 1),
@@ -128,6 +151,12 @@ class ConceptObservationHead(nn.Module):
             return mean, log_std
         scale = self.gaussian_scale[concept_index]
         return scale * mean + self.gaussian_bias[concept_index], log_std + self.gaussian_log_std_shift[concept_index]
+
+    def _ordinal_logits(self, fused: Tensor) -> Tensor:
+        raw = self.to_ordinal(fused)
+        if self.ordinal_likelihood == "class":
+            return monotone_ordinal_logits(raw)
+        return raw
 
 
 def build_concept_head(contract, model_cfg: dict) -> ConceptObservationHead:
@@ -151,13 +180,35 @@ def build_concept_head(contract, model_cfg: dict) -> ConceptObservationHead:
         max_ordinal_cuts=max(ordinal_cuts, default=1),
         max_categories=max(categories, default=2),
         calibrate=model_cfg["observation"].get("calibration") == "concept",
+        ordinal_likelihood=str(model_cfg["observation"].get("ordinal_likelihood", "cumulative")),
     )
     head.load_contract(contract.family, contract.n_classes, contract.input_index)
     return head
 
 
+def ordinal_class_log_prob(raw: Tensor, target: Tensor, n_classes: Tensor) -> Tensor:
+    """有序分类的真实类别对数概率。只使用该概念自己的前 n-1 个单调阈值。"""
+    logits = monotone_ordinal_logits(raw).float()
+    log_gt = F.logsigmoid(logits)
+    log_le = F.logsigmoid(-logits)
+    max_cuts = raw.shape[-1]
+    chosen = target.long().clamp(min=0)
+    width = n_classes.long().clamp(min=2)
+    first = chosen == 0
+    last = chosen == (width - 1)
+    prev_index = (chosen - 1).clamp(0, max_cuts - 1)
+    next_index = chosen.clamp(0, max_cuts - 1)
+    log_prev = log_gt.gather(1, prev_index.unsqueeze(1)).squeeze(1)
+    log_next = log_gt.gather(1, next_index.unsqueeze(1)).squeeze(1)
+    # 相邻阈值重合时类别概率为 0，log1p(-1) 的梯度无定义。保底间距让这项损失保持有限。
+    gap = (log_prev - log_next).clamp(min=1e-4)
+    log_mid = log_prev + torch.log1p(-torch.exp(-gap))
+    log_prob = torch.where(last, log_prev, log_mid)
+    return torch.where(first, log_le[:, 0], log_prob)
+
+
 def monotone_ordinal_logits(raw: Tensor) -> Tensor:
-    """把自由参数变成递减的累积阈值。当前训练权重仍使用独立阈值。"""
+    """把自由参数变成严格递减的累积阈值。"""
     first = raw[..., :1]
     if raw.shape[-1] == 1:
         return first

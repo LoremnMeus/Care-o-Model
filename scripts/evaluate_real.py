@@ -34,6 +34,10 @@ MODELS = ("population", "conditional", "tabular", "careo_pwm")
 TASKS = ("random", "community_basic", "community_plus_routine")
 
 
+def default_metrics_path(output_dir: Path) -> Path:
+    return Path(output_dir) / "metrics.json"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="华疗同期预测评估")
     parser.add_argument("--config", default="configs/training/real_masked_v1.yaml")
@@ -112,7 +116,7 @@ def main() -> None:
         report["paired_evidence"] = _paired(
             model, tabular, batcher, population, conditional, rows
         )
-    destination = Path(args.output) if args.output else ROOT / "docs" / "conversion" / "hualiao_v2_1_1_metrics.json"
+    destination = Path(args.output) if args.output else default_metrics_path(output_dir)
     destination.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"metrics {destination}", flush=True)
 

@@ -273,12 +273,17 @@ def test_resume_restores_the_previous_best_and_optimizer_step(tmp_path):
         opt_second,
     )
     payload = {"step": 2, "config": {"epoch_losses": [1.5, 1.2], "calib_losses": [1.1, 0.9], "epoch_seconds": [3.0, 2.0], "best_calib": 0.9}}
-    losses, calibs, seconds, best, start = _restore_progress(payload)
+    losses, calibs, seconds, best, start, stall = _restore_progress(payload)
     assert losses == [1.5, 1.2]
     assert calibs == [1.1, 0.9]
     assert seconds == [3.0, 2.0]
     assert best == 0.9
     assert start == 3
+    assert stall == 0
+    stalled = dict(payload)
+    stalled["config"] = dict(payload["config"])
+    stalled["config"]["stall"] = 4
+    assert _restore_progress(stalled)[-1] == 4
     try:
         _restore_progress({"step": 1, "config": {}})
     except RuntimeError as exc:

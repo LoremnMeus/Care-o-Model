@@ -9,7 +9,7 @@ from torch import Tensor, nn
 from torch.optim import AdamW
 
 from careo.data.concepts import load_concepts
-from careo.data.hualiao_store import assert_splits_disjoint, load_hualiao_store
+from careo.data.hualiao_store import assert_splits_disjoint, dataset_fingerprint, load_hualiao_store
 from careo.data.preparation.normalizer import fit_normalizer
 from careo.data.real_batch import VisitBatcher, load_normalization_config, move_batch
 from careo.data.targets import TargetContract, build_target_contract
@@ -49,6 +49,7 @@ def prepare_real_data(data_root: str | Path, normalization_path: str | Path | No
         "normalizer": normalizer,
         "spec": spec,
         "batcher": batcher,
+        "fingerprint": dataset_fingerprint(data_root, registry),
     }
 
 

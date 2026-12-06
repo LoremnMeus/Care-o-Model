@@ -14,6 +14,7 @@ from torch.optim import AdamW
 from careo.config import load_yaml
 from careo.models.build import parameter_report
 from careo.training.checkpoint import load_checkpoint, save_checkpoint
+from careo.training.resume import assert_resume_contract, build_manifest, prepare_resume, restore_progress
 from careo.training.real_pretrain import (
     assert_model_capacity,
     build_real_model,
@@ -188,17 +189,13 @@ def _full(model_cfg, prepared, rows, training, device, checkpoint: Path, on_epoc
     calib_losses = []
     epoch_seconds = []
     best_calib = None
-    manifest = {
-        "concept_ids": list(prepared["contract"].input_index),
-        "normalizer": prepared["normalizer"].to_dict(),
-    }
-    if resume is not None:
-        payload = load_checkpoint(resume, model, optimizer, clinic_rng=rng, restore_rng=True, strict=True)
-        _assert_resume_contract(payload, manifest)
-        epoch_losses, calib_losses, epoch_seconds, best_calib, start_epoch = _restore_progress(payload)
-        print(f"resume from epoch {start_epoch - 1} best_calib {best_calib:.4f}", flush=True)
+    manifest = build_manifest(prepared, model, model_cfg)
     patience = int(training.get("early_stop_patience", 0))
     stall = 0
+    if resume is not None:
+        payload = prepare_resume(resume, model, optimizer, manifest, rng)
+        epoch_losses, calib_losses, epoch_seconds, best_calib, start_epoch, stall = restore_progress(payload)
+        print(f"resume from epoch {start_epoch - 1} best_calib {best_calib:.4f} stall {stall}", flush=True)
     stopped = int(training["epochs"])
     for epoch in range(start_epoch, int(training["epochs"]) + 1):
         started = time.perf_counter()
@@ -233,6 +230,8 @@ def _full(model_cfg, prepared, rows, training, device, checkpoint: Path, on_epoc
             progress["best_calib"] = best_calib
         else:
             stall += 1
+        progress["stall"] = stall
+        progress["best_calib"] = best_calib
         save_checkpoint(checkpoint, model, epoch, progress, optimizer, clinic_rng=rng, extra=manifest)
         if improved:
             save_checkpoint(checkpoint.with_name("best.pt"), model, epoch, progress, extra=manifest)
@@ -264,26 +263,12 @@ def _full(model_cfg, prepared, rows, training, device, checkpoint: Path, on_epoc
     }
 
 
-def _restore_progress(payload: dict) -> tuple[list[float], list[float], list[float], float, int]:
-    config = payload.get("config") or {}
-    if "best_calib" not in config or "epoch_losses" not in config:
-        raise RuntimeError("checkpoint 没有 best_calib 和 epoch_losses，不能安全续训")
-    start_epoch = int(payload.get("step", 0)) + 1
-    return (
-        list(config["epoch_losses"]),
-        list(config.get("calib_losses") or []),
-        list(config.get("epoch_seconds") or []),
-        float(config["best_calib"]),
-        start_epoch,
-    )
+def _restore_progress(payload: dict):
+    return restore_progress(payload)
 
 
 def _assert_resume_contract(payload: dict, manifest: dict) -> None:
-    extra = payload.get("extra") or {}
-    if extra.get("concept_ids") != manifest["concept_ids"]:
-        raise RuntimeError("概念索引与 checkpoint 不一致")
-    if extra.get("normalizer") != manifest["normalizer"]:
-        raise RuntimeError("归一化参数与 checkpoint 不一致")
+    assert_resume_contract(payload, manifest)
 
 
 def _calib_nll(model, batcher, training: dict, device: torch.device) -> float:

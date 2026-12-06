@@ -1,0 +1,21 @@
+model_config: configs/model_real_v21.yaml
+data_root: F:/Care-o_Data/careo_processed/v1
+training:
+  seed: 7
+  batch_size: 256
+  lr: 0.001
+  weight_decay: 0.01
+  epochs: 30
+  early_stop_patience: 5
+  queries: 8
+  tasks:
+    random: 0.5
+    community_basic: 0.25
+    community_plus_routine: 0.25
+  hide_ratio_min: 0.2
+  hide_ratio_max: 0.8
+  device: cuda:0
+  output_dir: runs/tabular_v212
+evaluation:
+  tabular_batch_size: 256
+  seed: 20261207

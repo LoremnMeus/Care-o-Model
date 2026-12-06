@@ -1,0 +1,28 @@
+model_config: configs/model_real_v21.yaml
+data_root: F:/Care-o_Data/careo_processed/v1
+training:
+  seed: 7
+  batch_size: 64
+  lr: 0.001
+  weight_decay: 0.01
+  grad_clip: 1.0
+  epochs: 30
+  early_stop_patience: 5
+  queries: 8
+  future_queries: 8
+  max_visits: 4
+  tasks:
+    random: 0.5
+    community_basic: 0.25
+    community_plus_routine: 0.25
+  hide_ratio_min: 0.2
+  hide_ratio_max: 0.8
+  device: cuda:0
+  precision: fp32
+  ordinal_likelihood: class
+  layout: compact
+  model: gru
+  output_dir: runs/real_forecast_v22_gru
+  log_every: 100
+evaluation:
+  seed: 20261207
