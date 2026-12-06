@@ -1,0 +1,22 @@
+{
+  "encoding": "utf-8",
+  "header": [
+    "Participant ID",
+    "Data provider",
+    "Registration date",
+    "Deduction date"
+  ],
+  "rows": [
+    {
+      "Participant ID": "[REDACTED_ID]",
+      "Data provider": "England (TPP)",
+      "Registration date": "2011-02-15",
+      "Deduction date": "2011-02-22"
+    },
+    {
+      "Participant ID": "[REDACTED_ID]",
+      "Data provider": "England (TPP)",
+      "Registration date": "2008-03-26"
+    }
+  ]
+}

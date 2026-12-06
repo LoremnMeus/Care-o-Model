@@ -1,0 +1,39 @@
+{
+  "encoding": "utf-8",
+  "header": [
+    "dnx_hesin_oper_id",
+    "dnx_hesin_id",
+    "Participant ID",
+    "Instance index",
+    "Array index",
+    "Classification of operation/procedure",
+    "Date of operation",
+    "Operative procedures - OPCS3",
+    "Operative Procedures - OPCS3 addendum",
+    "Operative procedures - OPCS4",
+    "Operative Procedures - OPCS4 addendum",
+    "Duration of post-operative stay",
+    "Duration of pre-operative stay"
+  ],
+  "rows": [
+    {
+      "dnx_hesin_oper_id": "1274906-6-1",
+      "dnx_hesin_id": "1274906-6",
+      "Participant ID": "[REDACTED_ID]",
+      "Instance index": "6",
+      "Array index": "1",
+      "Classification of operation/procedure": "Secondary operation",
+      "Date of operation": "2007-05-17",
+      "Operative procedures - OPCS4": "Z94.3 Left sided operation"
+    },
+    {
+      "dnx_hesin_oper_id": "5537567-0-0",
+      "dnx_hesin_id": "5537567-0",
+      "Participant ID": "[REDACTED_ID]",
+      "Instance index": "0",
+      "Array index": "0",
+      "Classification of operation/procedure": "Main operation",
+      "Operative procedures - OPCS4": "X99.8 No procedure performed"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "case_id": "8508097039",
+  "department": "消化内科",
+  "sub_department": null,
+  "disease_label": "丙肝",
+  "disease_name": "无任何症状。、本月二十二号检查发现丙肝之前没发现。、22日化验发现丙肝。请您看，需做哪些检查",
+  "title": "无任何症状。,本月二十二号检查发现丙肝之前没发现。,22日化验发现丙肝。请您看，需做哪些检查 查出丙肝怎么办",
+  "hospital": "大庆龙南医院",
+  "faculty_name": "感染性疾病科",
+  "doctor_name": "[REDACTED_NAME]",
+  "doctor_grade": "主任医师",
+  "service": "极速问诊",
+  "start_time": "2020-06-02 15:30:31",
+  "patient": {
+    "sex": "男",
+    "age": "71岁",
+    "area": "黑龙江牡丹江"
+  },
+  "chief_complaint": "患者信息：\n接诊医生团队：\n接诊医生：",
+  "disease_course": "疾病描述：\n疾病：\n希望得到的帮助：\n患病时长：\n过敏史：",
+  "pre_consultation": "",
+  "disposal_plan": "",
+  "n_messages": 33,
+  "n_pages": 3,
+  "messages_head": [
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.02",
+      "text": "感谢您的信任，病情资料我已详细阅读。\n根据您现有的资料，建议：你好",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.02",
+      "text": "你好",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.02",
+      "text": "建议查肝功和肝脏b超",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.02",
+      "text": "你好，医生就是我父亲71岁了，今年做了1个前列腺手术，然后说查出有丙肝。但是现在因为我家是属于黑龙江地区，所以医院戒严状态，没有办法进一步做检查，需不需要先把药吃上",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.02",
+      "text": "建议再化验一次，不着急吃药",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.02",
+      "text": "还有这个丙肝正常生活会不会传染。",
+      "nick_name": "[REDACTED_NAME]"
+    }
+  ],
+  "source_zip": "内科\\消化内科.zip"
+}

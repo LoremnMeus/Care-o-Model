@@ -1,0 +1,839 @@
+column,non_null,non_null_pct,nunique,kind,examples
+id,18033,100.0,18033,text_or_code,14-digit person code starting 2013 | unique per row
+调查日期,18033,100.0,299,datetime,2013-04-09 00:00:00 | 2013-04-24 00:00:00 | 2013-04-25 00:00:00
+姓名,18033,100.0,14481,text_or_code,[REDACTED]
+重复分类,18033,100.0,2,text_or_code,0 | 1
+没有问卷病史,18033,100.0,2,text_or_code,0 | 1
+编号,18033,100.0,85,text_or_code,1 | 2 | 3
+样本库编号,18033,100.0,18028,text_or_code,10001 | 10002 | 10003
+姓名_核对,18033,100.0,14488,text_or_code,[REDACTED]
+详细地址,17893,99.22,6975,text_or_code,[REDACTED]
+导入身份证,18029,99.98,17954,text_or_code,[REDACTED]
+gender统一,18033,100.0,2,text_or_code,2 | 1
+身份证生成出生合并导入出生日期!!,18032,99.99,7859,datetime,[REDACTED]
+年龄,18032,99.99,8117,text_or_code,37.25 | 37.98
+联系手机,17402,96.5,12373,text_or_code,[REDACTED]
+核对号,9893,54.86,9885,text_or_code,60263 | 60264 | 60265
+心电图编号比对,2852,15.82,2848,text_or_code,140169 | 140170 | 140171
+心电图结果,17425,96.63,1354,text_or_code,正常心电图 | V1 R/S>1，T波改变 | ST压低
+医生修正后_结果,11552,64.06,2122,text_or_code,窦性心动过缓，房性早搏 | 正常 | ST段压低II  III  AVF
+医生修正_标注,892,4.95,2,text_or_code,图像质量问题（基线漂移大等） | 不典型改变，也可能预激，要做其他检查鉴别
+明尼苏达编码,323,1.79,117,text_or_code,"8-8,8-1-1 | 2008-03-01 00:00:00 | 41858"
+眼底姓名比对,15389,85.34,12682,text_or_code,[REDACTED]
+右眼结果,17862,99.05,684,text_or_code,未见病变 | 动脉细 | 视网膜玻璃膜疣？
+左眼结果,17397,96.47,697,text_or_code,未见病变 | 动脉细 | 动脉硬化1级
+右眼DR二分,17117,94.92,2,text_or_code,0 | 1
+右眼5分,17117,94.92,4,text_or_code,0 | 2 | 3
+左眼DR二分,16977,94.14,2,text_or_code,0 | 1
+左眼5分,16977,94.14,4,text_or_code,0 | 2 | 3
+双眼二分,16851,93.45,2,text_or_code,0 | 1
+双眼5分,16851,93.45,4,text_or_code,0 | 2 | 3
+杜右眼DR五分,18033,100.0,6,text_or_code,0 | 1 | 999
+杜左眼DR五分,18033,100.0,6,text_or_code,0 | 999 | 1
+杜双眼五分,18033,100.0,6,text_or_code,0 | 999 | 1
+杜右眼DR,6411,35.55,14,text_or_code,/ | NPDR(轻） | NPDR(中）
+杜右眼其他,6037,33.48,33,text_or_code,/ | 黄斑区瘢痕 | 干性AMD
+杜左眼DR,6411,35.55,16,text_or_code,/ | NPDR(轻） | NPDR(中）
+杜左眼其他,6037,33.48,28,text_or_code,/ | 有髓神经纤维 | 病理性近视 黄斑变性
+备注,476,2.64,4,text_or_code,一致 | 无 | 双人同名
+编号匹配,15845,87.87,4962,text_or_code,28 | 29 | 30
+脂肪肝,17339,96.15,2,text_or_code,- | +
+脂肪肝分类,17339,96.15,2,text_or_code,1 | 2
+ZSI,17220,95.49,33,text_or_code,-10 | -30 | 30
+RCCA,6426,35.63,11,text_or_code,0.4 | 0.7 | 0.6
+LCCA,6426,35.63,13,text_or_code,0.6 | 0.7 | 0.5
+C-IMT,6426,35.63,22,text_or_code,0.5 | 0.6499999999999999 | 0.6
+APOA/APOB,17961,99.6,5906,text_or_code,2 | 1.0089 | 1.8571
+γ-谷氨酰酶,18020,99.93,313,text_or_code,22 | 81 | 21
+白/球比例,18017,99.91,421,text_or_code,1.6667 | 1.6333 | 2.1818
+白蛋白,18017,99.91,571,text_or_code,50 | 49 | 48
+白蛋白1,17961,99.6,309,text_or_code,4.56 | 4.76 | 4.55
+ALB,17871,99.1,324,text_or_code,50 | 49 | 48
+餐后血糖120分钟,18019,99.92,1984,text_or_code,5.25 | 19.19 | 13.04
+餐后血糖30分钟,18018,99.92,1396,text_or_code,9.52 | 19.5 | 13.78
+促甲状腺激素,17960,99.6,1440,text_or_code,4.07 | 2.39 | 2.17
+促甲状腺激素_1,59,0.33,3,text_or_code,<0.005 | >100.0 | 血少
+胆碱酯酶,18014,99.89,558,text_or_code,356 | 492 | 288
+低密度脂蛋白,18020,99.93,543,text_or_code,2.9 | 4.5 | 2.96
+钙,18016,99.91,136,text_or_code,0 | 2.41 | 2.46
+甘油三脂,18020,99.93,785,text_or_code,0.76 | 3.03 | 2
+高密度脂蛋白,18020,99.93,255,text_or_code,1.53 | 1.09 | 1.42
+骨钙素N端中分子(N-MID),18016,99.91,3421,text_or_code,12.61 | 16.8 | 17.32
+谷丙转氨酶,18020,99.93,155,text_or_code,25 | 35 | 16
+谷草转氨酶,18020,99.93,126,text_or_code,20 | 31 | 18
+肌酐,18020,99.93,146,text_or_code,42 | 34 | 41
+碱性磷酸酶,18020,99.93,188,text_or_code,64 | 65 | 89
+抗丙肝病毒抗体_1,17893,99.22,3,text_or_code,阴性 | (+)阳性 | 弱阳性
+HCVAb,17893,99.22,3,text_or_code,0 | 2 | 1
+磷,18020,99.93,130,text_or_code,0 | 1.13 | 1.54
+镁,18017,99.91,58,text_or_code,0 | 1.01 | 1.03
+尿肌酐,18017,99.91,1412,text_or_code,0 | 16124 | 19015
+尿肌酐1,17960,99.6,11500,text_or_code,9375 | 11368 | 10877
+尿肌酐合并,17897,99.25,11633,text_or_code,9375 | 11368 | 10877
+尿素,18020,99.93,111,text_or_code,4.1 | 4.7 | 3.2
+尿酸,18020,99.93,568,text_or_code,230 | 223 | 219
+尿微量白蛋白,17948,99.53,1679,text_or_code,3.09 | 18.9 | 5.98
+尿微量白蛋白_1,69,0.38,3,text_or_code,<2.05 | <2.16 | <10.8
+尿微量白蛋白/肌酐,18017,99.91,16531,text_or_code,2.9168 | 14.7129 | 4.8653
+前白蛋白,18015,99.9,457,text_or_code,234 | 300 | 251
+视黄醇结合蛋白,18001,99.82,234,text_or_code,37 | 45 | 36
+糖化白蛋白,18020,99.93,1032,text_or_code,0.523 | 1.006 | 0.728
+糖化血红蛋白,18019,99.92,96,text_or_code,5.5 | 8.7 | 6.1
+糖化血清白蛋白,18020,99.93,13531,text_or_code,12.9608 | 21.439 | 16.9351
+血清高敏C反应蛋白,16803,93.18,1772,text_or_code,0.228 | 1.57 | 2.06
+血清高敏C反应蛋白_1,1232,6.83,5,text_or_code,<0.165 | <0.824 | <0.159
+血清钾,18014,99.89,40,text_or_code,0 | 4.3 | 5
+血清氯,18020,99.93,54,text_or_code,0 | 104 | 106
+血清钠,18019,99.92,54,text_or_code,0 | 143 | 145
+血糖,18020,99.93,938,text_or_code,5.35 | 11.92 | 7.74
+胰岛素,18013,99.89,2368,text_or_code,0 | 12.41 | 15.23
+胰岛素_1,6,0.03,3,text_or_code,>1000 | <0.200 | 血少
+胰岛素0分钟,17961,99.6,30,text_or_code,12.35 | 22.62 | 13.33
+空腹胰岛素,17863,99.06,2370,text_or_code,12.35 | 22.62 | 13.33
+胰岛素120分钟,18013,99.89,8174,text_or_code,40.29 | 44.13 | 79.12
+胰岛素120分钟_1,6,0.03,3,text_or_code,>1000 | <0.2 | 血少
+胰岛素30分钟,18010,99.87,8175,text_or_code,97.03 | 30.21 | 47.09
+胰岛素30分钟_1,5,0.03,2,text_or_code,>1000 | 血少
+乙肝表面抗原_1,17889,99.2,3,text_or_code,阴性 | (+)阳性 | 弱阳性
+HBVAg,17889,99.2,3,text_or_code,0 | 2 | 1
+游离T3,18016,99.91,507,text_or_code,5.65 | 5.18 | 4.87
+游离T3_1,3,0.02,2,text_or_code,>50.00 | <0.400
+游离T4,18019,99.92,1277,text_or_code,16.53 | 16.85 | 16.43
+游离脂肪酸,18020,99.93,1262,text_or_code,482 | 856 | 743
+载脂蛋白A-1,18020,99.93,212,text_or_code,1.42 | 1.13 | 1.56
+载脂蛋白B,18020,99.93,134,text_or_code,0.71 | 1.12 | 0.84
+载脂蛋白E,18020,99.93,1072,text_or_code,2.84 | 3.49 | 4.32
+脂蛋白(a),18020,99.93,5060,text_or_code,4.8 | 5.53 | 1.85
+直接胆红素,18019,99.92,159,text_or_code,2.6 | 6.1 | 4.1
+总胆固醇,18020,99.93,637,text_or_code,4.83 | 6.52 | 5
+总胆红素,18020,99.93,361,text_or_code,8.4 | 22.2 | 13.6
+总胆汁酸,18018,99.92,275,text_or_code,2.4 | 2.2 | 3
+总蛋白,18015,99.9,60,text_or_code,80 | 79 | 70
+B-胶原特殊序列,17961,99.6,171,text_or_code,0 | 870 | 350
+C-肽0分钟,17961,99.6,28,text_or_code,2.52 | 3.9 | 2.76
+C-肽120分钟,17961,99.6,28,text_or_code,6.99 | 7.16 | 9.54
+C-肽30分钟,17961,99.6,28,text_or_code,9.41 | 4.63 | 5.72
+PH,18018,99.92,7,text_or_code,7 | 5 | 6
+PH_1,3,0.02,2,text_or_code,+ | 阴性
+RBC平均容量,18019,99.92,433,text_or_code,88.9 | 91.2 | 86.5
+RBC平均血红量,18018,99.92,205,text_or_code,28.8 | 30.3 | 28.2
+RBC平均血红量_1,1,0.01,1,text_or_code,失真
+RBC血红浓度,18018,99.92,117,text_or_code,324 | 332 | 327
+RBC血红浓度_1,1,0.01,1,text_or_code,失真
+α1球蛋白,17961,99.6,2,text_or_code,0 | 1.7
+α2球蛋白,17961,99.6,2,text_or_code,0 | 4.7
+β1球蛋白,17961,99.6,2,text_or_code,0 | 3
+β2球蛋白,17961,99.6,2,text_or_code,0 | 0.7
+γ球蛋白,17961,99.6,2,text_or_code,0 | 64.6
+白细胞,18017,99.91,2274,text_or_code,5.9 | 54.1 | 6
+白细胞1,18019,99.92,1024,text_or_code,5.71 | 7.14 | 4.43
+病理管型,17987,99.74,66,text_or_code,0 | 0.39 | 0.13
+病理管型_1,8579,47.57,1,text_or_code,0
+单核细胞百分比,18019,99.92,206,text_or_code,6.1 | 4.1 | 4.5
+单核细胞百分比_1,4,0.02,3,text_or_code,0 | 阴性 | +
+单核细胞绝对值,18019,99.92,109,text_or_code,0.35 | 0.29 | 0.2
+单核细胞绝对值_1,4,0.02,3,text_or_code,阳性 | 0 | 阴性
+胆红素,17961,99.6,1,text_or_code,0
+胆红素_1,17829,98.87,4,text_or_code,阴性 | + | ++
+蛋白,17961,99.6,1,text_or_code,0
+蛋白_1,17829,98.87,7,text_or_code,阴性 | + | +-
+导电率信息,18018,99.92,385,text_or_code,20.4 | 25.3 | 19.5
+导电率信息_1,48,0.27,1,text_or_code,阴性
+二氧化碳,17961,99.6,3,text_or_code,0 | 25.4 | 31
+管型,17989,99.76,65,text_or_code,0 | 0.39 | 0.13
+管型_1,8572,47.54,1,text_or_code,0
+红细胞,18018,99.92,926,text_or_code,8.9 | 11.7 | 7.1
+红细胞_1,46,0.26,4,text_or_code,阴性 | 清 | 混
+红细胞1,18019,99.92,433,text_or_code,4.51 | 5.22 | 5.17
+红细胞分布宽度,18019,99.92,101,text_or_code,13.2 | 12.1 | 12.4
+红细胞分布宽度_1,2,0.01,1,text_or_code,清
+红细胞形态信息,17961,99.6,4,text_or_code,0 | 3 | 2
+红细胞形态信息_1,17781,98.6,5,text_or_code,阴性 | 混合性 | 非均一性
+甲状旁腺激素,17961,99.6,193,text_or_code,0 | 44.02 | 57
+酵母样菌,17961,99.6,1,text_or_code,0
+酵母样菌_1,2,0.01,1,text_or_code,找到
+结晶,17961,99.6,1,text_or_code,0
+结晶_1,17781,98.6,2,text_or_code,阴性 | 阳性
+精子,17961,99.6,33,text_or_code,0 | 290.3 | 280.1
+精子_1,49,0.27,4,text_or_code,++ | 阴性 | ++++
+类酵母菌,17961,99.6,1,text_or_code,0
+类酵母菌_1,1,0.01,1,text_or_code,+
+淋巴细胞百分比,18019,99.92,697,text_or_code,32.2 | 39.2 | 33.6
+淋巴细胞绝对值,18019,99.92,405,text_or_code,1.84 | 2.8 | 1.49
+尿白细胞酯酶,17961,99.6,1,text_or_code,0
+尿白细胞酯酶_1,17829,98.87,5,text_or_code,阴性 | +++ | ++
+尿比重,18018,99.92,7,text_or_code,1.015 | 1.025 | 1.02
+尿比重_1,48,0.27,2,text_or_code,阴性 | 阳性
+尿胆原,17961,99.6,1,text_or_code,0
+尿胆原_1,17828,98.86,5,text_or_code,阴性 | + | ++
+平均血小板体积,18016,99.91,71,text_or_code,12.3 | 12.5 | 11.4
+平均血小板体积_1,4,0.02,3,text_or_code,阳性 | 0 | 阴性
+葡萄糖,17961,99.6,1,text_or_code,0
+葡萄糖_1,17829,98.87,6,text_or_code,阴性 | ++ | ++++
+清蛋白,17961,99.6,2,text_or_code,0 | 25.3
+上皮细胞,18018,99.92,752,text_or_code,8.3 | 33.4 | 6.9
+上皮细胞_1,1,0.01,1,text_or_code,阴性
+嗜碱性细胞百分比,18016,99.91,42,text_or_code,0.2 | 0.7 | 0.1
+嗜碱性细胞百分比_1,3,0.02,2,text_or_code,0 | 清
+嗜碱性细胞绝对值,18016,99.91,18,text_or_code,0.01 | 0.05 | 0.03
+嗜碱性细胞绝对值_1,3,0.02,2,text_or_code,阴性 | 0
+嗜酸性细胞百分比,18019,99.92,205,text_or_code,0.9 | 1.7 | 1.4
+嗜酸性细胞百分比_1,4,0.02,3,text_or_code,淡黄色 | 阴性 | 0
+嗜酸性细胞绝对值,18019,99.92,113,text_or_code,0.05 | 0.12 | 0.04
+嗜酸性细胞绝对值_1,4,0.02,2,text_or_code,阴性 | 淡黄色
+酮体,17961,99.6,1,text_or_code,0
+酮体_1,17783,98.61,5,text_or_code,阴性 | ++ | +
+网织红细胞比值,17961,99.6,2,text_or_code,0 | 2.18
+网织红细胞绝对值,17961,99.6,2,text_or_code,0 | 79.6
+细胞比积,18019,99.92,291,text_or_code,40.1 | 47.6 | 44.7
+细胞比积_1,6,0.03,2,text_or_code,失真 | 阴性
+线粒体谷草转氨酶,17961,99.6,11,text_or_code,0 | 8 | 11
+小圆上皮细胞,18001,99.82,48,text_or_code,1.1 | 0.6 | 0
+小圆上皮细胞_1,17388,96.42,1,text_or_code,0
+血红蛋白,18019,99.92,132,text_or_code,130 | 158 | 146
+血凝请重抽,17961,99.6,1,text_or_code,0
+血凝请重抽_1,47,0.26,4,text_or_code,. | 血常规 | ·
+血小板,18017,99.91,397,text_or_code,208 | 201 | 142
+血小板_1,2,0.01,2,text_or_code,聚集 | 失真
+血小板平均宽度,18016,99.91,165,text_or_code,15.7 | 17 | 13.6
+血小板平均宽度_1,1,0.01,1,text_or_code,阳性
+血小板压积,18016,99.91,57,text_or_code,0.26 | 0.25 | 0.16
+血小板压积_1,2,0.01,2,text_or_code,阳性 | 0
+亚硝酸盐,17961,99.6,1,text_or_code,0
+亚硝酸盐_1,17828,98.86,2,text_or_code,阴性 | 阳性
+颜色,17961,99.6,1,text_or_code,0
+颜色_1,17829,98.87,7,text_or_code,淡黄色 | 淡棕色 | 黄色
+异型淋巴细胞,17961,99.6,4,text_or_code,0 | 2 | 1
+隐血,17961,99.6,1,text_or_code,0
+隐血_1,17828,98.86,6,text_or_code,阴性 | + | ++
+有核红细胞,17961,99.6,2,text_or_code,0 | 2
+幼稚粒细胞百分比,17961,99.6,11,text_or_code,0 | 0.2 | 0.3
+幼稚粒细胞绝对值,17961,99.6,10,text_or_code,0 | 0.01 | 0.02
+粘液,17987,99.74,137,text_or_code,0 | 0.66 | 0.52
+粘液_1,17342,96.17,2,text_or_code,0 | 0
+中性细胞百分比,18019,99.92,742,text_or_code,60.6 | 54.3 | 60.8
+中性细胞百分比_1,5,0.03,2,text_or_code,阴性 | 淡棕色
+中性细胞绝对值,18019,99.92,786,text_or_code,3.46 | 3.88 | 2.69
+中性细胞绝对值_1,5,0.03,2,text_or_code,阴性 | 淡棕色
+浊度_1,17840,98.93,5,text_or_code,清 | 微混 | 混
+总25-羟基维生素D,17961,99.6,189,text_or_code,0 | 35.41 | 28.74
+胱抑素-C,17961,99.6,5,text_or_code,0 | 0.9 | 0.7
+invesdate,17925,99.4,300,text_or_code,2013-04-09 00:00:00 | 2013-04-24 00:00:00 | 2013-04-25 00:00:00
+nowNO,17924,99.4,87,text_or_code,1 | 2 | 3
+sqNO,17924,99.4,17919,text_or_code,10001 | 10002 | 10003
+IDNo,17917,99.36,9914,text_or_code,[REDACTED_ID] | [REDACTED_ID] | [REDACTED_ID]
+postcode,5603,31.07,25,text_or_code,201306 | 201307 | 22
+name,17925,99.4,14420,text_or_code,金战英 | 顾引娣 | 许叶华
+gender,17856,99.02,7,text_or_code,2 | 1 | 25
+birthday,17722,98.28,7798,text_or_code,1976-01-16 00:00:00 | 1964-02-15 00:00:00 | 1975-04-28 00:00:00
+address,17864,99.06,7127,text_or_code,云汉路978弄38号 | 978-71-403 | 泥城978-60-402
+mobile,15153,84.03,11197,text_or_code,[REDACTED_PHONE]
+homeno,3159,17.52,1885,text_or_code,1 | 20900023 | 38215218
+race,17787,98.64,5,text_or_code,1 | 2 | 4
+otherrace,6,0.03,4,text_or_code,2018 | 4 | .
+education,18033,100.0,6,text_or_code,5 | 3 | 2
+job,17499,97.04,18,text_or_code,12 | 10 | 1
+otherjob,813,4.51,145,text_or_code,居委 | 木匠 | 村委
+smokenow,17929,99.42,2,text_or_code,1 | 2
+Nsmknum,4238,23.5,32,text_or_code,20 | 3 | 10
+Nsmkage,4237,23.5,44,text_or_code,20 | 30 | 24
+smokepas,15192,84.25,2,text_or_code,1 | 2
+Psmknum,717,3.98,22,text_or_code,30 | 20 | 40
+Psmkage,671,3.72,35,text_or_code,26 | 20 | 18
+stpsmkage,525,2.91,63,text_or_code,39 | 57 | 55
+othersmk,17872,99.11,2,text_or_code,2 | 1
+alcoholperweek,2742,15.21,326,text_or_code,55.23 | 207.1125 | 102.57
+drinknow,17933,99.45,2,text_or_code,1 | 2
+Ndrkage,2743,15.21,58,text_or_code,20 | 30 | 25
+Ndrktype,2721,15.09,10,text_or_code,2 | 1 | 4
+otherNdrk,196,1.09,14,text_or_code,2 | 4 | 1
+Ndrkwdegre,2607,14.46,46,text_or_code,14 | 13 | 12
+Ndrkwquanti,2742,15.21,49,text_or_code,500 | 250 | 100
+Ndrkwfrq,2688,14.91,18,text_or_code,1 | 7 | 2
+Ndrkwyear,2140,11.87,56,text_or_code,25 | 32 | 20
+drinkpas,15349,85.12,2,text_or_code,1 | 2
+Pdrkage,284,1.57,26,text_or_code,30 | 26 | 25
+Sdrkage,197,1.09,44,text_or_code,51 | 60 | 57
+Pdrkyear,202,1.12,27,text_or_code,1 | 10 | 3
+Pdrktype,253,1.4,7,text_or_code,2 | 1 | 124
+otherPdrk,18,0.1,4,text_or_code,2 | 4 | 0
+Pdrkodegre,199,1.1,27,text_or_code,18 | 45 | 52
+Pdrkoquanti,190,1.05,17,text_or_code,20 | 250 | 500
+Pdrkofrq,190,1.05,12,text_or_code,3 | 0 | 2
+Pdrkoyear,130,0.72,35,text_or_code,35 | 32 | 37
+pastalcoholperweek,182,1.01,102,text_or_code,106.52 | 266.29 | 123.08
+exercise,17922,99.38,3,text_or_code,1 | 3 | 2
+exestr,911,5.05,174,text_or_code,2005-07-01 00:00:00 | 2010-03-01 00:00:00 | 2010-09-01 00:00:00
+time,1010,5.6,13,text_or_code,2 | 1 | 4
+exefeq,896,4.97,12,text_or_code,3 | 2 | 5
+exercise1,4844,26.86,5,text_or_code,1 | 0 | 3
+exercise2,261,1.45,4,text_or_code,1 | 2 | 3
+exercise3,477,2.65,2,text_or_code,1 | 3
+exercise4,73,0.4,3,text_or_code,1 | 4 | 5
+exercise5,125,0.69,2,text_or_code,1 | 5
+exercise6,9,0.05,2,text_or_code,1 | 6
+exercise7,10,0.06,2,text_or_code,1 | 7
+exercise8,3,0.02,1,text_or_code,1
+exercise9,10,0.06,2,text_or_code,1 | 9
+exercise10,21,0.12,1,text_or_code,1
+exercise11,32,0.18,1,text_or_code,1
+exercise12,24,0.13,1,text_or_code,1
+exercise13,4,0.02,2,text_or_code,1 | 2
+exercise14,668,3.7,4,text_or_code,1 | 3 | 4
+dietctrl,17606,97.63,7,text_or_code,1 | 3 | 2
+ditstr,528,2.93,152,text_or_code,2009-02-01 00:00:00 | 2010-02-01 00:00:00 | 2011-05-01 00:00:00
+missingfamhis,18033,100.0,2,text_or_code,0 | 1
+sibling,17774,98.56,2,text_or_code,2 | 1
+child,17731,98.33,2,text_or_code,2 | 1
+HTfather,17839,98.92,5,text_or_code,2 | 1 | 9
+HTmother,17843,98.95,3,text_or_code,2 | 1 | 9
+HTsibling,17728,98.31,4,text_or_code,1 | 2 | 9
+Htchild,6912,38.33,3,text_or_code,1 | 9 | 2
+HTchild,10819,60.0,4,text_or_code,1 | 2 | 9
+DMfather,17839,98.92,3,text_or_code,1 | 2 | 9
+DMmother,17841,98.94,3,text_or_code,1 | 2 | 9
+DMsibling,17729,98.31,3,text_or_code,1 | 2 | 9
+DMchild,17773,98.56,3,text_or_code,1 | 9 | 2
+STfather,17849,98.98,3,text_or_code,1 | 2 | 9
+STmother,17834,98.9,3,text_or_code,1 | 9 | 2
+STsibling,17730,98.32,3,text_or_code,1 | 2 | 9
+STchild,17789,98.65,3,text_or_code,1 | 9 | 2
+CADfather,17850,98.99,3,text_or_code,1 | 2 | 9
+CADmother,17841,98.94,4,text_or_code,1 | 2 | 9
+CADsibling,17739,98.37,3,text_or_code,1 | 2 | 9
+CADchild,17798,98.7,3,text_or_code,1 | 2 | 9
+CAfather,17850,98.99,3,text_or_code,1 | 2 | 9
+CAmother,17839,98.92,4,text_or_code,1 | 2 | 9
+CAsibling,17745,98.4,4,text_or_code,1 | 2 | 9
+CAchild,17791,98.66,3,text_or_code,1 | 9 | 2
+CAfamhis,1901,10.54,519,text_or_code,肺癌 | 直肠癌 | 肝癌
+proDM,17104,94.85,5,text_or_code,1 | 3 | 2
+DMhis,15667,86.88,5,text_or_code,1 | 2 | 2
+DMdiadata,1497,8.3,294,text_or_code,2011-05-01 00:00:00 | 2007-04-01 00:00:00 | 1998-10-01 00:00:00
+DMtype,1211,6.72,5,text_or_code,2 | 1 | 9
+DMfind,1087,6.03,3,text_or_code,1 | 2 | 3
+CVFBG,915,5.07,125,text_or_code,13.1 | 7 | 8
+CVFBG1,148,0.82,60,text_or_code,20.6 | 16.7 | 13.7
+VeinPPG,244,1.35,72,text_or_code,7.8 | 9.5 | 12
+VeinPPG1,77,0.43,40,text_or_code,10.5 | 15 | 9
+nodiaBG,142,0.79,2,text_or_code,9 | 1
+Dmdrug,698,3.87,2,text_or_code,2 | 1
+DMdrug,652,3.62,2,text_or_code,2 | 1
+DMdrug1,1217,6.75,2,text_or_code,2 | 1
+DIAinsulin,1280,7.1,2,text_or_code,2 | 1
+insulindose,14,0.08,8,text_or_code,1 | 2 | 12
+DMeduca,1218,6.75,3,text_or_code,2 | 1 | 0
+DMeduca1,360,2.0,137,text_or_code,2000-01-01 00:00:00 | 2007-10-01 00:00:00 | 2005-01-01 00:00:00
+diafre,730,4.05,4,text_or_code,2 | 1 | 3
+diafre1,1106,6.13,12,text_or_code,4 | 1 | 2
+diahm,1189,6.59,3,text_or_code,1 | 2 | 3
+diahm1,51,0.28,42,text_or_code,2011-02-01 00:00:00 | 2010-05-01 00:00:00 | 2006-01-01 00:00:00
+HTD,17885,99.18,3,text_or_code,1 | 2 | 9
+HTAdata合并,5403,29.96,453,text_or_code,2009-06-01 00:00:00 | 2012-02-01 00:00:00 | 2003-03-01 00:00:00
+Htfind,1819,10.09,4,text_or_code,1 | 2 | 3
+HTfind,2454,13.61,4,text_or_code,1 | 3 | 2
+HTdiadata,3066,17.0,288,text_or_code,2009-06-01 00:00:00 | 2012-02-01 00:00:00 | 2003-03-01 00:00:00
+Htdiadata,2027,11.24,256,text_or_code,2003-06-01 00:00:00 | 2012-08-01 00:00:00 | 2010-08-01 00:00:00
+HTdrug,4941,27.4,3,text_or_code,2 | 1 | 0
+Htdrug,425,2.36,2,text_or_code,2 | 1
+Htdrug1,407,2.26,2,text_or_code,2 | 1
+HTdrug1,4672,25.91,4,text_or_code,2 | 1 | 9
+HLD,17873,99.11,3,text_or_code,1 | 9 | 2
+HTG,355,1.97,3,text_or_code,2 | 1 | 9
+HTC,284,1.57,2,text_or_code,2 | 1
+HLDL,202,1.12,2,text_or_code,1 | 2
+LHDL,198,1.1,2,text_or_code,2 | 1
+unknow,352,1.95,3,text_or_code,1 | 2 | 9
+HLfind,491,2.72,3,text_or_code,1 | 2 | 3
+HLdata,624,3.46,157,text_or_code,2010-02-01 00:00:00 | 2010-11-01 00:00:00 | 2005-02-01 00:00:00
+HLdrug,690,3.83,2,text_or_code,1 | 2
+HLdrug1,246,1.36,2,text_or_code,2 | 1
+ACSD,17865,99.07,3,text_or_code,1 | 2 | 9
+ACStype,317,1.76,4,text_or_code,2 | 9 | 1
+ACSdiayear,292,1.62,133,text_or_code,2012-03-01 00:00:00 | 2001-10-01 00:00:00 | 1998-01-01 00:00:00
+MI,15896,88.15,3,text_or_code,1 | 2 | 9
+MItypenew,32,0.18,2,text_or_code,1 | 9
+Mitypeold,3,0.02,3,text_or_code,9 | 2 | 1
+MItypeold,5,0.03,2,text_or_code,9 | 2
+MIdiayear,41,0.23,40,text_or_code,2010-05-10 00:00:00 | 2011-07-01 00:00:00 | 2011-11-01 00:00:00
+MItre,3229,17.91,2,text_or_code,2 | 1
+Mitre,58,0.32,2,text_or_code,1 | 2
+xgyj6,32,0.18,4,text_or_code,9 | 3 | 1
+CABG,52,0.29,3,text_or_code,1 | 2 | 9
+CABGdata,9,0.05,8,text_or_code,2007-01-01 00:00:00 | 1993-01-01 00:00:00 | 2004-01-01 00:00:00
+xgyj82,9,0.05,8,text_or_code,仁济东院 | 泥城医院 | 南江中心医院
+PCI,57,0.32,3,text_or_code,1 | 3 | 9
+PCIdata,26,0.14,22,text_or_code,2012-02-01 00:00:00 | 2012-05-01 00:00:00 | 2012-04-20 00:00:00
+xgyj72,20,0.11,17,text_or_code,中山医院 | 长征医院 | 上海第六人民医院
+CHF,17774,98.56,3,text_or_code,1 | 2 | 9
+CHFtype,16,0.09,4,text_or_code,2 | 1 | 9
+CHFdiayear,13,0.07,12,text_or_code,2001-10-01 00:00:00 | 2005-05-01 00:00:00 | 2009-02-01 00:00:00
+冠心病,15,0.08,1,text_or_code,2
+zaifaxxg,65,0.36,44,text_or_code,装有心脏起搏器（05.4） | 2011年9月仁济医院 2013年1月仁济医院 | 2011年10月11日装心脏起搏器
+zzpre,17839,98.92,3,text_or_code,1 | 2 | 9
+zzt,200,1.11,129,text_or_code,2007-01-01 00:00:00 | 2009-01-01 00:00:00 | 2003-06-01 00:00:00
+zzh,518,2.87,2,text_or_code,1 | 2
+zzh1,1,0.01,1,text_or_code,20080101
+zzh2,0,0.0,0,text_or_code,
+zzh3,0,0.0,0,text_or_code,
+CHdiadata,29,0.16,29,text_or_code,2003-06-01 00:00:00 | 2000-01-01 00:00:00 | 2008-05-01 00:00:00
+CHtype,25,0.14,3,text_or_code,9 | 2 | 1
+CIdiadata,206,1.14,120,text_or_code,2008-08-01 00:00:00 | 2007-01-01 00:00:00 | 2009-01-01 00:00:00
+CItype,136,0.75,5,text_or_code,2 | 3 | 1
+strokerec,5,0.03,5,text_or_code,2次 | 脑血管瘤 2013.9 | 2013年7月 小脑萎缩
+Urine,17866,99.07,3,text_or_code,1 | 2 | 4
+TNBSHEN,39,0.22,3,text_or_code,1 | 2 | 6
+TNBSdata,14,0.08,13,text_or_code,2012-12-01 00:00:00 | 2013-01-01 00:00:00 | 2003-05-01 00:00:00
+AGN,29,0.16,2,text_or_code,2 | 1
+AGNdata,7,0.04,7,text_or_code,1980-01-01 00:00:00 | 1983-01-01 00:00:00 | 1982-01-01 00:00:00
+CGN,47,0.26,2,text_or_code,1 | 2
+CGNdata,27,0.15,25,text_or_code,2010-02-01 00:00:00 | 2010-04-01 00:00:00 | 2011-01-01 00:00:00
+KA,68,0.38,3,text_or_code,2 | 1 | 4
+KAdata,50,0.28,43,text_or_code,2003-02-01 00:00:00 | 1990-07-01 00:00:00 | 2012-03-01 00:00:00
+UC,188,1.04,3,text_or_code,2 | 1 | 5
+UCdata,157,0.87,93,text_or_code,2003-09-01 00:00:00 | 2008-01-01 00:00:00 | 2012-07-01 00:00:00
+NS,28,0.16,2,text_or_code,1 | 2
+NSdata,4,0.02,4,text_or_code,2008-01-01 00:00:00 | 2004-01-01 00:00:00 | 2013-02-01 00:00:00
+ARF,26,0.14,3,text_or_code,1 | 2 | 7
+ARFdata,4,0.02,4,text_or_code,2006-06-01 00:00:00 | 2014-01-01 00:00:00 | 2011-10-01 00:00:00
+Udoth,9,0.05,8,text_or_code,肾萎缩 | 肾囊肿 | 肾脏囊肿
+CRF,25,0.14,2,text_or_code,1 | 2
+CRFdata,4,0.02,4,text_or_code,2012-01-01 00:00:00 | 2008-08-01 00:00:00 | 1994-03-01 00:00:00
+KN,35,0.19,3,text_or_code,1 | 2 | 9
+KNdata,13,0.07,13,text_or_code,2001-04-01 00:00:00 | 2010-12-01 00:00:00 | 2013-04-01 00:00:00
+UDOTH,51,0.28,28,text_or_code,慢性肾炎 | 2 | 10
+Udothdata,50,0.28,40,text_or_code,2008-01-01 00:00:00 | 2001-01-01 00:00:00 | 2007-04-01 00:00:00
+TyD,17876,99.13,3,text_or_code,1 | 2 | 9
+Tytime,364,2.02,197,text_or_code,2012-10-01 00:00:00 | 20130201 | 20100101
+Tydtype,340,1.89,4,text_or_code,3 | 1 | 2
+Tydkind,254,1.41,8,text_or_code,4 | 5 | 2
+Tynodule,470,2.61,3,text_or_code,2 | 1 | 9
+zhiliaoTy,260,1.44,34,text_or_code,药物 | 吃药 | 口服药
+HTyJmed,343,1.9,2,text_or_code,1 | 2
+thyroidectomy,157,0.87,1,text_or_code,2
+malignancy,234,1.3,1,text_or_code,1
+CaD,17865,99.07,3,text_or_code,1 | 2 | 9
+Cadiadata,351,1.95,171,text_or_code,2009-08-01 00:00:00 | 2010-02-01 00:00:00 | 1994-01-01 00:00:00
+caname,434,2.41,147,text_or_code,胃癌 | 听神经肿瘤 | 子宫肌瘤
+caclass,460,2.55,8,text_or_code,5 | 4 | 53
+Cadiatype,413,2.29,3,text_or_code,1 | 9 | 2
+Casuregery,444,2.46,2,text_or_code,2 | 1
+Casudata,350,1.94,180,text_or_code,2009-08-01 00:00:00 | 2010-02-01 00:00:00 | 1990-01-01 00:00:00
+CmTherapy,339,1.88,2,text_or_code,2 | 1
+Cmdata,84,0.47,61,text_or_code,2005-11-01 00:00:00 | 2005-10-01 00:00:00 | 2012-12-01 00:00:00
+CRnow,315,1.75,2,text_or_code,1 | 2
+CRLadata,28,0.16,23,text_or_code,2012-10-06 00:00:00 | 2009-01-01 00:00:00 | 2009-08-01 00:00:00
+CAtre1,302,1.67,2,text_or_code,1 | 2
+CALadata,7,0.04,7,text_or_code,2012-12-01 00:00:00 | 2010-05-01 00:00:00 | 2013-05-01 00:00:00
+CATtre2,328,1.82,2,text_or_code,1 | 2
+CmLadata,23,0.13,17,text_or_code,2013-03-19 00:00:00 | 2012-11-01 00:00:00 | 2012-06-01 00:00:00
+oth1,2180,12.09,591,text_or_code,慢性乙肝 | 胆囊炎 | 慢支
+othclass1,2180,12.09,11,text_or_code,9 | 7 | 4
+oth1t,1974,10.95,354,text_or_code,1989-01-01 00:00:00 | 2003-02-01 00:00:00 | 1970-04-01 00:00:00
+oth2,365,2.02,200,text_or_code,胃病 | 哮喘 | 咽喉炎
+othclass2,365,2.02,10,text_or_code,7 | 1 | 2
+oth2t,307,1.7,149,text_or_code,1998-07-01 00:00:00 | 1970-04-01 00:00:00 | 2010-01-01 00:00:00
+oth3,68,0.38,58,text_or_code,肺气肿 | 关节炎 | 腰椎间盘突出
+othclass3,68,0.38,6,text_or_code,7 | 8 | 1
+oth3t,54,0.3,41,text_or_code,1970-04-01 00:00:00 | 2000-01-01 00:00:00 | 2008-01-01 00:00:00
+oth4,11,0.06,11,text_or_code,肺心病 | 肾结石 | 类风湿
+othclass4,11,0.06,5,text_or_code,1 | 7 | 8
+oth4t,8,0.04,8,text_or_code,1970-04-01 00:00:00 | 2010-05-01 00:00:00 | 2011-10-01 00:00:00
+Jointpain,17820,98.82,4,text_or_code,1 | 2 | 0
+HUAhis,17772,98.55,3,text_or_code,1 | 2 | 0
+HUADrug,17795,98.68,3,text_or_code,1 | 2 | 0
+goutfamhis,17786,98.63,3,text_or_code,1 | 2 | 0
+Redsw,17731,98.33,4,text_or_code,1 | 2 | 0
+RedswCount,88,0.49,10,text_or_code,2 | 1 | 3
+Redswside,162,0.9,5,text_or_code,4 | 1 | 3
+Dmdrug2week,18033,100.0,3,text_or_code,0 | 2 | 1
+drugDM1降糖,1147,6.36,69,text_or_code,二甲双胍 | 格列美脲 | 吡格列酮
+赋值DM1,1147,6.36,8,text_or_code,13 | 11 | 15
+drugDM2,390,2.16,45,text_or_code,吡格列酮 | 精蛋白合成生物人胰岛素 | 二甲双胍
+赋值DM2,390,2.16,8,text_or_code,15 | 17 | 13
+drugDM3,56,0.31,19,text_or_code,二甲双胍 | 吡格列酮 | 格列美脲
+赋值DM3,56,0.31,6,text_or_code,13 | 15 | 11
+drugDM4,4,0.02,4,text_or_code,诺和灵 | 伏格波片 | 二甲双胍
+赋值DM4,4,0.02,3,text_or_code,17 | 14 | 13
+Htdrug2week,18031,99.99,3,text_or_code,0 | 2 | 1
+drugHT1降压,4424,24.53,229,text_or_code,替米沙坦 | 苯磺酸氨氯地平 | 安利博
+赋值HT1,4424,24.53,14,text_or_code,35 | 33 | 3135
+drugHT2,570,3.16,110,text_or_code,尼莫地平 | 兰迪分散片 | 氨氯地平
+赋值HT2,570,3.16,12,text_or_code,33 | 37 | 32
+drugHT3,22,0.12,18,text_or_code,丹参片 | 复方芦丁 | 安利博
+赋值HT3,22,0.12,8,text_or_code,30 | 3135 | 33
+dyslipdrug2week,18033,100.0,3,text_or_code,0 | 2 | 1
+drugdyslip1降脂,93,0.52,41,text_or_code,普伐他汀 | 不详 | 降血脂药具体不详
+赋值dy1,93,0.52,5,text_or_code,41 | 49 | 40
+drugdyslip2,2,0.01,2,text_or_code,阿司匹林 | 辛伐他汀
+赋值dy2,2,0.01,2,text_or_code,99 | 41
+Thydrug2week,18033,100.0,3,text_or_code,0 | 2 | 1
+drugThy甲状腺1,103,0.57,30,text_or_code,甲亢用药不详 | 优甲乐 | 甲状腺术后服药不详
+赋值Thy1,103,0.57,6,text_or_code,56 | 55 | 59
+Cadrug2week,18033,100.0,2,text_or_code,0 | 1
+drugCa肿瘤,12,0.07,12,text_or_code,乳腺癌服用中药 | 三苯氧胺 | 宫留清
+赋值Ca,12,0.07,2,text_or_code,0 | 1
+胺碘酮,17811,98.77,2,text_or_code,0 | 1
+精神类药物,17811,98.77,3,text_or_code,0 | 72 | 71
+激素类药物,17811,98.77,2,text_or_code,0 | 1
+干扰素,17811,98.77,2,text_or_code,0 | 1
+肝病,17811,98.77,2,text_or_code,0 | 1
+otherdrug1,544,3.02,258,text_or_code,银杏叶片 | 消心痛 | 拉美夫定
+oth1.1,544,3.02,8,text_or_code,0 | 10 | 72
+otherdrug2,93,0.52,79,text_or_code,参松养心胶囊 | 阿司匹林 | 茴三硫片
+赋值oth2,93,0.52,7,text_or_code,0 | 99 | 8
+otherdrug3,22,0.12,21,text_or_code,莫沙比利 | 内舒拿 | 单硝酸异山梨酯
+赋值oth3,22,0.12,7,text_or_code,0 | 8 | 10
+otherdrug4,3,0.02,3,text_or_code,都梁软胶囊 | 护肝宁 | 双克
+oth4.1,3,0.02,2,text_or_code,0 | 31
+Druge,17672,98.0,5,text_or_code,1 | 2 | 3
+drugDM1,1173,6.5,112,text_or_code,二甲双胍片 | 格列美脲 | 二甲双胍
+dosageDM1,1091,6.05,48,text_or_code,500 | 2 | 0.3
+timesDM1,1094,6.07,9,text_or_code,2 | 1 | 3
+durationDM1,941,5.22,26,text_or_code,5 | 15 | 13
+inidateDM1,979,5.43,170,text_or_code,2007-04-01 00:00:00 | 2000-01-01 00:00:00 | 2012-08-01 00:00:00
+drugDM2.1,395,2.19,55,text_or_code,吡格列酮 | 精蛋白合成生物人 | 二甲双胍
+dosageDM2,381,2.11,22,text_or_code,15 | 12 | 1
+timesDM2,380,2.11,6,text_or_code,1 | 2 | 3
+durationDM2,323,1.79,23,text_or_code,15 | 10 | 1
+inidateDM2,334,1.85,104,text_or_code,2003-01-01 00:00:00 | 2012-08-01 00:00:00 | 1998-01-01 00:00:00
+drugDM3.1,57,0.32,21,text_or_code,精蛋白合成生物人 | 二甲双胍 | 吡格列酮
+dosageDM3,57,0.32,8,text_or_code,10 | 1 | 30
+timesDM3,54,0.3,3,text_or_code,1 | 2 | 3
+durationDM3,47,0.26,16,text_or_code,10 | 8 | 3
+inidateDM3,48,0.27,31,text_or_code,2003-01-01 00:00:00 | 2005-04-01 00:00:00 | 2010-04-01 00:00:00
+drugDM4.1,4,0.02,4,text_or_code,诺和灵 | 伏格波片 | 二甲双胍
+dosageDM4,4,0.02,2,text_or_code,12 | 1
+timesDM4,4,0.02,3,text_or_code,1 | 3 | 2
+durationDM4,3,0.02,3,text_or_code,6 | 2 | 10
+inidateDM4,3,0.02,3,text_or_code,2007-01-01 00:00:00 | 2011-01-01 00:00:00 | 2004-12-01 00:00:00
+drugDM5,0,0.0,0,text_or_code,
+dosageDM5,0,0.0,0,text_or_code,
+timesDM5,0,0.0,0,text_or_code,
+durationDM5,0,0.0,0,text_or_code,
+inidateDM5,14,0.08,12,text_or_code,2008-01-01 00:00:00 | 2004-01-01 00:00:00 | 1999-01-01 00:00:00
+drugHT1,4378,24.28,259,text_or_code,替米沙坦 | 苯磺酸氨氯地平 | 安利博
+dosageHT1,4213,23.36,29,text_or_code,1 | 25 | 160
+timesHT1,4213,23.36,9,text_or_code,1 | 2 | 3
+durationHT1,3670,20.35,41,text_or_code,11 | 5 | 0
+inidateHT1,3750,20.8,294,text_or_code,2002-03-01 00:00:00 | 2008-05-01 00:00:00 | 2013-04-01 00:00:00
+drugHT2.1,584,3.24,132,text_or_code,尼莫地平 | 兰迪分散片 | 氨氯地平
+dosageHT2,560,3.11,18,text_or_code,1 | 5 | 30
+timesHT2,560,3.11,4,text_or_code,1 | 3 | 2
+durationHT2,460,2.55,29,text_or_code,13 | 14 | 1
+inidateHT2,473,2.62,147,text_or_code,1998-01-01 00:00:00 | 2013-03-01 00:00:00 | 2011-01-01 00:00:00
+drugHT3.1,26,0.14,22,text_or_code,丹参片 | 复方芦丁 | 安利博
+dosageHT3,25,0.14,5,text_or_code,4 | 1 | 0.5
+timesHT3,25,0.14,3,text_or_code,2 | 1 | 0
+durationHT3,19,0.11,14,text_or_code,2 | 5 | 3
+inidateHT3,23,0.13,21,text_or_code,2011-01-01 00:00:00 | 2012-01-01 00:00:00 | 2013-05-10 00:00:00
+drugHT4,0,0.0,0,text_or_code,
+dosageHT4,0,0.0,0,text_or_code,
+timesHT4,0,0.0,0,text_or_code,
+durationHT4,0,0.0,0,text_or_code,
+inidateHT4,0,0.0,0,text_or_code,
+drugHT5,0,0.0,0,text_or_code,
+dosageHT5,0,0.0,0,text_or_code,
+timesHT5,0,0.0,0,text_or_code,
+durationHT5,0,0.0,0,text_or_code,
+inidateHT5,0,0.0,0,text_or_code,
+drugdyslip1,93,0.52,41,text_or_code,普伐他汀 | 不详 | 阿托伐他汀
+dosagedyslip1,78,0.43,6,text_or_code,1 | 20 | 2
+timesdyslip1,79,0.44,3,text_or_code,1 | 3 | 2
+durationdyslip1,62,0.34,14,text_or_code,1 | 5 | 3
+inidatedyslip1,69,0.38,46,text_or_code,2012-08-01 00:00:00 | 2013-01-01 00:00:00 | 2008-01-01 00:00:00
+drugdyslip2.1,4,0.02,4,text_or_code,1 | 龙血竭散 | 阿司匹林
+dosagedyslip2,3,0.02,2,text_or_code,1 | 20
+timesdyslip2,3,0.02,2,text_or_code,3 | 1
+durationdyslip2,1,0.01,1,text_or_code,1
+inidatedyslip2,2,0.01,2,text_or_code,2013-07-01 00:00:00 | 2012-08-01 00:00:00
+otherdrug1.1,631,3.5,300,text_or_code,银杏叶片 | 消心痛 | 夏枯草口服药
+otherdosage1,483,2.68,17,text_or_code,2 | 4 | 1
+othertimes1,494,2.74,4,text_or_code,3 | 2 | 1
+otherduration1,376,2.09,24,text_or_code,5 | 15 | 2
+otherinidate1,425,2.36,132,text_or_code,2008-01-01 00:00:00 | 2010-01-01 00:00:00 | 2013-01-15 00:00:00
+otherdrug2.1,114,0.63,93,text_or_code,参松养心胶囊 | 阿司匹林 | 茴三硫片
+otherdosage2,103,0.57,8,text_or_code,3 | 1 | 2
+othertimes2,104,0.58,3,text_or_code,3 | 1 | 2
+otherduration2,75,0.42,14,text_or_code,1 | 15 | 3
+otherinidate2,93,0.52,51,text_or_code,2012-07-01 00:00:00 | 1998-01-01 00:00:00 | 2010-01-01 00:00:00
+otherdrug3.1,26,0.14,24,text_or_code,莫沙比利 | 内舒拿 | 醋酸泼尼松片
+otherdosage3,23,0.13,5,text_or_code,1 | 3 | 2
+othertimes3,22,0.12,3,text_or_code,3 | 1 | 2
+otherduration3,15,0.08,8,text_or_code,13 | 1 | 3
+otherinidate3,21,0.12,18,text_or_code,2013-01-01 00:00:00 | 2000-01-01 00:00:00 | 2013-09-02 00:00:00
+otherdrug4.1,5,0.03,5,text_or_code,都梁软胶囊 | 来氟米特 | 护肝宁
+otherdosage4,5,0.03,3,text_or_code,150 | 1 | 4
+othertimes4,4,0.02,3,text_or_code,1 | 2 | 3
+otherduration4,3,0.02,3,text_or_code,10 | 2 | 5
+otherinidate4,3,0.02,3,text_or_code,2003-01-01 00:00:00 | 2011-01-01 00:00:00 | 2008-01-01 00:00:00
+otherdrug5,1,0.01,1,text_or_code,雷贝拉唑
+otherdosage5,1,0.01,1,text_or_code,1
+othertimes5,1,0.01,1,text_or_code,2
+otherduration5,1,0.01,1,text_or_code,5
+otherinidate5,1,0.01,1,text_or_code,2008-10-01 00:00:00
+Renshen,9725,53.93,1,text_or_code,1
+SHENGYU,9714,53.87,2,text_or_code,2 | 1
+SYfetal,9574,53.09,3,text_or_code,1 | 2 | 9
+SYLC,309,1.71,1,text_or_code,1
+SYLC1,306,1.7,2,text_or_code,1 | 2
+SYHT,9632,53.41,3,text_or_code,1 | 2 | 9
+SYDM,9629,53.4,3,text_or_code,1 | 9 | 2
+SYLCnum,15,0.08,3,text_or_code,2 | 1 | 0
+SYTDM,9520,52.79,3,text_or_code,1 | 2 | 9
+SYTDMdata,21,0.12,15,text_or_code,2013-05-01 00:00:00 | 2013-07-01 00:00:00 | 2013-08-01 00:00:00
+SYCC,9679,53.67,15,text_or_code,15 | 16 | 17
+SYguilv,9244,51.26,2,text_or_code,2 | 1
+SYJJ,9688,53.72,2,text_or_code,1 | 2
+JJage,7419,41.14,37,text_or_code,53 | 50 | 56
+psign,100,0.55,47,text_or_code,祝 | 严 | 2
+fdocsign1,33,0.18,6,text_or_code,潘 | 159 | 施
+BMInew,17723,98.28,1711,text_or_code,22.48 | 33.23 | 25.19
+Height1,17729,98.31,106,text_or_code,162 | 159 | 160.5
+Weight,17723,98.28,628,text_or_code,59 | 84 | 64.9
+股围不用,69,0.38,2,text_or_code,1 | 2
+臀围不用,25,0.14,1,text_or_code,1
+neckcir,17710,98.21,71,text_or_code,29 | 38 | 32
+WaistCir,17716,98.24,86,text_or_code,75 | 108 | 76
+HipCir,17716,98.24,86,text_or_code,94 | 107 | 96
+ThighCir,17686,98.08,76,text_or_code,94 | 95 | 88
+limlen,17663,97.95,86,text_or_code,162 | 159 | 160.5
+HR1,17232,95.56,119,text_or_code,67 | 66 | 65
+HRregular,14222,78.87,4,text_or_code,2 | 1 | 3
+SBP1,17796,98.69,108,text_or_code,138 | 130 | 144
+DBP1,17796,98.69,76,text_or_code,88 | 80 | 90
+SBP2,17673,98.0,110,text_or_code,144 | 150 | 120
+DBP2,17673,98.0,78,text_or_code,88 | 85 | 80
+SBP3,289,1.6,46,text_or_code,142 | 150 | 115
+DBP3,290,1.61,33,text_or_code,90 | 85 | 75
+ECG,118,0.65,3,text_or_code,1 | 3 | 0
+ECGmiaoshu,2,0.01,2,text_or_code,3 | .
+ECGbianma,1,0.01,1,text_or_code,0
+height,16767,92.98,83,text_or_code,162 | 159 | 160
+tizhiweight,16768,92.99,631,text_or_code,58.2 | 84.1 | 64.9
+Weight.1,17715,98.24,627,text_or_code,84 | 60.4 | 72.8
+TFatper,16767,92.98,684,text_or_code,31.5 | 47.1 | 37.4
+TFatmass,16767,92.98,444,text_or_code,18.3 | 39.6 | 24.3
+TFFM,16767,92.98,439,text_or_code,39.9 | 44.5 | 40.6
+musclemass,5167,28.65,382,text_or_code,53.2 | 39.1 | 38.5
+TBW,16694,92.57,363,text_or_code,27.8 | 35.6 | 28.7
+TBW%,5113,28.35,252,text_or_code,50.9 | 45.5 | 44.2
+Bonemass,5164,28.64,36,text_or_code,2.9 | 2.5 | 2.4
+RDFatper,9047,50.17,411,text_or_code,35.1 | 45 | 38
+RDFatmass,9047,50.17,90,text_or_code,3.3 | 6.3 | 4
+BMR,16763,92.96,1213,text_or_code,4950 | 5895 | 5159
+BMI,16762,92.95,247,text_or_code,22.2 | 33.3 | 25.4
+RDFFM,9047,50.17,119,text_or_code,6.1 | 7.7 | 6.6
+四肢肌肉不纳入分析,9404,52.15,1,text_or_code,1
+RDmusclemass,9046,50.16,111,text_or_code,5.8 | 7.3 | 6.2
+DR,16716,92.7,3,text_or_code,0 | 1 | 6
+DRside,85,0.47,8,text_or_code,7 | 1 | 3
+LDFatper,9043,50.15,400,text_or_code,34.9 | 44.6 | 37.7
+LDFatmass,9044,50.15,93,text_or_code,3.2 | 6 | 4
+DRdata,14,0.08,14,text_or_code,1998-01-01 00:00:00 | 2012-05-08 00:00:00 | 2013-06-03 00:00:00
+DRDrug,16655,92.36,2,text_or_code,0 | 1
+LDFFM,9043,50.15,118,text_or_code,6 | 7.5 | 6.5
+LDmusclemass,9044,50.15,109,text_or_code,5.7 | 7 | 6.2
+DRDrugside,29,0.16,5,text_or_code,3 | 1 | 2
+DRDrugdata,2,0.01,2,text_or_code,2001-01-01 00:00:00 | 2014-05-03 00:00:00
+RUFatper,9040,50.13,480,text_or_code,25.6 | 46 | 33.9
+RUFatmass,9036,50.11,45,text_or_code,0.7 | 2.1 | 1
+DRGN,16713,92.68,2,text_or_code,0 | 1
+DRGNside,34,0.19,4,text_or_code,3 | 1 | 2
+RUFFM,9038,50.12,51,text_or_code,2 | 2.5 | 1.9
+RUmusclemass,9038,50.12,42,text_or_code,1.9 | 2.3 | 1.8
+DRGNdata,2,0.01,2,text_or_code,2013-01-01 00:00:00 | 2005-01-01 00:00:00
+DRGN1,16713,92.68,3,text_or_code,0 | 1 | 2
+LUFatper,9035,50.1,467,text_or_code,27.3 | 47 | 35.4
+LUFatmass,9034,50.1,39,text_or_code,0.7 | 2.2 | 1
+DRsurgside,37,0.21,4,text_or_code,3 | 1 | 2
+DRsurgdata,2,0.01,2,text_or_code,2005-01-01 00:00:00 | 1983-10-01 00:00:00
+LUFFM,9034,50.1,40,text_or_code,1.9 | 2.4 | 1.8
+LUmusclemass,9029,50.07,33,text_or_code,1.8 | 2.3 | 1.7
+othereyedis,16682,92.51,3,text_or_code,0 | 1 | 2
+othereyedisside,106,0.59,4,text_or_code,2 | 1 | 3
+trunkFatper,9024,50.04,492,text_or_code,30.3 | 48.5 | 37.6
+trunkFatmass,9023,50.04,267,text_or_code,10.4 | 23 | 14.4
+DRdata1,2,0.01,2,text_or_code,2003-01-01 00:00:00 | 1001/01/01
+OthDR1,248,1.38,6,text_or_code,0 | 4 | 1
+trunkFFM,9022,50.03,228,text_or_code,23.9 | 24.4 | 23.8
+trunkmusclemass,9018,50.01,207,text_or_code,22.4 | 22.9 | 21
+OthDR2,7,0.04,6,text_or_code,右眼外伤 | 右视网膜动脉阻塞 | 右眼外伤术后
+vague,17428,96.65,4,text_or_code,0 | 1 | 2
+vague1,216,1.2,6,text_or_code,0 | 1 | 2
+photopsia,17426,96.63,3,text_or_code,0 | 1 | 9
+photopsia1,83,0.46,5,text_or_code,0 | 1 | 3
+shadow,17425,96.63,3,text_or_code,0 | 1 | 9
+shadow1,90,0.5,5,text_or_code,0 | 2 | 3
+metamorphopsia,17416,96.58,3,text_or_code,0 | 1 | 9
+metamorphopsia1,77,0.43,6,text_or_code,0 | 3 | 9
+sight,16767,92.98,6,text_or_code,0 | 1 | 2
+LDV,17466,96.86,38,text_or_code,4.8 | 4.7 | 5.2
+RDV,17463,96.84,37,text_or_code,5 | 4.9 | 5.2
+Ldiptre,217,1.2,20,text_or_code,1 | 0 | 0.3
+Rdiptre,217,1.2,23,text_or_code,1 | 1.1 | 0.6
+LYD,17532,97.22,5,text_or_code,1 | 0 | 3
+RYD,17538,97.26,5,text_or_code,1 | 0 | 3
+LRMT,17467,96.86,2,text_or_code,0 | 1
+RRMT,17464,96.84,2,text_or_code,0 | 1
+LRSE,17435,96.68,2,text_or_code,0 | 1
+RRSE,17427,96.64,3,text_or_code,0 | 1 | 2
+LBlood,17413,96.56,2,text_or_code,0 | 1
+RBlood,17103,94.84,2,text_or_code,0 | 1
+miaoshu,6,0.03,1,text_or_code,0
+LVC,17348,96.2,2,text_or_code,0 | 1
+RVC,17299,95.93,2,text_or_code,0 | 1
+side,9,0.05,3,text_or_code,0、 | 0 | .
+LIRMA,17340,96.16,2,text_or_code,0 | 1
+RIRMA,17335,96.13,2,text_or_code,0 | 1
+LNvascular,17371,96.33,2,text_or_code,0 | 1
+RNvascular,17368,96.31,2,text_or_code,0 | 1
+LVBhem1,17372,96.33,2,text_or_code,0 | 2
+RVBhem1,17367,96.31,2,text_or_code,0 | 1
+LVBhem2,17371,96.33,2,text_or_code,0 | 1
+RVBhem2,17356,96.25,2,text_or_code,0 | 1
+LDR,15535,86.15,6,text_or_code,1 | 0 | 2
+RDR,15216,84.38,6,text_or_code,1 | 0 | 2
+Lmaculae,17048,94.54,4,text_or_code,0 | 9 | 1
+Rmaculae,17038,94.48,4,text_or_code,0 | 1 | 9
+LAS,17326,96.08,2,text_or_code,0 | 1
+LASyes,1999,11.09,3,text_or_code,0 | 1 | 3
+RAS,16164,89.64,2,text_or_code,0 | 1
+RASyes,1997,11.07,3,text_or_code,0 | 1 | 2
+LBNZ,12982,71.99,4,text_or_code,0 | 1 | 2
+LBNZTYPE,2082,11.55,3,text_or_code,1 | 0 | 2
+RBNZ,14191,78.69,2,text_or_code,0 | 1
+RBNZTYPE,2084,11.56,3,text_or_code,0 | 1 | 2
+OtherYB,13846,76.78,4,text_or_code,0 | 1 | 2
+hasOtherYB,2272,12.6,3,text_or_code,1 | 3 | 0
+Other,817,4.53,398,text_or_code,双眼屈光不正 | 左眼白内障术后/右眼黄斑病变 | 左眼白内障
+zuizdia,126,0.7,86,text_or_code,右眼白内障 | 双眼底硬性渗出灶 | 老年性白内障
+TNBZ,17729,98.31,5,text_or_code,1 | 0 | 2
+TNBZdata,42,0.23,33,text_or_code,2000-01-01 00:00:00 | 2013-01-01 00:00:00 | 1997-01-01 00:00:00
+diaf,9457,52.44,3,text_or_code,1 | 0 | 2
+diaf1,7,0.04,5,text_or_code,2013-05-01 00:00:00 | 2013-09-01 00:00:00 | 2013-11-01 00:00:00
+diafh,9428,52.28,3,text_or_code,1 | 0 | 2
+diafh1,7,0.04,3,text_or_code,1 | 2 | 0
+diafj,9277,51.44,3,text_or_code,1 | 0 | 2
+diafj1,4,0.02,3,text_or_code,0 | 2014-01-01 00:00:00 | 2014-07-01 00:00:00
+diafj2,5,0.03,2,text_or_code,1 | .
+diaj,13,0.07,2,text_or_code,1 | 0
+ZWSJ,15686,86.98,3,text_or_code,1 | 0 | 2
+ZWSJdata,9,0.05,9,text_or_code,2013-06-01 00:00:00 | 2009-10-01 00:00:00 | 右眼黄斑区确诊
+MXGPG,13457,74.62,3,text_or_code,0 | 1 | 2
+LZWG,17582,97.5,5,text_or_code,0 | 1 | 2
+RZWG,17582,97.5,5,text_or_code,0 | 1 | 2
+LZulcer,16011,88.79,3,text_or_code,0 | 1 | 3
+RZulcer,16008,88.77,3,text_or_code,0 | 1 | 3
+LHFS,17717,98.25,3,text_or_code,0 | 1 | 2
+RHFS,17711,98.21,3,text_or_code,0 | 1 | 2
+LZDJ,17700,98.15,3,text_or_code,1 | 0 | 2
+RZDJ,17677,98.03,4,text_or_code,1 | 0 | 2
+LMXGscore,1192,6.61,32,text_or_code,0 | 1 | 1.5
+RMXGscore,1167,6.47,33,text_or_code,0 | 1 | 1.5
+NLSPG,11979,66.43,4,text_or_code,0 | 1 | 2
+Lsense,17670,97.99,8,text_or_code,0 | 1 | 4
+Rsence,17657,97.91,8,text_or_code,0 | 1 | 4
+YCPG,11966,66.36,6,text_or_code,0 | 1 | 2
+Lyincha,17716,98.24,10,text_or_code,6 | 8 | 5
+Ryincha,17706,98.19,10,text_or_code,6 | 8 | 7
+JXBZPG,16773,93.01,2,text_or_code,0 | 1
+legpain,17587,97.53,4,text_or_code,0 | 1 | 2
+legpainrest,17587,97.53,3,text_or_code,0 | 1 | 2
+legpainrush,17587,97.53,3,text_or_code,0 | 1 | 2
+legpainnorm,17553,97.34,2,text_or_code,0 | 1
+legpainstp,3370,18.69,4,text_or_code,0 | 1 | 9
+legpainpart,3375,18.72,4,text_or_code,9 | 0 | 1
+HHPAD,11009,61.05,4,text_or_code,0 | 1 | 3
+LarmSBP,17746,98.41,149,text_or_code,110 | 128 | 115
+LtibialBP,17745,98.4,169,text_or_code,120 | 130 | 105
+LfeetBP,17738,98.36,164,text_or_code,120 | 140 | 132
+maxLlowBP,17745,98.4,161,text_or_code,120 | 140 | 132
+RarmSBP,17747,98.41,147,text_or_code,100 | 130 | 120
+RtibialBP,17745,98.4,171,text_or_code,90 | 136 | 118
+RfeetBP,17736,98.35,167,text_or_code,100 | 143 | 115
+maxRlowBP,17745,98.4,169,text_or_code,100 | 143 | 118
+LABInew,17745,98.4,3830,text_or_code,1.0909090909090908 | 1.0769230769230769 | 1.1
+RABInew,17745,98.4,3811,text_or_code,0.9090909090909091 | 1.1 | 0.9833333333333333
+LABI,18,0.1,15,text_or_code,1.09 | 1.16 | 1.68
+RABI,11,0.06,10,text_or_code,1 | 0.89 | 2.07
+fdocsign,93,0.52,7,text_or_code,1 | 范瑛 | 夏平
+liverBpast,15,0.08,3,text_or_code,1 | 2 | 0
+liverzc,1,0.01,1,text_or_code,1
+ZFGAN,8450,46.86,3,text_or_code,1 | 2 | 钩在有无中间
+Fatldiadata,3467,19.23,151,text_or_code,2013-04-09 00:00:00 | 2013-04-25 00:00:00 | 2013-04-26 00:00:00
+GanYH,4,0.02,1,text_or_code,1
+GYHdiadata,0,0.0,0,text_or_code,
+OtherBpast,0,0.0,0,text_or_code,
+HBVpast,6,0.03,2,text_or_code,1 | 2
+HBVdata,1,0.01,1,text_or_code,2000-01-01 00:00:00
+HCVpast,3,0.02,1,text_or_code,1
+HCVdata,0,0.0,0,text_or_code,
+HEVpast,3,0.02,1,text_or_code,1
+HEVdata,0,0.0,0,text_or_code,
+DrugGBpast,3,0.02,1,text_or_code,1
+DGBdata,0,0.0,0,text_or_code,
+ZSMYGY,4,0.02,2,text_or_code,1 | 2
+ZSMdata,1,0.01,1,text_or_code,1973-08-01 00:00:00
+QWCWYY,6,0.03,1,text_or_code,1
+GDZHBX,9,0.05,2,text_or_code,2 | 1
+FatlivBCHAO,2690,14.92,2,text_or_code,2 | 1
+ZFGYI,4,0.02,3,text_or_code,2 | 1 | 0
+ZFGER,0,0.0,0,text_or_code,
+ZFGSA,0,0.0,0,text_or_code,
+ZFGWU,0,0.0,0,text_or_code,
+ZHENDUANMS,0,0.0,0,text_or_code,
+Cirrliver,7,0.04,2,text_or_code,1 | 2
+Livershow1,2,0.01,1,text_or_code,1
+Livershow2,1,0.01,1,text_or_code,0
+GYHBFYI,1,0.01,1,text_or_code,0
+GYHBFER,0,0.0,0,text_or_code,
+GYHBFS,0,0.0,0,text_or_code,
+QTyingxiang,0,0.0,0,text_or_code,
+DNJE,0,0.0,0,text_or_code,
+DNXR,0,0.0,0,text_or_code,
+DNQC,0,0.0,0,text_or_code,
+DNZ,0,0.0,0,text_or_code,
+XXCGYH,0,0.0,0,text_or_code,
+GGHD,0,0.0,0,text_or_code,
+GXGL,0,0.0,0,text_or_code,
+GDGJS,0,0.0,0,text_or_code,
+GYHQT,0,0.0,0,text_or_code,
+SNZQT,0,0.0,0,text_or_code,
+SJEQT,1,0.01,1,text_or_code,";"""""
+Bchaosign,2,0.01,2,text_or_code,1 | 6209
+xh,17923,99.39,17923,text_or_code,20374 | 20375 | 20376
+ASFA,14633,81.15,2659,text_or_code,208.6 | 340.5 | 170.7
+VFA,14633,81.15,2279,text_or_code,77 | 61.8 | 105.6
+TSFA,5627,31.2,4483,text_or_code,102.69999999999999 | 162.45 | 75.98
+FGF21,6591,36.55,6114,text_or_code,170.472154158541 | 185.012 | 517.282854982945
+ADPN,6710,37.21,795,text_or_code,2.16 | 4.2 | 1.97
+死亡日期,196,1.09,176,datetime,42444 | 43331 | 43236
+备注.1,196,1.09,1,text_or_code,1
+死亡地点,196,1.09,7,text_or_code,01 | 06 | 03
+直接死亡原因_a,196,1.09,119,text_or_code,脑梗塞后遗症 | 胰腺癌 | 肺癌
+直接死因编码_a,192,1.06,79,text_or_code,I69.3 | C25.9 | C79.3
+发病日期_a,194,1.08,184,datetime,41472 | 43132 | 42319
+直接死亡原因_b,47,0.26,29,text_or_code,高血压 | 肝癌晚期 | 车到人死亡
+直接死因编码_b,92,0.51,53,text_or_code,I10 | C34.9 | C22.9
+发病日期_b,81,0.45,79,datetime,40976 | 40381 | 42082
+直接死亡原因_c,5,0.03,5,text_or_code,慢性支气管炎 | 血气胸，多发骨折，软组织 | 颈部外伤
+直接死因编码_c,12,0.07,10,text_or_code,C97 | I11.0 | I10
+发病日期_c,8,0.04,8,datetime,41609 | 38727 | 42292
+直接死亡原因_d,3,0.02,3,text_or_code,车祸伤 | 窒息 | 心律失常，房颤
+直接死因编码_d,4,0.02,4,text_or_code,J42 | V18.0 | V24.4
+发病日期_d,3,0.02,3,datetime,41014 | 43248 | 42476
+其他名称1,86,0.48,38,text_or_code,慢性胃炎 | 高血压病 | 肝硬化
+其他代码1,104,0.58,33,text_or_code,L89 | K29.5 | I10
+其他名称2,45,0.25,24,text_or_code,贫血 | 乙型肝炎 | 高血压
+其他代码2,54,0.3,24,text_or_code,D64.9 | B18.1 | F03
+其他名称3,17,0.09,12,text_or_code,糖尿病 | 心功能不全 | 低钾血症
+其他代码3,23,0.13,14,text_or_code,I25.1 | J42 | I50.9
+填报医疗单位,82,0.45,7,text_or_code,浦东新区泥城社区卫生服 | 浦东新区医疗急救中心 | 上海市第六人民医院东院
+上述疾病的最高诊断医院,187,1.04,30,text_or_code,上海市浦东医院 | 上海市肺科医院 | 复旦大学附属华山医院
+上述疾病的最高诊断依据,190,1.05,5,text_or_code,04 | 02 | 03
+主要致死疾病最高诊断医院,190,1.05,4,text_or_code,03 | 01 | 04
+根本死因代码,192,1.06,79,text_or_code,I69.3 | C25.9 | C34.9
+芯片编号,12278,68.09,12273,text_or_code,PDNC10001 | PDNC10002 | PDNC10003
+芯片标记,12274,68.06,1,text_or_code,1
+基线粪便样本,2535,14.06,1,text_or_code,1

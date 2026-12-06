@@ -1,0 +1,70 @@
+{
+  "case_id": "8508125695",
+  "department": "心血管内科",
+  "sub_department": null,
+  "disease_label": "三尖瓣关闭不全",
+  "disease_name": "三尖瓣重度返流",
+  "title": "三尖瓣重度返流 三尖瓣置换术",
+  "hospital": "复旦大学附属中山医院",
+  "faculty_name": "心脏外科",
+  "doctor_name": "[REDACTED_NAME]",
+  "doctor_grade": "主任医师",
+  "service": "图文问诊",
+  "start_time": "2020-06-03 13:21:30",
+  "patient": {
+    "sex": "女",
+    "age": "63岁",
+    "area": "上海"
+  },
+  "chief_complaint": "患者信息：\n接诊医生团队：\n接诊医生：",
+  "disease_course": "疾病描述：\n疾病：\n希望得到的帮助：\n患病时长：\n已就诊医院科室：\n用药情况：\n过敏史：",
+  "pre_consultation": "",
+  "disposal_plan": "",
+  "n_messages": 26,
+  "n_pages": 3,
+  "messages_head": [
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.03",
+      "text": "有床位通知你",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.03",
+      "text": "知道了！谢谢洪教授！  我心里很着急！",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.03",
+      "text": "好的",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.06",
+      "text": "病情摘要/结论：\n 病情摘要及初步印象: 闭式分离术后，二尖瓣换瓣术后，三尖瓣返流；\n总结建议:建议行三尖瓣替换手术",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.06",
+      "text": "同意洪教授的建议，几号可以入院手术？",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.06",
+      "text": "最近上海血库缺血，无血手术不安全",
+      "nick_name": "[REDACTED_NAME]"
+    }
+  ],
+  "source_zip": "内科\\心血管内科.zip"
+}

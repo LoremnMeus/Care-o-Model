@@ -1,0 +1,27 @@
+{
+  "encoding": "utf-8",
+  "header": [
+    "dnx_hesin_id",
+    "Participant ID",
+    "Instance index",
+    "Detention category",
+    "Detention date",
+    "Mental category of patient",
+    "History of psychiatric care on admission",
+    "Legal status of patient"
+  ],
+  "rows": [
+    {
+      "dnx_hesin_id": "5780718-0",
+      "Participant ID": "[REDACTED_ID]",
+      "Instance index": "0",
+      "History of psychiatric care on admission": "Not applicable"
+    },
+    {
+      "dnx_hesin_id": "5369831-135",
+      "Participant ID": "[REDACTED_ID]",
+      "Instance index": "135",
+      "History of psychiatric care on admission": "Not applicable"
+    }
+  ]
+}

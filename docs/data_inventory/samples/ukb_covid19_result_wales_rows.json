@@ -1,0 +1,32 @@
+{
+  "encoding": "utf-8",
+  "header": [
+    "Participant ID",
+    "Date the specimen was taken",
+    "Specimen type",
+    "Laboratory",
+    "Patient type description",
+    "Person type description",
+    "Test result"
+  ],
+  "rows": [
+    {
+      "Participant ID": "[REDACTED_ID]",
+      "Date the specimen was taken": "2021-12-04",
+      "Specimen type": "throat swab",
+      "Laboratory": "university hospital of wales",
+      "Patient type description": "accident & emergency",
+      "Person type description": "symptoms of covid general public (none of above)",
+      "Test result": "Negative"
+    },
+    {
+      "Participant ID": "[REDACTED_ID]",
+      "Date the specimen was taken": "2021-12-14",
+      "Specimen type": "swab not specified",
+      "Laboratory": "university hospital of wales",
+      "Patient type description": "in patient",
+      "Person type description": "Null data",
+      "Test result": "Negative"
+    }
+  ]
+}

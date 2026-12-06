@@ -1,0 +1,70 @@
+{
+  "case_id": "8508083732",
+  "department": "眼科",
+  "sub_department": "小儿眼科",
+  "disease_label": "上睑下垂",
+  "disease_name": "上睑下垂",
+  "title": "上睑下垂 双眼上睑下垂",
+  "hospital": "首都医科大学附属北京儿童医院黑龙江医院",
+  "faculty_name": "眼科",
+  "doctor_name": "[REDACTED_NAME]",
+  "doctor_grade": "主治医师",
+  "service": "极速问诊",
+  "start_time": "2020-06-02 09:10:47",
+  "patient": {
+    "sex": "男",
+    "age": "4岁7个月",
+    "area": "陕西榆林"
+  },
+  "chief_complaint": "患者信息：\n接诊医生团队：\n接诊医生：",
+  "disease_course": "疾病描述：\n疾病：\n希望得到的帮助：\n患病时长：\n过敏史：",
+  "pre_consultation": "",
+  "disposal_plan": "",
+  "n_messages": 22,
+  "n_pages": 3,
+  "messages_head": [
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.02",
+      "text": "感谢您的信任，病情资料我已详细阅读。\n根据您现有的资料，建议：你好",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.02",
+      "text": "你好",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.02",
+      "text": "上睑下垂是先天的提上睑肌无力，一般遮盖瞳孔1/2以上就会影响视力，叫形觉剥夺性弱视，一般三周岁评估视力检查如果影响视力要尽早手术治疗，如果不影响视力可以大一些等眼睑形态都发育完全再整形手术",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.02",
+      "text": "我儿子这个上睑下垂程度",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.02",
+      "text": "眼科哪个医院比较权威，在哪做更好？",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.02",
+      "text": "给你推荐北京儿童医院吴倩主任，做的特别好看",
+      "nick_name": "[REDACTED_NAME]"
+    }
+  ],
+  "source_zip": "眼科\\眼科.zip"
+}

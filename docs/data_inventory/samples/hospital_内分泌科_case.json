@@ -1,0 +1,70 @@
+{
+  "case_id": "8508300271",
+  "department": "内分泌科",
+  "sub_department": null,
+  "disease_label": "1型糖尿病",
+  "disease_name": "初步诊断儿童一型糖尿病",
+  "title": "初步诊断儿童一型糖尿病 一型糖尿病复查",
+  "hospital": "滕州市中心人民医院",
+  "faculty_name": "儿科",
+  "doctor_name": "[REDACTED_NAME]",
+  "doctor_grade": "副主任医师",
+  "service": "极速问诊",
+  "start_time": "2020-06-09 10:17:14",
+  "patient": {
+    "sex": "女",
+    "age": "8岁8个月",
+    "area": "辽宁大连"
+  },
+  "chief_complaint": "患者信息：\n接诊医生团队：\n接诊医生：",
+  "disease_course": "疾病描述：\n疾病：\n希望得到的帮助：\n患病时长：\n已就诊医院科室：\n用药情况：\n过敏史：",
+  "pre_consultation": "",
+  "disposal_plan": "",
+  "n_messages": 25,
+  "n_pages": 2,
+  "messages_head": [
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.09",
+      "text": "感谢您的信任，病情资料我已详细阅读。\n根据您现有的资料，建议：一型糖尿病诊断没问题",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.09",
+      "text": "如果孩子血糖比较低，是不是可以停止胰岛素泵的基础量输入",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.09",
+      "text": "是的，在早期有有一个调整过程的，逐渐找到一个合适孩子的量",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.09",
+      "text": "调整胰岛素剂量的话是先调大剂量还是基础量",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.09",
+      "text": "基础量",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.09",
+      "text": "第一次复查的话要检查哪些项目",
+      "nick_name": "[REDACTED_NAME]"
+    }
+  ],
+  "source_zip": "内科\\内分泌科.zip"
+}

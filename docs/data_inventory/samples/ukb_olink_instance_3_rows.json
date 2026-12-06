@@ -1,0 +1,38 @@
+{
+  "encoding": "utf-8",
+  "n_columns": 1464,
+  "column_pattern": "GENE;Protein name",
+  "header_head": [
+    "Participant ID",
+    "AARSD1;Alanyl-tRNA editing protein Aarsd1",
+    "ABHD14B;Protein ABHD14B",
+    "ABL1;Tyrosine-protein kinase ABL1",
+    "ACAA1;3-ketoacyl-CoA thiolase, peroxisomal",
+    "ACAN;Aggrecan core protein",
+    "ACE2;Angiotensin-converting enzyme 2",
+    "ACOX1;Peroxisomal acyl-coenzyme A oxidase 1"
+  ],
+  "rows_redacted_and_truncated": [
+    {
+      "Participant ID": "[REDACTED_ID]",
+      "AARSD1;Alanyl-tRNA editing protein Aarsd1": "-0.5624",
+      "ABHD14B;Protein ABHD14B": "-0.4841",
+      "ABL1;Tyrosine-protein kinase ABL1": "-0.50315",
+      "ACAA1;3-ketoacyl-CoA thiolase, peroxisomal": "-0.6177",
+      "ACAN;Aggrecan core protein": "0.4052",
+      "ACE2;Angiotensin-converting enzyme 2": "-0.36295",
+      "ACOX1;Peroxisomal acyl-coenzyme A oxidase 1": "-0.7174"
+    },
+    {
+      "Participant ID": "[REDACTED_ID]",
+      "AARSD1;Alanyl-tRNA editing protein Aarsd1": "-0.3098",
+      "ABHD14B;Protein ABHD14B": "-1.0584",
+      "ABL1;Tyrosine-protein kinase ABL1": "-0.57275",
+      "ACAA1;3-ketoacyl-CoA thiolase, peroxisomal": "-0.4013",
+      "ACAN;Aggrecan core protein": "0.2053",
+      "ACE2;Angiotensin-converting enzyme 2": "0.61655",
+      "ACOX1;Peroxisomal acyl-coenzyme A oxidase 1": "-0.8057"
+    }
+  ],
+  "note": "Full protein vector omitted. Column names are in _ukb_tables.json."
+}

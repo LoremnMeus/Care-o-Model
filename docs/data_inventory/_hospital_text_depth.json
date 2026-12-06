@@ -1,0 +1,74 @@
+{
+  "免疫科.jsonl": {
+    "n": 143244,
+    "chief_gt40": 0,
+    "course_gt100": 0,
+    "disposal_nonempty": 8820
+  },
+  "内分泌科.jsonl": {
+    "n": 479186,
+    "chief_gt40": 0,
+    "course_gt100": 4,
+    "disposal_nonempty": 12829
+  },
+  "呼吸与危重症医学科.jsonl": {
+    "n": 244383,
+    "chief_gt40": 0,
+    "course_gt100": 4,
+    "disposal_nonempty": 11173
+  },
+  "心血管内科.jsonl": {
+    "n": 327038,
+    "chief_gt40": 0,
+    "course_gt100": 8,
+    "disposal_nonempty": 14488
+  },
+  "感染内科.jsonl": {
+    "n": 200744,
+    "chief_gt40": 0,
+    "course_gt100": 3,
+    "disposal_nonempty": 5154
+  },
+  "普通内科.jsonl": {
+    "n": 250,
+    "chief_gt40": 0,
+    "course_gt100": 0,
+    "disposal_nonempty": 9
+  },
+  "消化内科.jsonl": {
+    "n": 340726,
+    "chief_gt40": 0,
+    "course_gt100": 0,
+    "disposal_nonempty": 52173
+  },
+  "眼科.jsonl": {
+    "n": 585492,
+    "chief_gt40": 0,
+    "course_gt100": 1,
+    "disposal_nonempty": 22885
+  },
+  "神经内科.jsonl": {
+    "n": 377545,
+    "chief_gt40": 0,
+    "course_gt100": 4,
+    "disposal_nonempty": 31817
+  },
+  "肾病内科.jsonl": {
+    "n": 185714,
+    "chief_gt40": 0,
+    "course_gt100": 2,
+    "disposal_nonempty": 9218
+  },
+  "血液科.jsonl": {
+    "n": 145182,
+    "chief_gt40": 0,
+    "course_gt100": 0,
+    "disposal_nonempty": 5771
+  },
+  "过敏反应科.jsonl": {
+    "n": 52393,
+    "chief_gt40": 0,
+    "course_gt100": 0,
+    "disposal_nonempty": 5912
+  }
+}

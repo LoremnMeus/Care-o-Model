@@ -1,0 +1,70 @@
+{
+  "case_id": "8508339106",
+  "department": "呼吸与危重症医学科",
+  "sub_department": null,
+  "disease_label": "呼吸衰竭",
+  "disease_name": "肺部感染,呼吸衰竭，巨细胞病毒感染",
+  "title": "肺部感染,呼吸衰竭，巨细胞病毒感染 肺部感染,呼吸衰竭，巨细胞病毒感染",
+  "hospital": "广东省妇幼保健院",
+  "faculty_name": "新生儿科",
+  "doctor_name": "[REDACTED_NAME]",
+  "doctor_grade": "主任医师",
+  "service": "图文问诊",
+  "start_time": "2020-06-10 12:52:31",
+  "patient": {
+    "sex": "女",
+    "age": "1岁6个月",
+    "area": "广东江门"
+  },
+  "chief_complaint": "患者信息：\n接诊医生团队：\n接诊医生：",
+  "disease_course": "疾病描述：\n疾病：\n希望得到的帮助：\n患病时长：\n怀孕情况：",
+  "pre_consultation": "",
+  "disposal_plan": "",
+  "n_messages": 26,
+  "n_pages": 2,
+  "messages_head": [
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.10",
+      "text": "如果孩子呼吸衰竭、肺部感染是由巨细胞病毒感染引起，则需要用更昔洛韦治疗，治疗时间要长，至少4周。",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.10",
+      "text": "危险吗",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.10",
+      "text": "需要做内窥镜吗",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.10",
+      "text": "会不会有什么后遗症",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.10",
+      "text": "？？？",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.10",
+      "text": "医生在吗",
+      "nick_name": "[REDACTED_NAME]"
+    }
+  ],
+  "source_zip": "内科\\呼吸与危重症医学科.zip"
+}

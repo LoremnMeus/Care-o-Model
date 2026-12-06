@@ -1,0 +1,70 @@
+{
+  "case_id": "8508108386",
+  "department": "肾病内科",
+  "sub_department": null,
+  "disease_label": "IGA肾病",
+  "disease_name": "IGA肾病、微小病变",
+  "title": "IGA肾病,微小病变 尿检结果，尿糖3+++",
+  "hospital": "北京大学第一医院",
+  "faculty_name": "肾病内科",
+  "doctor_name": "[REDACTED_NAME]",
+  "doctor_grade": "主任医师",
+  "service": "一问一答",
+  "start_time": "2020-06-02 20:55:52",
+  "patient": {
+    "sex": "女",
+    "age": "31岁",
+    "area": "北京朝阳"
+  },
+  "chief_complaint": "患者信息：\n接诊医生团队：\n接诊医生：",
+  "disease_course": "疾病描述：\n疾病：\n希望得到的帮助：\n患病时长：\n已就诊医院科室：\n用药情况：\n怀孕情况：\n过敏史：",
+  "pre_consultation": "",
+  "disposal_plan": "",
+  "n_messages": 9,
+  "n_pages": 1,
+  "messages_head": [
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.02",
+      "text": "尿蛋白阴性，治疗按照门诊交流的内容就可以。尿糖高可能与血糖高或者餐后检测尿有关系，可以检查血糖并空腹的时候再复查一个尿常规。",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.23",
+      "text": "从6月2日复查后，由两天6粒减量至现在两天5粒，已经吃了10天，但是从昨天起开始出现尿蛋白，尿里有泡沫，用试纸测试反应有尿蛋白。想请问您现在用药需要做什么调整吗？我需要测一个尿液全项嘛？24小时定量呢？如果是24小时定量我可能过两天才能做，如果过几天做，现在还是按照这个药量继续吃嘛？谢谢啦～忘了跟您说从6粒减到5粒之前，有一天拉肚子来着，但是后面观察每有尿蛋",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.23",
+      "text": "不调整治疗。先复查一下蛋白尿定量",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMImage",
+      "time": "2020.06.27",
+      "text": "图片资料，仅主诊医生和患者本人可见",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.27",
+      "text": "蛋白尿有反复。需要加环孢素，早晚各50毫克。同时监测血糖。",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.27",
+      "text": "您好，我6月26日又查了血、尿和24小时定量，24小时尿蛋白定量1.85，而且血检白蛋白指标又降下来了。请问我用药上需要做什么调整吗？可能是什么原因导致的复发呢？单纯因为药量减少才导致的复发吗？",
+      "nick_name": "[REDACTED_NAME]"
+    }
+  ],
+  "source_zip": "内科\\肾病内科.zip"
+}

@@ -1,0 +1,29 @@
+{
+  "encoding": "utf-8",
+  "header": [
+    "dnx_death_id",
+    "Participant ID",
+    "Instance index",
+    "Data source",
+    "Data format",
+    "Date of death"
+  ],
+  "rows": [
+    {
+      "dnx_death_id": "2614289-0",
+      "Participant ID": "[REDACTED_ID]",
+      "Instance index": "0",
+      "Data source": "Originating from England/Wales",
+      "Data format": "English and Welsh death (2020 onwards)",
+      "Date of death": "2020-11-18"
+    },
+    {
+      "dnx_death_id": "3213819-0",
+      "Participant ID": "[REDACTED_ID]",
+      "Instance index": "0",
+      "Data source": "Originating from Scotland",
+      "Data format": "Scottish Morbidity Record (SMR) 99B - 2015",
+      "Date of death": "2016-01-04"
+    }
+  ]
+}

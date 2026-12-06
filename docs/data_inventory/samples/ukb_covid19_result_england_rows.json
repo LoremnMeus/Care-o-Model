@@ -1,0 +1,38 @@
+{
+  "encoding": "utf-8",
+  "header": [
+    "Participant ID",
+    "Date the specimen was taken",
+    "Specimen type",
+    "Laboratory",
+    "Origin of test sample",
+    "Test result",
+    "Requesting organisation provides acute care",
+    "Sample recorded as hospital acquired",
+    "Requesting organisation description"
+  ],
+  "rows": [
+    {
+      "Participant ID": "[REDACTED_ID]",
+      "Date the specimen was taken": "2022-01-05",
+      "Specimen type": "swab - nos",
+      "Laboratory": "recova",
+      "Origin of test sample": "No explicit evidence in microbiological record that the participant was an inpat",
+      "Test result": "Negative",
+      "Requesting organisation provides acute care": "False",
+      "Sample recorded as hospital acquired": "unknown",
+      "Requesting organisation description": "not found"
+    },
+    {
+      "Participant ID": "[REDACTED_ID]",
+      "Date the specimen was taken": "2022-03-11",
+      "Specimen type": "swab - nos",
+      "Laboratory": "pillar 2 testing",
+      "Origin of test sample": "No explicit evidence in microbiological record that the participant was an inpat",
+      "Test result": "Positive",
+      "Requesting organisation provides acute care": "False",
+      "Sample recorded as hospital acquired": "unknown",
+      "Requesting organisation description": "unknown"
+    }
+  ]
+}

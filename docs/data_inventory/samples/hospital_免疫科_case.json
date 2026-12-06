@@ -1,0 +1,70 @@
+{
+  "case_id": "8508424005",
+  "department": "免疫科",
+  "sub_department": null,
+  "disease_label": "POEMS综合征",
+  "disease_name": "poems综合症",
+  "title": "poems综合症 Poems综合症",
+  "hospital": "中国医学科学院北京协和医院",
+  "faculty_name": "血液内科",
+  "doctor_name": "[REDACTED_NAME]",
+  "doctor_grade": "主任医师",
+  "service": "图文问诊",
+  "start_time": "2020-06-12 20:42:39",
+  "patient": {
+    "sex": "女",
+    "age": "62岁",
+    "area": "江苏徐州"
+  },
+  "chief_complaint": "患者信息：\n接诊医生团队：\n接诊医生：",
+  "disease_course": "疾病描述：\n疾病：\n希望得到的帮助：\n患病时长：\n已就诊医院科室：\n过敏史：\n既往病史：",
+  "pre_consultation": "",
+  "disposal_plan": "",
+  "n_messages": 18,
+  "n_pages": 1,
+  "messages_head": [
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.12",
+      "text": "请下载我们医院的app，申请id后发给我",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.13",
+      "text": "ID:46162933",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.13",
+      "text": "你大概什么时间能来北京",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.13",
+      "text": "我这次挂您礼拜五的号，没挂上",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.13",
+      "text": "您看能给我加个号吗",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.13",
+      "text": "7-3上午来吧，下周五已经约满了",
+      "nick_name": "[REDACTED_NAME]"
+    }
+  ],
+  "source_zip": "内科\\免疫科.zip"
+}

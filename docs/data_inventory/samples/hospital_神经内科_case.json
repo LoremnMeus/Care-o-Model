@@ -1,0 +1,70 @@
+{
+  "case_id": "8508160986",
+  "department": "神经内科",
+  "sub_department": null,
+  "disease_label": "一氧化碳中毒",
+  "disease_name": "一氧化碳中毒后出现记忆力减退，行动迟缓",
+  "title": "一氧化碳中毒后出现记忆力减退，行动迟缓 迟发性脑病可以控制住吗？",
+  "hospital": "四川大学华西医院",
+  "faculty_name": "神经内科",
+  "doctor_name": "[REDACTED_NAME]",
+  "doctor_grade": "主治医师",
+  "service": "图文问诊",
+  "start_time": "2020-06-04 14:06:11",
+  "patient": {
+    "sex": "女",
+    "age": "70岁",
+    "area": "四川绵阳"
+  },
+  "chief_complaint": "患者信息：\n接诊医生团队：\n接诊医生：",
+  "disease_course": "疾病描述：\n疾病：\n希望得到的帮助：\n患病时长：\n已就诊医院科室：\n过敏史：",
+  "pre_consultation": "",
+  "disposal_plan": "",
+  "n_messages": 9,
+  "n_pages": 2,
+  "messages_head": [
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.04",
+      "text": "当时中毒后有昏迷吗？",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.04",
+      "text": "没有使用过高压氧？",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.04",
+      "text": "大剂量激素治疗过吗？",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.04",
+      "text": "现在脑白质损害重 可以导致反应迟钝",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.04",
+      "text": "有昏迷，出现记忆力减退和行动这方面的问题的时候使用过高压氧。中毒昏迷的时候没有使用",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.04",
+      "text": "现在开的那个小瓶的激素药，每次12颗",
+      "nick_name": "[REDACTED_NAME]"
+    }
+  ],
+  "source_zip": "内科\\神经内科.zip"
+}

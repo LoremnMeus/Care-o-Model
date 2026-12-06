@@ -1,0 +1,70 @@
+{
+  "case_id": "8886290256",
+  "department": "血液科",
+  "sub_department": null,
+  "disease_label": "Castleman病",
+  "disease_name": "肝结节术后病理",
+  "title": "肝结节术后病理 4个月前发现肝s6段结节，超声造影、增强核磁考虑转移瘤，pe... 想请您看看后续如何处理，谢谢",
+  "hospital": "北京大学肿瘤医院",
+  "faculty_name": "淋巴肿瘤内科",
+  "doctor_name": "[REDACTED_NAME]",
+  "doctor_grade": "主任医师",
+  "service": "图文问诊",
+  "start_time": "2022-09-09 10:58:12",
+  "patient": {
+    "sex": "女",
+    "age": "56岁",
+    "area": "北京朝阳"
+  },
+  "chief_complaint": "患者信息：\n接诊医生团队：\n接诊医生：",
+  "disease_course": "疾病描述：\n身高体重：\n疾病：\n患病时长：\n已就诊医院科室：\n过敏史：\n希望获得的帮助：",
+  "pre_consultation": "",
+  "disposal_plan": "",
+  "n_messages": 25,
+  "n_pages": 3,
+  "messages_head": [
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2022.09.09",
+      "text": "诊断为肝脏Castleman病",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2022.09.09",
+      "text": "Castleman病很少侵及肝脏",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2022.09.09",
+      "text": "建议把病理送到我院找李向红主任会诊",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2022.09.09",
+      "text": "主任，这个属于恶性肿瘤吗",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Other",
+      "msg_type": "HIMSysNotice",
+      "time": "2022.09.09",
+      "text": "[{'text': '医生将利用休息时间回复，如果病情严重紧急，请即刻前往当地医院就诊。', 'type': 'text'}]\n[{'text': '医生将利用休息时间回复，如果病情严重紧急，请即刻前往当地医院就诊。', 'type': 'text'}]",
+      "nick_name": null
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2022.09.09",
+      "text": "病理切片送到北京大学肿瘤医院会诊，需要到当地医院病理科借如下切片：所有染色切片，白片20张（涂胶，不烤片，5微米）",
+      "nick_name": "[REDACTED_NAME]"
+    }
+  ],
+  "source_zip": "内科\\血液科.zip"
+}

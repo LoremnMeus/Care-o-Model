@@ -1,0 +1,29 @@
+{
+  "encoding": "utf-8",
+  "header": [
+    "Participant ID",
+    "Date the specimen was taken",
+    "Laboratory",
+    "Medical facility type",
+    "Name of medical facility",
+    "Test result"
+  ],
+  "rows": [
+    {
+      "Participant ID": "[REDACTED_ID]",
+      "Date the specimen was taken": "2021-07-09",
+      "Laboratory": "nhs digital feed of covid results",
+      "Medical facility type": "non-nhs-other",
+      "Name of medical facility": "uk undefined location",
+      "Test result": "Positive"
+    },
+    {
+      "Participant ID": "[REDACTED_ID]",
+      "Date the specimen was taken": "2021-06-18",
+      "Laboratory": "wishaw general",
+      "Medical facility type": "hospital",
+      "Name of medical facility": "monklands district general hospital, airdrie",
+      "Test result": "Negative"
+    }
+  ]
+}

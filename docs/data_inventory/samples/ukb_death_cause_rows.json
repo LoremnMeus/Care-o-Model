@@ -1,0 +1,32 @@
+{
+  "encoding": "utf-8",
+  "header": [
+    "dnx_death_cause_id",
+    "dnx_death_id",
+    "Participant ID",
+    "Instance index",
+    "Array index",
+    "Classification of cause of death",
+    "Cause of death - ICD-10"
+  ],
+  "rows": [
+    {
+      "dnx_death_cause_id": "2795223-0-4",
+      "dnx_death_id": "2795223-0",
+      "Participant ID": "[REDACTED_ID]",
+      "Instance index": "0",
+      "Array index": "4",
+      "Classification of cause of death": "Contributory cause of death",
+      "Cause of death - ICD-10": "I38 Endocarditis, valve unspecified"
+    },
+    {
+      "dnx_death_cause_id": "2239384-0-1",
+      "dnx_death_id": "2239384-0",
+      "Participant ID": "[REDACTED_ID]",
+      "Instance index": "0",
+      "Array index": "1",
+      "Classification of cause of death": "Contributory cause of death",
+      "Cause of death - ICD-10": "F03 Unspecified dementia"
+    }
+  ]
+}

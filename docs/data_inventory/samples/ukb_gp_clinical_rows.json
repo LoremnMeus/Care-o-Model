@@ -1,0 +1,28 @@
+{
+  "encoding": "utf-8",
+  "header": [
+    "Participant ID",
+    "Data provider",
+    "Date clinical code was entered",
+    "Read v2 code",
+    "CTV3 (Read v3) code",
+    "Value recorded 1",
+    "Value recorded 2",
+    "Value recorded 3"
+  ],
+  "rows": [
+    {
+      "Participant ID": "[REDACTED_ID]",
+      "Data provider": "England (TPP)",
+      "Date clinical code was entered": "1996-12-03",
+      "CTV3 (Read v3) code": "SK150"
+    },
+    {
+      "Participant ID": "[REDACTED_ID]",
+      "Data provider": "England (TPP)",
+      "Date clinical code was entered": "2008-01-16",
+      "CTV3 (Read v3) code": "XE2q0",
+      "Value recorded 1": "140.000"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "encoding": "utf-8",
+  "header": [
+    "Participant ID",
+    "Data provider",
+    "Date prescription was issued",
+    "Read v2 code",
+    "BNF code",
+    "dm+d code",
+    "Drug name",
+    "Quantity issued"
+  ],
+  "rows": [
+    {
+      "Participant ID": "[REDACTED_ID]",
+      "Data provider": "England (TPP)",
+      "Date prescription was issued": "2012-04-12",
+      "BNF code": "03.02.00.00.00",
+      "Drug name": "Seretide 500 Accuhaler (GlaxoSmithKline UK Ltd)",
+      "Quantity issued": "1 inhaler"
+    },
+    {
+      "Participant ID": "[REDACTED_ID]",
+      "Data provider": "England (TPP)",
+      "Date prescription was issued": "2000-09-19",
+      "BNF code": "07.03.02.01.00",
+      "Drug name": "Noriday 350microgram tablets (Pfizer Ltd)",
+      "Quantity issued": "2*84 tablet(s) - 350 micrograms"
+    }
+  ]
+}

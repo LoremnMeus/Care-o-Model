@@ -1,0 +1,70 @@
+{
+  "case_id": "8509399779",
+  "department": "普通内科",
+  "sub_department": null,
+  "disease_label": "中暑",
+  "disease_name": "疑似中暑",
+  "title": "疑似中暑 疑似中暑症状询问吃什么药好",
+  "hospital": "江西中医药大学附属医院",
+  "faculty_name": "重症医学科",
+  "doctor_name": "[REDACTED_NAME]",
+  "doctor_grade": "主治医师",
+  "service": "极速问诊",
+  "start_time": "2020-07-17 13:50:16",
+  "patient": {
+    "sex": "女",
+    "age": "53岁",
+    "area": "甘肃天水"
+  },
+  "chief_complaint": "患者信息：\n接诊医生团队：\n接诊医生：",
+  "disease_course": "疾病描述：\n疾病：\n希望得到的帮助：\n患病时长：\n用药情况：\n怀孕情况：\n过敏史：",
+  "pre_consultation": "",
+  "disposal_plan": "",
+  "n_messages": 21,
+  "n_pages": 2,
+  "messages_head": [
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.07.17",
+      "text": "感谢您的信任，病情资料我已详细阅读。\n根据您现有的资料，建议：你好",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.07.17",
+      "text": "你好",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.07.17",
+      "text": "你好",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.07.17",
+      "text": "我写到这些症状是从今天早上开始的",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.07.17",
+      "text": "用了霍香正气丸有效果吗",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.07.17",
+      "text": "有一点点，但这些症状还存在，早上十点半吃了一次，中午十二点二十又吃了一次",
+      "nick_name": "[REDACTED_NAME]"
+    }
+  ],
+  "source_zip": "内科\\普通内科.zip"
+}

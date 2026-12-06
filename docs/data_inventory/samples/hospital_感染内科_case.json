@@ -1,0 +1,70 @@
+{
+  "case_id": "8876974296",
+  "department": "感染内科",
+  "sub_department": null,
+  "disease_label": "EB病毒感染",
+  "disease_name": "疾病不明，急需名医您诊断",
+  "title": "疾病不明，急需名医您诊断 您好，烦请医生帮我看下我是否感染了这个病毒",
+  "hospital": "华中科技大学同济医学院附属协和医院",
+  "faculty_name": "急诊科",
+  "doctor_name": "[REDACTED_NAME]",
+  "doctor_grade": "主治医师",
+  "service": "极速问诊",
+  "start_time": "2021-09-08 11:51:01",
+  "patient": {
+    "sex": "女",
+    "age": "26岁",
+    "area": "浙江宁波"
+  },
+  "chief_complaint": "患者信息：\n接诊医生团队：\n接诊医生：",
+  "disease_course": "疾病描述：\n身高体重：\n疾病：\n希望得到的帮助：\n患病时长：\n已就诊医院科室：\n怀孕情况：\n过敏史：",
+  "pre_consultation": "",
+  "disposal_plan": "",
+  "n_messages": 9,
+  "n_pages": 2,
+  "messages_head": [
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2021.09.08",
+      "text": "EB病毒感染",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2021.09.08",
+      "text": "医生您好，请问我这是确诊EB病毒的意思吗？",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Other",
+      "msg_type": "HIMSysNotice",
+      "time": "2021.09.08",
+      "text": "[{'text': '医生将利用空闲时间进行回复，如果病情严重紧急，请即刻前往当地医院就诊。', 'type': 'text'}]\n[{'text': '医生将利用空闲时间进行回复，如果病情严重紧急，请即刻前往当地医院就诊。', 'type': 'text'}]",
+      "nick_name": null
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2021.09.08",
+      "text": "指标检查来看，代表既往感染过",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2021.09.08",
+      "text": "不用什么特别处理",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2021.09.08",
+      "text": "好我知道了，谢谢您医生。麻烦了",
+      "nick_name": "[REDACTED_NAME]"
+    }
+  ],
+  "source_zip": "内科\\感染内科.zip"
+}

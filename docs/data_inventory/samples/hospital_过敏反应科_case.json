@@ -1,0 +1,70 @@
+{
+  "case_id": "8508105935",
+  "department": "过敏反应科",
+  "sub_department": null,
+  "disease_label": "小儿过敏性鼻炎",
+  "disease_name": "过敏性鼻炎",
+  "title": "过敏性鼻炎 孩子过敏性鼻炎",
+  "hospital": "郑州大学第五附属医院",
+  "faculty_name": "耳鼻喉科",
+  "doctor_name": "[REDACTED_NAME]",
+  "doctor_grade": "主治医师",
+  "service": "极速问诊",
+  "start_time": "2020-06-02 19:44:41",
+  "patient": {
+    "sex": "男",
+    "age": "3岁10个月",
+    "area": "浙江嘉兴"
+  },
+  "chief_complaint": "患者信息：\n接诊医生团队：\n接诊医生：",
+  "disease_course": "疾病描述：\n疾病：\n希望得到的帮助：\n患病时长：\n已就诊医院科室：\n用药情况：\n过敏史：",
+  "pre_consultation": "",
+  "disposal_plan": "",
+  "n_messages": 26,
+  "n_pages": 3,
+  "messages_head": [
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.02",
+      "text": "感谢您的信任，病情资料我已详细阅读。\n根据您现有的资料，建议：过敏性鼻炎",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.02",
+      "text": "可以加用糠酸莫米松鼻喷",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.02",
+      "text": "嗯 去医院就诊 医生也说是过敏性鼻炎 开了抗过敏的氯雷他糖浆 前两天用药后 鼻子痒和眼睛痒有缓解",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.02",
+      "text": "但是今天午睡起来到现在 鼻子有大量鼻涕 并且频繁打喷嚏 打的眼睛泪汪汪的",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Doctor",
+      "msg_type": "HIMText",
+      "time": "2020.06.02",
+      "text": "嗯，需要加用鼻喷药物才能控制住过敏反应",
+      "nick_name": "[REDACTED_NAME]"
+    },
+    {
+      "role": "Patient",
+      "msg_type": "HIMText",
+      "time": "2020.06.02",
+      "text": "生理盐水喷鼻是不是疗效不够？",
+      "nick_name": "[REDACTED_NAME]"
+    }
+  ],
+  "source_zip": "内科\\过敏反应科.zip"
+}

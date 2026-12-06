@@ -1,0 +1,53 @@
+{
+  "encoding": "utf-8",
+  "header": [
+    "dnx_hesin_delivery_id",
+    "dnx_hesin_id",
+    "Participant ID",
+    "Instance index",
+    "Array index",
+    "Number of weeks of gestation",
+    "Delivery place",
+    "Delivery method",
+    "Birth order",
+    "Status of baby at birth",
+    "Resuscitation method",
+    "Sex of baby",
+    "Weight of baby",
+    "Status of person conducting delivery"
+  ],
+  "rows": [
+    {
+      "dnx_hesin_delivery_id": "5529423-2-0",
+      "dnx_hesin_id": "5529423-2",
+      "Participant ID": "[REDACTED_ID]",
+      "Instance index": "2",
+      "Array index": "0",
+      "Number of weeks of gestation": "Not known",
+      "Delivery place": "NHS hospital: consultant and GP ward",
+      "Delivery method": "Spontaneous vertex",
+      "Birth order": "First",
+      "Status of baby at birth": "Not known",
+      "Resuscitation method": "Not known",
+      "Sex of baby": "Male",
+      "Weight of baby": "3550",
+      "Status of person conducting delivery": "Other than above"
+    },
+    {
+      "dnx_hesin_delivery_id": "5529423-0-0",
+      "dnx_hesin_id": "5529423-0",
+      "Participant ID": "[REDACTED_ID]",
+      "Instance index": "0",
+      "Array index": "0",
+      "Number of weeks of gestation": "40",
+      "Delivery place": "NHS hospital: consultant and GP ward",
+      "Delivery method": "Spontaneous vertex",
+      "Birth order": "First",
+      "Status of baby at birth": "Not known",
+      "Resuscitation method": "Stillborn and no method of resuscitation attempted",
+      "Sex of baby": "Female",
+      "Weight of baby": "3540",
+      "Status of person conducting delivery": "Midwife"
+    }
+  ]
+}

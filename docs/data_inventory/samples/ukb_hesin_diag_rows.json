@@ -1,0 +1,35 @@
+{
+  "encoding": "utf-8",
+  "header": [
+    "dnx_hesin_diag_id",
+    "dnx_hesin_id",
+    "Participant ID",
+    "Instance index",
+    "Array index",
+    "Classification of diagnosis",
+    "Diagnoses - ICD9",
+    "Diagnoses - ICD9 addendum",
+    "Diagnoses - ICD10",
+    "Diagnoses - ICD10 addendum"
+  ],
+  "rows": [
+    {
+      "dnx_hesin_diag_id": "5964262-0-0",
+      "dnx_hesin_id": "5964262-0",
+      "Participant ID": "[REDACTED_ID]",
+      "Instance index": "0",
+      "Array index": "0",
+      "Classification of diagnosis": "Primary/main diagnosis",
+      "Diagnoses - ICD10": "K37 Unspecified appendicitis"
+    },
+    {
+      "dnx_hesin_diag_id": "3799628-14-0",
+      "dnx_hesin_id": "3799628-14",
+      "Participant ID": "[REDACTED_ID]",
+      "Instance index": "14",
+      "Array index": "0",
+      "Classification of diagnosis": "Primary/main diagnosis",
+      "Diagnoses - ICD10": "M32.9 Systemic lupus erythematosus, unspecified"
+    }
+  ]
+}
