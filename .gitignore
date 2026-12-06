@@ -16,3 +16,7 @@ checkpoints/
 .cache/
 .env
 .hf_cache/
+
+# 真实病例转换结果和匿名密钥只留在本地数据盘。
+/careo_processed/
+/secrets/

@@ -20,6 +20,53 @@ def observation_from_dict(payload: dict[str, Any]) -> Observation:
     )
 
 
+def observation_to_dict(observation: Observation) -> dict[str, Any]:
+    return {
+        "concept": observation.concept,
+        "value": observation.value,
+        "status": observation.status,
+        "unit": observation.unit,
+        "time_delta": observation.time_delta,
+        "provenance": observation.provenance,
+        "modality": observation.modality,
+    }
+
+
+def trajectory_to_dict(trajectory: Trajectory) -> dict[str, Any]:
+    steps = []
+    for step in trajectory.steps:
+        payload: dict[str, Any] = {
+            "step": step.step,
+            "available_evidence": [observation_to_dict(item) for item in step.available_evidence],
+            "supervision_mask": dict(step.supervision_mask),
+            "elapsed_time": step.elapsed_time,
+            "evidence_time": step.evidence_time,
+        }
+        if step.action is not None:
+            payload["action"] = {
+                "type": step.action.type,
+                "target": step.action.target,
+                "time_horizon": step.action.time_horizon,
+            }
+        if step.returned_observation is not None:
+            payload["returned_observation"] = observation_to_dict(step.returned_observation)
+        if step.clinical_transition is not None:
+            event = step.clinical_transition
+            payload["clinical_transition"] = {
+                "process_stage": event.process_stage,
+                "transition": event.transition,
+                "disposition": event.disposition,
+                "reason": event.reason,
+            }
+        steps.append(payload)
+    return {
+        "patient_id": trajectory.patient_id,
+        "episode_id": trajectory.episode_id,
+        "source": trajectory.source,
+        "steps": steps,
+    }
+
+
 def trajectory_from_dict(payload: dict[str, Any]) -> Trajectory:
     steps = []
     for raw in payload["steps"]:

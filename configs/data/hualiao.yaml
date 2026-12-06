@@ -1,0 +1,10 @@
+source_path: F:/Care-o_Data/training_data/nicheng_hualiao/2015-202301理化数据终版黄珊整理.xlsx
+output_dir: F:/Care-o_Data/careo_processed/v1
+key_path: F:/Care-o_Data/careo_processed/v1/secrets/hualiao_hmac.key
+person_column: 疗养号
+birth_column: 出生日期
+exam_column: 检查日期
+review_patients: 100
+review_seed: 20261206
+split_train: 0.8
+split_calib: 0.1

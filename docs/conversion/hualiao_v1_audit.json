@@ -1,0 +1,1202 @@
+{
+  "rows": 201985,
+  "skipped_no_id": 0,
+  "skipped_bad_exam": 0,
+  "invalid_sex_cells": 0,
+  "patients": 94600,
+  "encounters": 198417,
+  "observations": 6783632,
+  "same_day_person_days": 3389,
+  "collapsed_extra_rows": 3568,
+  "sex_conflict_patients": 0,
+  "birth_conflict_patients": 1,
+  "bp_order_encounters": 14,
+  "max_encounters": 15,
+  "years": {
+    "2015": 25018,
+    "2016": 32689,
+    "2017": 29741,
+    "2018": 24788,
+    "2019": 24530,
+    "2020": 22368,
+    "2021": 23881,
+    "2022": 15400,
+    "2023": 2
+  },
+  "sex_patients": {
+    "female": 36180,
+    "male": 58420
+  },
+  "encounter_hist": {
+    "1": 53407,
+    "2": 16705,
+    "3": 9007,
+    "4": 5576,
+    "5": 3440,
+    "6": 2522,
+    "7": 1953,
+    "8": 1741,
+    "9": 192,
+    "10": 30,
+    "11": 17,
+    "12": 5,
+    "13": 2,
+    "14": 2,
+    "15": 1
+  },
+  "column_non_null": {
+    "身高": 155311,
+    "体重": 155306,
+    "腰围": 155237,
+    "臀围": 155235,
+    "收缩压": 191274,
+    "舒张压": 191280,
+    "心率": 190721,
+    "血清葡萄糖": 193737,
+    "糖化血红蛋白": 164999,
+    "胆固醇": 193792,
+    "血清甘油三酯": 193789,
+    "高密度脂蛋白": 193279,
+    "低密度脂蛋白": 193280,
+    "血清肌酐": 193783,
+    "尿素氮": 193783,
+    "尿酸": 193786,
+    "谷丙转氨酶": 193779,
+    "谷草转氨酶": 193779,
+    "R谷氨酰转肽酶": 193779,
+    "碱性磷酸酶": 193779,
+    "白蛋白": 193779,
+    "总胆红素": 193779,
+    "尿蛋白质": 189035,
+    "尿葡萄糖": 189035,
+    "尿酮体": 189035,
+    "尿比重": 189015,
+    "尿白细胞": 189035,
+    "尿酸碱度": 189035,
+    "促甲状腺激素_x": 85100,
+    "促甲状腺激素_y": 85150,
+    "游离T3_x": 82157,
+    "游离T3_y": 82158,
+    "游离T4_x": 82157,
+    "游离T4_y": 82157,
+    "超敏C反应蛋白": 172614,
+    "左眼压": 182381,
+    "右眼压": 182403,
+    "HBSAG": 48731,
+    "HBSAB": 48836,
+    "HBEAG": 52946,
+    "HBEAB": 52952,
+    "HBCAB": 52945,
+    "HBCAB.1": 52945,
+    "尿红细胞和血红蛋白": 42856,
+    "促甲状腺激素": 9624,
+    "促甲状腺激素.1": 9624,
+    "游离T3": 9329,
+    "游离T3.1": 9329,
+    "游离T4": 9329,
+    "游离T4.1": 9329
+  },
+  "rescaled": {},
+  "concepts": {
+    "height": {
+      "outcome": {
+        "observed": 153268,
+        "missing": 45138,
+        "out_of_range": 11
+      },
+      "quantiles": {
+        "n": 153268,
+        "min": 100.8,
+        "p01": 149.7,
+        "p05": 154.3,
+        "p50": 168.0,
+        "p95": 180.0,
+        "p99": 184.7,
+        "max": 202.5
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "身高": 153268
+      },
+      "rejected_min": 1.0,
+      "rejected_max": 76.0
+    },
+    "body_weight": {
+      "outcome": {
+        "observed": 153269,
+        "missing": 45142,
+        "out_of_range": 6
+      },
+      "quantiles": {
+        "n": 153269,
+        "min": 31.3,
+        "p01": 45.2,
+        "p05": 50.0,
+        "p50": 68.7,
+        "p95": 90.0,
+        "p99": 101.5,
+        "max": 157.1
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "体重": 153269
+      },
+      "rejected_min": 1.0,
+      "rejected_max": 29.7
+    },
+    "waist_circumference": {
+      "outcome": {
+        "observed": 153167,
+        "missing": 45209,
+        "out_of_range": 41
+      },
+      "quantiles": {
+        "n": 153167,
+        "min": 40.0,
+        "p01": 62.0,
+        "p05": 67.0,
+        "p50": 83.0,
+        "p95": 98.0,
+        "p99": 106.0,
+        "max": 145.0
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "腰围": 153167
+      },
+      "rejected_min": -84.0,
+      "rejected_max": 2103.0
+    },
+    "hip_circumference": {
+      "outcome": {
+        "observed": 153147,
+        "missing": 45211,
+        "out_of_range": 59
+      },
+      "quantiles": {
+        "n": 153147,
+        "min": 50.0,
+        "p01": 83.0,
+        "p05": 86.0,
+        "p50": 94.0,
+        "p95": 105.0,
+        "p99": 110.0,
+        "max": 145.0
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "臀围": 153147
+      },
+      "rejected_min": 0.9,
+      "rejected_max": 991759960.0
+    },
+    "systolic_blood_pressure": {
+      "outcome": {
+        "observed": 188667,
+        "missing": 9719,
+        "out_of_range": 17,
+        "bp_order": 14
+      },
+      "quantiles": {
+        "n": 188667,
+        "min": 70.0,
+        "p01": 90.0,
+        "p05": 98.0,
+        "p50": 121.0,
+        "p95": 150.0,
+        "p99": 166.0,
+        "max": 246.0
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "收缩压": 188667
+      },
+      "rejected_min": 23.0,
+      "rejected_max": 69.0
+    },
+    "diastolic_blood_pressure": {
+      "outcome": {
+        "observed": 188675,
+        "missing": 9714,
+        "out_of_range": 14,
+        "bp_order": 14
+      },
+      "quantiles": {
+        "n": 188675,
+        "min": 40.0,
+        "p01": 52.0,
+        "p05": 58.0,
+        "p50": 73.0,
+        "p95": 92.0,
+        "p99": 101.0,
+        "max": 141.0
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "舒张压": 188675
+      },
+      "rejected_min": 30.0,
+      "rejected_max": 300.0
+    },
+    "heart_rate": {
+      "outcome": {
+        "observed": 188153,
+        "missing": 10263,
+        "out_of_range": 1
+      },
+      "quantiles": {
+        "n": 188153,
+        "min": 30.0,
+        "p01": 55.0,
+        "p05": 60.0,
+        "p50": 76.0,
+        "p95": 96.0,
+        "p99": 107.0,
+        "max": 160.0
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "心率": 188153
+      },
+      "rejected_min": 28.0,
+      "rejected_max": 28.0
+    },
+    "fasting_blood_glucose": {
+      "outcome": {
+        "observed": 191124,
+        "missing": 7292,
+        "conflict": 1
+      },
+      "quantiles": {
+        "n": 191124,
+        "min": 2.64,
+        "p01": 4.31,
+        "p05": 4.58,
+        "p50": 5.31,
+        "p95": 7.55,
+        "p99": 11.05,
+        "max": 22.62
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "血清葡萄糖": 191124
+      },
+      "rejected_min": null,
+      "rejected_max": null
+    },
+    "glycated_hemoglobin": {
+      "outcome": {
+        "observed": 162681,
+        "missing": 35730,
+        "out_of_range": 5,
+        "conflict": 1
+      },
+      "quantiles": {
+        "n": 162681,
+        "min": 3.0,
+        "p01": 4.7,
+        "p05": 5.0,
+        "p50": 5.5,
+        "p95": 6.9,
+        "p99": 9.0,
+        "max": 15.8
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "糖化血红蛋白": 162681
+      },
+      "rejected_min": 2.1,
+      "rejected_max": 2.9
+    },
+    "total_cholesterol": {
+      "outcome": {
+        "observed": 191177,
+        "missing": 7239,
+        "conflict": 1
+      },
+      "quantiles": {
+        "n": 191177,
+        "min": 1.62,
+        "p01": 3.0699999999999994,
+        "p05": 3.6,
+        "p50": 4.95,
+        "p95": 6.58,
+        "p99": 7.48,
+        "max": 18.48
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "胆固醇": 191177
+      },
+      "rejected_min": null,
+      "rejected_max": null
+    },
+    "triglycerides": {
+      "outcome": {
+        "observed": 191174,
+        "missing": 7242,
+        "conflict": 1
+      },
+      "quantiles": {
+        "n": 191174,
+        "min": 0.12,
+        "p01": 0.42,
+        "p05": 0.55,
+        "p50": 1.3,
+        "p95": 3.93,
+        "p99": 7.469999999999999,
+        "max": 31.15
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "血清甘油三酯": 191174
+      },
+      "rejected_min": null,
+      "rejected_max": null
+    },
+    "hdl_cholesterol": {
+      "outcome": {
+        "observed": 190669,
+        "missing": 7743,
+        "out_of_range": 4,
+        "conflict": 1
+      },
+      "quantiles": {
+        "n": 190669,
+        "min": 0.23,
+        "p01": 0.72,
+        "p05": 0.86,
+        "p50": 1.3,
+        "p95": 2.04,
+        "p99": 2.43,
+        "max": 4.93
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "高密度脂蛋白": 190669
+      },
+      "rejected_min": 5.37,
+      "rejected_max": 182.0
+    },
+    "ldl_cholesterol": {
+      "outcome": {
+        "observed": 190674,
+        "missing": 7742,
+        "conflict": 1
+      },
+      "quantiles": {
+        "n": 190674,
+        "min": 0.1,
+        "p01": 1.41,
+        "p05": 1.8600000000000003,
+        "p50": 2.99,
+        "p95": 4.37,
+        "p99": 5.1,
+        "max": 10.73
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "低密度脂蛋白": 190674
+      },
+      "rejected_min": null,
+      "rejected_max": null
+    },
+    "creatinine": {
+      "outcome": {
+        "observed": 191167,
+        "missing": 7248,
+        "conflict": 1,
+        "out_of_range": 1
+      },
+      "quantiles": {
+        "n": 191167,
+        "min": 22.4,
+        "p01": 43.9,
+        "p05": 49.9,
+        "p50": 73.0,
+        "p95": 96.8,
+        "p99": 109.2,
+        "max": 1372.5
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "血清肌酐": 191167
+      },
+      "rejected_min": 7.6,
+      "rejected_max": 7.6
+    },
+    "urea_nitrogen": {
+      "outcome": {
+        "observed": 191168,
+        "missing": 7248,
+        "conflict": 1
+      },
+      "quantiles": {
+        "n": 191168,
+        "min": 0.85,
+        "p01": 3.04,
+        "p05": 3.61,
+        "p50": 5.24,
+        "p95": 7.51,
+        "p99": 8.84,
+        "max": 30.29
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "尿素氮": 191168
+      },
+      "rejected_min": null,
+      "rejected_max": null
+    },
+    "uric_acid": {
+      "outcome": {
+        "observed": 191169,
+        "missing": 7245,
+        "out_of_range": 2,
+        "conflict": 1
+      },
+      "quantiles": {
+        "n": 191169,
+        "min": 52.0,
+        "p01": 168.7,
+        "p05": 207.9,
+        "p50": 341.5,
+        "p95": 501.19999999999993,
+        "p99": 579.0,
+        "max": 1030.4
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "尿酸": 191169
+      },
+      "rejected_min": 0.7,
+      "rejected_max": 12.0
+    },
+    "alt": {
+      "outcome": {
+        "observed": 191160,
+        "missing": 7251,
+        "out_of_range": 5,
+        "conflict": 1
+      },
+      "quantiles": {
+        "n": 191160,
+        "min": 1.2,
+        "p01": 7.0,
+        "p05": 9.2,
+        "p50": 19.7,
+        "p95": 57.0,
+        "p99": 99.0,
+        "max": 1867.3
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "谷丙转氨酶": 191160
+      },
+      "rejected_min": 0.2,
+      "rejected_max": 0.9
+    },
+    "ast": {
+      "outcome": {
+        "observed": 191163,
+        "missing": 7251,
+        "out_of_range": 2,
+        "conflict": 1
+      },
+      "quantiles": {
+        "n": 191163,
+        "min": 1.07,
+        "p01": 11.0,
+        "p05": 13.0,
+        "p50": 20.3,
+        "p95": 36.2,
+        "p99": 56.5,
+        "max": 1077.0
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "谷草转氨酶": 191163
+      },
+      "rejected_min": 0.0,
+      "rejected_max": 0.4
+    },
+    "ggt": {
+      "outcome": {
+        "observed": 191162,
+        "missing": 7251,
+        "out_of_range": 3,
+        "conflict": 1
+      },
+      "quantiles": {
+        "n": 191162,
+        "min": 1.0,
+        "p01": 8.0,
+        "p05": 10.0,
+        "p50": 23.0,
+        "p95": 90.0,
+        "p99": 176.0,
+        "max": 1605.0
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "R谷氨酰转肽酶": 191162
+      },
+      "rejected_min": 0.0,
+      "rejected_max": 2553.0
+    },
+    "alkaline_phosphatase": {
+      "outcome": {
+        "observed": 191164,
+        "missing": 7251,
+        "out_of_range": 1,
+        "conflict": 1
+      },
+      "quantiles": {
+        "n": 191164,
+        "min": 10.0,
+        "p01": 31.0,
+        "p05": 40.0,
+        "p50": 66.0,
+        "p95": 104.0,
+        "p99": 127.4,
+        "max": 947.0
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "碱性磷酸酶": 191164
+      },
+      "rejected_min": 7.0,
+      "rejected_max": 7.0
+    },
+    "albumin": {
+      "outcome": {
+        "observed": 191162,
+        "missing": 7251,
+        "out_of_range": 3,
+        "conflict": 1
+      },
+      "quantiles": {
+        "n": 191162,
+        "min": 23.1,
+        "p01": 39.0861,
+        "p05": 41.1,
+        "p50": 45.4,
+        "p95": 49.6,
+        "p99": 51.3,
+        "max": 59.4
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "白蛋白": 191162
+      },
+      "rejected_min": 60.2,
+      "rejected_max": 71.1
+    },
+    "total_bilirubin": {
+      "outcome": {
+        "observed": 191164,
+        "missing": 7251,
+        "out_of_range": 1,
+        "conflict": 1
+      },
+      "quantiles": {
+        "n": 191164,
+        "min": 1.0,
+        "p01": 5.0,
+        "p05": 6.8,
+        "p50": 12.65,
+        "p95": 23.2,
+        "p99": 30.97369999999995,
+        "max": 191.49
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "总胆红素": 191164
+      },
+      "rejected_min": 443.2,
+      "rejected_max": 443.2
+    },
+    "urine_protein": {
+      "outcome": {
+        "observed": 186475,
+        "missing": 11942
+      },
+      "quantiles": {
+        "n": 0
+      },
+      "tokens": {
+        "negative": 158296,
+        "1+": 8552,
+        "trace": 15763,
+        "3+": 1093,
+        "2+": 2024,
+        "4+": 747
+      },
+      "details": {},
+      "columns": {
+        "尿蛋白质": 186475
+      },
+      "rejected_min": null,
+      "rejected_max": null
+    },
+    "urine_glucose": {
+      "outcome": {
+        "observed": 186475,
+        "missing": 11942
+      },
+      "quantiles": {
+        "n": 0
+      },
+      "tokens": {
+        "negative": 179398,
+        "trace": 1318,
+        "4+": 2312,
+        "3+": 1200,
+        "2+": 898,
+        "1+": 1349
+      },
+      "details": {},
+      "columns": {
+        "尿葡萄糖": 186475
+      },
+      "rejected_min": null,
+      "rejected_max": null
+    },
+    "urine_ketone": {
+      "outcome": {
+        "observed": 186475,
+        "missing": 11942
+      },
+      "quantiles": {
+        "n": 0
+      },
+      "tokens": {
+        "negative": 175241,
+        "trace": 4240,
+        "1+": 4654,
+        "2+": 1545,
+        "3+": 607,
+        "4+": 188
+      },
+      "details": {},
+      "columns": {
+        "尿酮体": 186475
+      },
+      "rejected_min": null,
+      "rejected_max": null
+    },
+    "urine_specific_gravity": {
+      "outcome": {
+        "observed": 186454,
+        "missing": 11961,
+        "out_of_range": 2
+      },
+      "quantiles": {
+        "n": 186454,
+        "min": 1.0,
+        "p01": 1.007,
+        "p05": 1.01,
+        "p50": 1.02,
+        "p95": 1.031,
+        "p99": 1.035,
+        "max": 1.05
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "尿比重": 186454
+      },
+      "rejected_min": 1.32,
+      "rejected_max": 16.0
+    },
+    "urine_occult_blood": {
+      "outcome": {
+        "missing": 156125,
+        "observed": 42292
+      },
+      "quantiles": {
+        "n": 0
+      },
+      "tokens": {
+        "negative": 34743,
+        "1+": 4111,
+        "3+": 1020,
+        "2+": 1671,
+        "4+": 746,
+        "trace": 1
+      },
+      "details": {},
+      "columns": {
+        "尿红细胞和血红蛋白": 42292
+      },
+      "rejected_min": null,
+      "rejected_max": null
+    },
+    "urine_leukocyte": {
+      "outcome": {
+        "observed": 186475,
+        "missing": 11942
+      },
+      "quantiles": {
+        "n": 0
+      },
+      "tokens": {
+        "1+": 4324,
+        "negative": 169609,
+        "3+": 4160,
+        "trace": 4067,
+        "2+": 4315
+      },
+      "details": {},
+      "columns": {
+        "尿白细胞": 186475
+      },
+      "rejected_min": null,
+      "rejected_max": null
+    },
+    "urine_ph": {
+      "outcome": {
+        "observed": 186475,
+        "missing": 11942
+      },
+      "quantiles": {
+        "n": 186475,
+        "min": 5.0,
+        "p01": 5.0,
+        "p05": 5.0,
+        "p50": 6.0,
+        "p95": 7.0,
+        "p99": 7.5,
+        "max": 9.0
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "尿酸碱度": 186475
+      },
+      "rejected_min": null,
+      "rejected_max": null
+    },
+    "tsh": {
+      "outcome": {
+        "observed": 93505,
+        "missing": 104852,
+        "conflict": 10,
+        "censored": 50
+      },
+      "quantiles": {
+        "n": 93505,
+        "min": 0.01,
+        "p01": 0.33,
+        "p05": 0.78,
+        "p50": 1.92,
+        "p95": 4.63,
+        "p99": 7.46,
+        "max": 97.82
+      },
+      "tokens": {},
+      "details": {
+        "<0.01": 37,
+        ">100.00": 10,
+        ">50.500": 4,
+        ">49.000": 2,
+        "<0.02": 1,
+        ">49.600": 1
+      },
+      "columns": {
+        "促甲状腺激素_y": 83978,
+        "促甲状腺激素_x": 83978,
+        "促甲状腺激素": 9527,
+        "促甲状腺激素.1": 9527
+      },
+      "rejected_min": null,
+      "rejected_max": null
+    },
+    "free_t3": {
+      "outcome": {
+        "observed": 90335,
+        "missing": 108072,
+        "conflict": 6,
+        "out_of_range": 3,
+        "censored": 1
+      },
+      "quantiles": {
+        "n": 90335,
+        "min": 1.58,
+        "p01": 3.6899999999999995,
+        "p05": 4.01,
+        "p50": 4.9,
+        "p95": 5.97,
+        "p99": 6.6,
+        "max": 29.3
+      },
+      "tokens": {},
+      "details": {
+        ">46.08": 1
+      },
+      "columns": {
+        "游离T3_x": 81100,
+        "游离T3_y": 81100,
+        "游离T3": 9235,
+        "游离T3.1": 9235
+      },
+      "rejected_min": 31.32,
+      "rejected_max": 45.02
+    },
+    "free_t4": {
+      "outcome": {
+        "observed": 90282,
+        "missing": 108073,
+        "conflict": 59,
+        "out_of_range": 3
+      },
+      "quantiles": {
+        "n": 90282,
+        "min": 2.49,
+        "p01": 8.12,
+        "p05": 9.03,
+        "p50": 11.72,
+        "p95": 18.5,
+        "p99": 21.08,
+        "max": 77.4
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "游离T4_y": 81049,
+        "游离T4_x": 81049,
+        "游离T4.1": 9233,
+        "游离T4": 9233
+      },
+      "rejected_min": 0.0,
+      "rejected_max": 95.0
+    },
+    "hbsag": {
+      "outcome": {
+        "missing": 150231,
+        "observed": 47566,
+        "censored": 586,
+        "not_performed": 33,
+        "unparsed": 1
+      },
+      "quantiles": {
+        "n": 0
+      },
+      "tokens": {
+        "negative": 44476,
+        "positive": 3090
+      },
+      "details": {
+        "> 250.00": 411,
+        ">250": 140,
+        ">250.00": 47,
+        "改日做": 33,
+        "-+": 1
+      },
+      "columns": {
+        "HBSAG": 47566
+      },
+      "rejected_min": null,
+      "rejected_max": null
+    },
+    "hbsab": {
+      "outcome": {
+        "missing": 150125,
+        "observed": 47537,
+        "censored": 755
+      },
+      "quantiles": {
+        "n": 0
+      },
+      "tokens": {
+        "negative": 24209,
+        "positive": 23328
+      },
+      "details": {
+        "> 1000.00": 456,
+        ">1000": 229,
+        ">1000.00": 81
+      },
+      "columns": {
+        "HBSAB": 47537
+      },
+      "rejected_min": null,
+      "rejected_max": null
+    },
+    "hbeag": {
+      "outcome": {
+        "missing": 146063,
+        "observed": 52353,
+        "not_performed": 1
+      },
+      "quantiles": {
+        "n": 0
+      },
+      "tokens": {
+        "negative": 52103,
+        "positive": 250
+      },
+      "details": {
+        "改日做": 1
+      },
+      "columns": {
+        "HBEAG": 52353
+      },
+      "rejected_min": null,
+      "rejected_max": null
+    },
+    "hbeab": {
+      "outcome": {
+        "missing": 146057,
+        "observed": 52359,
+        "not_performed": 1
+      },
+      "quantiles": {
+        "n": 0
+      },
+      "tokens": {
+        "positive": 11995,
+        "negative": 40364
+      },
+      "details": {
+        "改日做": 1
+      },
+      "columns": {
+        "HBEAB": 52359
+      },
+      "rejected_min": null,
+      "rejected_max": null
+    },
+    "hbcab": {
+      "outcome": {
+        "missing": 146064,
+        "observed": 52352,
+        "not_performed": 1
+      },
+      "quantiles": {
+        "n": 0
+      },
+      "tokens": {
+        "positive": 10028,
+        "negative": 42324
+      },
+      "details": {
+        "改日做": 2
+      },
+      "columns": {
+        "HBCAB.1": 52352,
+        "HBCAB": 52352
+      },
+      "rejected_min": null,
+      "rejected_max": null
+    },
+    "hs_crp": {
+      "outcome": {
+        "observed": 170248,
+        "missing": 28167,
+        "out_of_range": 1,
+        "conflict": 1
+      },
+      "quantiles": {
+        "n": 170248,
+        "min": 0.0,
+        "p01": 0.03,
+        "p05": 0.1,
+        "p50": 0.72,
+        "p95": 5.16,
+        "p99": 13.83,
+        "max": 155.15
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {
+        "超敏C反应蛋白": 170248
+      },
+      "rejected_min": 310.48,
+      "rejected_max": 310.48
+    },
+    "intraocular_pressure_left": {
+      "outcome": {
+        "observed": 179783,
+        "missing": 18478,
+        "unparsed": 125,
+        "out_of_range": 31
+      },
+      "quantiles": {
+        "n": 179783,
+        "min": 5.0,
+        "p01": 9.0,
+        "p05": 11.0,
+        "p50": 15.0,
+        "p95": 20.0,
+        "p99": 22.0,
+        "max": 51.0
+      },
+      "tokens": {},
+      "details": {
+        "正常": 38,
+        "--": 15,
+        "测不出": 5,
+        "右   左": 2,
+        "Tn": 2,
+        "19(用药后)": 2,
+        "25复查:右22     左24": 1,
+        "26(22)": 1,
+        "16  复查:右19     左19": 1,
+        "22复查:    左18": 1,
+        "20  （用药后16）": 1,
+        "20  复查:右27     左22": 1
+      },
+      "columns": {
+        "左眼压": 179783
+      },
+      "rejected_min": 0.8,
+      "rejected_max": 198.0
+    },
+    "intraocular_pressure_right": {
+      "outcome": {
+        "observed": 179746,
+        "missing": 18458,
+        "out_of_range": 25,
+        "unparsed": 188
+      },
+      "quantiles": {
+        "n": 179746,
+        "min": 5.0,
+        "p01": 8.0,
+        "p05": 11.0,
+        "p50": 15.0,
+        "p95": 20.0,
+        "p99": 22.0,
+        "max": 51.0
+      },
+      "tokens": {},
+      "details": {
+        "正常": 36,
+        "--": 16,
+        "24复查:右  18   左19": 8,
+        "复查:右     左": 4,
+        "右   左": 4,
+        "28复查:右 22    左20": 2,
+        "测不出": 2,
+        "22复查:右 21    左20": 2,
+        "25复查:右 21    左20": 2,
+        "25复查:右21     左19": 1,
+        "25复查:右 23    左24": 1,
+        "26(23)": 1
+      },
+      "columns": {
+        "右眼压": 179746
+      },
+      "rejected_min": 0.16,
+      "rejected_max": 1513.0
+    },
+    "body_mass_index": {
+      "outcome": {
+        "observed": 153260,
+        "missing": 45157
+      },
+      "quantiles": {
+        "n": 153260,
+        "min": 12.03,
+        "p01": 17.75,
+        "p05": 19.35,
+        "p50": 24.33,
+        "p95": 30.09,
+        "p99": 33.39,
+        "max": 54.58
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {},
+      "rejected_min": null,
+      "rejected_max": null
+    },
+    "age_years": {
+      "outcome": {
+        "observed": 198408,
+        "missing": 9
+      },
+      "quantiles": {
+        "n": 198408,
+        "min": 0.0,
+        "p01": 24.0,
+        "p05": 28.0,
+        "p50": 47.0,
+        "p95": 67.0,
+        "p99": 78.0,
+        "max": 94.0
+      },
+      "tokens": {},
+      "details": {},
+      "columns": {},
+      "rejected_min": null,
+      "rejected_max": null
+    },
+    "sex": {
+      "outcome": {
+        "observed": 198417
+      },
+      "quantiles": {
+        "n": 0
+      },
+      "tokens": {
+        "female": 70095,
+        "male": 128322
+      },
+      "details": {},
+      "columns": {},
+      "rejected_min": null,
+      "rejected_max": null
+    }
+  },
+  "splits": {
+    "train": 75680,
+    "calib": 9460,
+    "test": 9460
+  },
+  "visit_buckets": {
+    "1": 53407,
+    "2": 16705,
+    "3-4": 14583,
+    "5-9": 9848,
+    "10+": 57
+  },
+  "repeated_patients": 41193,
+  "concepts_sha256": "79476bf19926f19d5aaaa865cc0159096b89d566ca1fc6e5e46fecddbbc4a1fe",
+  "encoder_forward": {
+    "encounters": 8,
+    "finite": true,
+    "width": 41
+  },
+  "resource_mask": {
+    "profile": "community_basic",
+    "encounters": 248,
+    "mean_visible": 8.866935483870968,
+    "mean_hidden": 25.54032258064516
+  },
+  "source_file": "2015-202301理化数据终版黄珊整理.xlsx",
+  "output_dir": "F:\\Care-o_Data\\careo_processed\\v1"
+}

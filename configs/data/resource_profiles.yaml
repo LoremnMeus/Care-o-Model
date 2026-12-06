@@ -1,0 +1,11 @@
+# 资源条件遮盖。只有实际测到的隐藏概念才作为预测目标。
+# 衍生指标若其来源不在可见证据里，不能继续作为可见证据。
+profiles:
+  community_basic:
+    description: 只给人口学和体格，预测实验室与专项。
+    visible: [demographics, physical]
+    hidden: [routine_lab, extended_lab, specialty]
+  community_plus_routine:
+    description: 在基层体格和常规检验之上，预测扩展检验与专项。
+    visible: [demographics, physical, routine_lab]
+    hidden: [extended_lab, specialty]

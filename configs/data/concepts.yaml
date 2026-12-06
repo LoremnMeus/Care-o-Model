@@ -1,0 +1,550 @@
+# 第一版医学概念。列名只出现在映射里，不直接当作模型特征名。
+# 单位按中国体检常见量纲，并结合样例数值的数量级拟定；转换报告会给出清洗后的分位数供复核。
+version: 1
+concepts:
+  - id: age_years
+    name_zh: 年龄
+    value_type: continuous
+    canonical_unit: year
+    group: demographics
+    resource: demographics
+    provenance: demographics
+    role: demographic_age
+    valid_min: 0
+    valid_max: 110
+
+  - id: sex
+    name_zh: 性别
+    value_type: categorical
+    group: demographics
+    resource: demographics
+    provenance: demographics
+    role: demographic_sex
+    levels: [female, male]
+    parser: sex
+    mappings:
+      hualiao:
+        columns: [性别]
+
+  - id: height
+    name_zh: 身高
+    value_type: continuous
+    canonical_unit: cm
+    group: anthropometry
+    resource: physical
+    provenance: physical_exam
+    valid_min: 100
+    valid_max: 230
+    mappings:
+      hualiao:
+        columns: [身高]
+
+  - id: body_weight
+    name_zh: 体重
+    value_type: continuous
+    canonical_unit: kg
+    group: anthropometry
+    resource: physical
+    provenance: physical_exam
+    valid_min: 30
+    valid_max: 200
+    mappings:
+      hualiao:
+        columns: [体重]
+
+  - id: waist_circumference
+    name_zh: 腰围
+    value_type: continuous
+    canonical_unit: cm
+    group: anthropometry
+    resource: physical
+    provenance: physical_exam
+    valid_min: 40
+    valid_max: 180
+    mappings:
+      hualiao:
+        columns: [腰围]
+
+  - id: hip_circumference
+    name_zh: 臀围
+    value_type: continuous
+    canonical_unit: cm
+    group: anthropometry
+    resource: physical
+    provenance: physical_exam
+    valid_min: 50
+    valid_max: 180
+    mappings:
+      hualiao:
+        columns: [臀围]
+
+  - id: body_mass_index
+    name_zh: 体质指数
+    value_type: continuous
+    canonical_unit: kg/m2
+    group: anthropometry
+    resource: physical
+    provenance: derived
+    role: derived_bmi
+    valid_min: 12
+    valid_max: 60
+    derived_from: [height, body_weight]
+
+  - id: systolic_blood_pressure
+    name_zh: 收缩压
+    value_type: continuous
+    canonical_unit: mmHg
+    group: vital_sign
+    resource: physical
+    provenance: physical_exam
+    valid_min: 70
+    valid_max: 250
+    mappings:
+      hualiao:
+        columns: [收缩压]
+
+  - id: diastolic_blood_pressure
+    name_zh: 舒张压
+    value_type: continuous
+    canonical_unit: mmHg
+    group: vital_sign
+    resource: physical
+    provenance: physical_exam
+    valid_min: 40
+    valid_max: 150
+    mappings:
+      hualiao:
+        columns: [舒张压]
+
+  - id: heart_rate
+    name_zh: 心率
+    value_type: continuous
+    canonical_unit: bpm
+    group: vital_sign
+    resource: physical
+    provenance: physical_exam
+    valid_min: 30
+    valid_max: 220
+    mappings:
+      hualiao:
+        columns: [心率]
+
+  - id: fasting_blood_glucose
+    name_zh: 空腹血糖
+    value_type: continuous
+    canonical_unit: mmol/L
+    group: glucose_metabolism
+    resource: routine_lab
+    provenance: laboratory
+    valid_min: 1.5
+    valid_max: 40
+    mappings:
+      hualiao:
+        columns: [血清葡萄糖]
+
+  - id: glycated_hemoglobin
+    name_zh: 糖化血红蛋白
+    value_type: continuous
+    canonical_unit: "%"
+    group: glucose_metabolism
+    resource: extended_lab
+    provenance: laboratory
+    valid_min: 3
+    valid_max: 20
+    mappings:
+      hualiao:
+        columns: [糖化血红蛋白]
+
+  - id: total_cholesterol
+    name_zh: 总胆固醇
+    value_type: continuous
+    canonical_unit: mmol/L
+    group: lipid
+    resource: routine_lab
+    provenance: laboratory
+    valid_min: 0.5
+    valid_max: 20
+    mappings:
+      hualiao:
+        columns: [胆固醇]
+
+  - id: triglycerides
+    name_zh: 甘油三酯
+    value_type: continuous
+    canonical_unit: mmol/L
+    group: lipid
+    resource: routine_lab
+    provenance: laboratory
+    valid_min: 0.1
+    valid_max: 40
+    mappings:
+      hualiao:
+        columns: [血清甘油三酯]
+
+  - id: hdl_cholesterol
+    name_zh: 高密度脂蛋白胆固醇
+    value_type: continuous
+    canonical_unit: mmol/L
+    group: lipid
+    resource: routine_lab
+    provenance: laboratory
+    valid_min: 0.1
+    valid_max: 5
+    mappings:
+      hualiao:
+        columns: [高密度脂蛋白]
+
+  - id: ldl_cholesterol
+    name_zh: 低密度脂蛋白胆固醇
+    value_type: continuous
+    canonical_unit: mmol/L
+    group: lipid
+    resource: routine_lab
+    provenance: laboratory
+    valid_min: 0.1
+    valid_max: 15
+    mappings:
+      hualiao:
+        columns: [低密度脂蛋白]
+
+  - id: creatinine
+    name_zh: 血清肌酐
+    value_type: continuous
+    canonical_unit: umol/L
+    group: kidney
+    resource: routine_lab
+    provenance: laboratory
+    valid_min: 20
+    valid_max: 1500
+    mappings:
+      hualiao:
+        columns: [血清肌酐]
+
+  - id: urea_nitrogen
+    name_zh: 尿素氮
+    value_type: continuous
+    canonical_unit: mmol/L
+    group: kidney
+    resource: routine_lab
+    provenance: laboratory
+    valid_min: 0.5
+    valid_max: 40
+    mappings:
+      hualiao:
+        columns: [尿素氮]
+
+  - id: uric_acid
+    name_zh: 尿酸
+    value_type: continuous
+    canonical_unit: umol/L
+    group: kidney
+    resource: routine_lab
+    provenance: laboratory
+    valid_min: 50
+    valid_max: 1200
+    mappings:
+      hualiao:
+        columns: [尿酸]
+
+  - id: alt
+    name_zh: 谷丙转氨酶
+    value_type: continuous
+    canonical_unit: U/L
+    group: liver
+    resource: routine_lab
+    provenance: laboratory
+    valid_min: 1
+    valid_max: 2000
+    mappings:
+      hualiao:
+        columns: [谷丙转氨酶]
+
+  - id: ast
+    name_zh: 谷草转氨酶
+    value_type: continuous
+    canonical_unit: U/L
+    group: liver
+    resource: routine_lab
+    provenance: laboratory
+    valid_min: 1
+    valid_max: 2000
+    mappings:
+      hualiao:
+        columns: [谷草转氨酶]
+
+  - id: ggt
+    name_zh: γ-谷氨酰转肽酶
+    value_type: continuous
+    canonical_unit: U/L
+    group: liver
+    resource: routine_lab
+    provenance: laboratory
+    valid_min: 1
+    valid_max: 2000
+    mappings:
+      hualiao:
+        columns: [R谷氨酰转肽酶]
+
+  - id: alkaline_phosphatase
+    name_zh: 碱性磷酸酶
+    value_type: continuous
+    canonical_unit: U/L
+    group: liver
+    resource: routine_lab
+    provenance: laboratory
+    valid_min: 10
+    valid_max: 1000
+    mappings:
+      hualiao:
+        columns: [碱性磷酸酶]
+
+  - id: albumin
+    name_zh: 白蛋白
+    value_type: continuous
+    canonical_unit: g/L
+    group: liver
+    resource: routine_lab
+    provenance: laboratory
+    valid_min: 15
+    valid_max: 60
+    mappings:
+      hualiao:
+        columns: [白蛋白]
+
+  - id: total_bilirubin
+    name_zh: 总胆红素
+    value_type: continuous
+    canonical_unit: umol/L
+    group: liver
+    resource: routine_lab
+    provenance: laboratory
+    valid_min: 1
+    valid_max: 400
+    mappings:
+      hualiao:
+        columns: [总胆红素]
+
+  - id: urine_protein
+    name_zh: 尿蛋白
+    value_type: ordinal
+    group: urine
+    resource: routine_lab
+    provenance: laboratory
+    parser: dipstick
+    levels: [negative, trace, "1+", "2+", "3+", "4+"]
+    mappings:
+      hualiao:
+        columns: [尿蛋白质]
+
+  - id: urine_glucose
+    name_zh: 尿糖
+    value_type: ordinal
+    group: urine
+    resource: routine_lab
+    provenance: laboratory
+    parser: dipstick
+    levels: [negative, trace, "1+", "2+", "3+", "4+"]
+    mappings:
+      hualiao:
+        columns: [尿葡萄糖]
+
+  - id: urine_ketone
+    name_zh: 尿酮体
+    value_type: ordinal
+    group: urine
+    resource: routine_lab
+    provenance: laboratory
+    parser: dipstick
+    levels: [negative, trace, "1+", "2+", "3+", "4+"]
+    mappings:
+      hualiao:
+        columns: [尿酮体]
+
+  - id: urine_specific_gravity
+    name_zh: 尿比重
+    value_type: continuous
+    canonical_unit: "1"
+    group: urine
+    resource: routine_lab
+    provenance: laboratory
+    valid_min: 1.0
+    valid_max: 1.05
+    rescale: specific_gravity
+    mappings:
+      hualiao:
+        columns: [尿比重]
+
+  - id: urine_occult_blood
+    name_zh: 尿潜血
+    value_type: ordinal
+    group: urine
+    resource: routine_lab
+    provenance: laboratory
+    parser: dipstick
+    levels: [negative, trace, "1+", "2+", "3+", "4+"]
+    mappings:
+      hualiao:
+        columns: [尿红细胞和血红蛋白]
+
+  - id: urine_leukocyte
+    name_zh: 尿白细胞
+    value_type: ordinal
+    group: urine
+    resource: routine_lab
+    provenance: laboratory
+    parser: dipstick
+    levels: [negative, trace, "1+", "2+", "3+", "4+"]
+    mappings:
+      hualiao:
+        columns: [尿白细胞]
+
+  - id: urine_ph
+    name_zh: 尿酸碱度
+    value_type: continuous
+    canonical_unit: pH
+    group: urine
+    resource: routine_lab
+    provenance: laboratory
+    valid_min: 4
+    valid_max: 9
+    mappings:
+      hualiao:
+        columns: [尿酸碱度]
+
+  - id: tsh
+    name_zh: 促甲状腺激素
+    value_type: continuous
+    canonical_unit: mIU/L
+    group: thyroid
+    resource: extended_lab
+    provenance: laboratory
+    valid_min: 0.01
+    valid_max: 100
+    mappings:
+      hualiao:
+        columns: [促甲状腺激素_x, 促甲状腺激素_y, 促甲状腺激素, 促甲状腺激素.1]
+
+  - id: free_t3
+    name_zh: 游离三碘甲状腺原氨酸
+    value_type: continuous
+    canonical_unit: pmol/L
+    group: thyroid
+    resource: extended_lab
+    provenance: laboratory
+    valid_min: 1
+    valid_max: 30
+    mappings:
+      hualiao:
+        columns: [游离T3_x, 游离T3_y, 游离T3, 游离T3.1]
+
+  - id: free_t4
+    name_zh: 游离甲状腺素
+    value_type: continuous
+    canonical_unit: pmol/L
+    group: thyroid
+    resource: extended_lab
+    provenance: laboratory
+    valid_min: 2
+    valid_max: 80
+    mappings:
+      hualiao:
+        columns: [游离T4_x, 游离T4_y, 游离T4, 游离T4.1]
+
+  - id: hbsag
+    name_zh: 乙肝表面抗原
+    value_type: categorical
+    group: viral_hepatitis
+    resource: extended_lab
+    provenance: laboratory
+    parser: hepatitis
+    levels: [negative, weak_positive, positive]
+    mappings:
+      hualiao:
+        columns: [HBSAG]
+
+  - id: hbsab
+    name_zh: 乙肝表面抗体
+    value_type: categorical
+    group: viral_hepatitis
+    resource: extended_lab
+    provenance: laboratory
+    parser: hepatitis
+    levels: [negative, weak_positive, positive]
+    mappings:
+      hualiao:
+        columns: [HBSAB]
+
+  - id: hbeag
+    name_zh: 乙肝e抗原
+    value_type: categorical
+    group: viral_hepatitis
+    resource: extended_lab
+    provenance: laboratory
+    parser: hepatitis
+    levels: [negative, weak_positive, positive]
+    mappings:
+      hualiao:
+        columns: [HBEAG]
+
+  - id: hbeab
+    name_zh: 乙肝e抗体
+    value_type: categorical
+    group: viral_hepatitis
+    resource: extended_lab
+    provenance: laboratory
+    parser: hepatitis
+    levels: [negative, weak_positive, positive]
+    mappings:
+      hualiao:
+        columns: [HBEAB]
+
+  - id: hbcab
+    name_zh: 乙肝核心抗体
+    value_type: categorical
+    group: viral_hepatitis
+    resource: extended_lab
+    provenance: laboratory
+    parser: hepatitis
+    levels: [negative, weak_positive, positive]
+    mappings:
+      hualiao:
+        columns: [HBCAB, HBCAB.1]
+
+  - id: hs_crp
+    name_zh: 超敏C反应蛋白
+    value_type: continuous
+    canonical_unit: mg/L
+    group: inflammation
+    resource: extended_lab
+    provenance: laboratory
+    valid_min: 0
+    valid_max: 200
+    mappings:
+      hualiao:
+        columns: [超敏C反应蛋白]
+
+  - id: intraocular_pressure_left
+    name_zh: 左眼压
+    value_type: continuous
+    canonical_unit: mmHg
+    group: ophthalmology
+    resource: specialty
+    provenance: ophthalmology
+    valid_min: 5
+    valid_max: 60
+    mappings:
+      hualiao:
+        columns: [左眼压]
+
+  - id: intraocular_pressure_right
+    name_zh: 右眼压
+    value_type: continuous
+    canonical_unit: mmHg
+    group: ophthalmology
+    resource: specialty
+    provenance: ophthalmology
+    valid_min: 5
+    valid_max: 60
+    mappings:
+      hualiao:
+        columns: [右眼压]

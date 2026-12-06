@@ -33,7 +33,7 @@
 
 ## 字段和覆盖
 
-完整列、非空率和示例在 `catalogs/hualiao.csv`。一条脱敏检查在 `samples/hualiao_row.json`。`Unnamed: 0` 是导出行号，不是医学字段。
+完整列、非空率和示例在 `catalogs/hualiao.csv`。一条字段样例在 `samples/hualiao_row.json`，其中疗养号、出生日期和检查时间已去掉。`Unnamed: 0` 是导出行号，不是医学字段。
 
 覆盖按非空行比例：
 

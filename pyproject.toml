@@ -20,6 +20,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
+data = ["openpyxl>=3.1", "pyarrow>=15"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
