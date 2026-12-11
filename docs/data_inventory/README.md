@@ -17,4 +17,6 @@
 
 华疗数值列已经转成患者档案，规则和清洗后的计数见 [../conversion/hualiao_v2.md](../conversion/hualiao_v2.md)。档案本身在本地 `F:\Care-o_Data\careo_processed\v1`。
 
+按关联键核查表整理后的病例、事件、决策和模型输出表见 [05_case_standardization.md](05_case_standardization.md)。行级表在本地 `F:\Care-o_Data\case_standard\v20261211`，不进 Git。
+
 字段全集在 `catalogs/`。一条脱敏记录在 `samples/`。姓名、身份证、电话、详细地址已替换。样例里的检验值和问诊片段仍是真实字段内容，用来看类型，不是公开发布的病例。

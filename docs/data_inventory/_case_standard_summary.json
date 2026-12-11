@@ -1,0 +1,150 @@
+{
+  "output_dir": "F:\\Care-o_Data\\case_standard\\v20261211",
+  "sources_read": [
+    "1-基线数据库_20230413主要看这个(1).xlsx",
+    "1. 2016年随访数据库20180106(1).xlsx",
+    "2. 2016年随访数据库20180106变量说明.xlsx",
+    "2015-202301理化数据终版黄珊整理.xlsx",
+    "2018年泥城数据库-吴量_20190821主要看这个.xlsx"
+  ],
+  "sources_cited_but_absent": [
+    "华疗2022年医生建议.xls",
+    "cases_1.zip / cases_1"
+  ],
+  "simulated_mask_rows": 0,
+  "decision_step_rows": 0,
+  "model_output_rows": 0,
+  "low_information_decision_cases": 0,
+  "usable_for_real_timestamp_analysis": 0,
+  "cases": 120222,
+  "events": 241006,
+  "baseline_rows": 18033,
+  "baseline_unique_ids": 18033,
+  "baseline_missing_id": 0,
+  "baseline_duplicate_ids": 0,
+  "followup_rows": 9526,
+  "followup_missing_baseline_id": 322,
+  "followup_repeated_baseline_id_rows": 79,
+  "followup_unique_matched_baseline_ids": 9163,
+  "followup_unmatched_rows": 322,
+  "followup_duplicate_survey_ids": 0,
+  "medication_rows": 4195,
+  "medication_unique_surveys": 3371,
+  "medication_surveys_found_in_followup": 3371,
+  "medication_events_linked": 4195,
+  "medication_events_ambiguous": 0,
+  "medication_events_unlinked": 0,
+  "lab_rows": 201985,
+  "lab_unique_ids": 94600,
+  "lab_missing_id_rows": 0,
+  "lab_same_day_duplicate_rows": 6957,
+  "lab_nonempty_fraction_p10": 0.4732,
+  "lab_nonempty_fraction_p50": 0.5625,
+  "lab_nonempty_fraction_p90": 0.6964,
+  "nicheng_2018_rows": 7267,
+  "nicheng_2018_unique_codes": 7267,
+  "nicheng_2018_duplicate_codes": 0,
+  "nicheng_2018_missing_codes": 0,
+  "label_named_fields": [],
+  "keyword_row_counts": {
+    "baseline": {
+      "备注": 0,
+      "医生修正后_结果": 0
+    },
+    "followup": {
+      "备注": 0
+    },
+    "lab": {
+      "综合结论": 2,
+      "循环系统": 7,
+      "内分泌系统": 3,
+      "手术": 0,
+      "心电图": 0,
+      "空腹彩超": 19,
+      "眼科结论": 0,
+      "呼吸睡眠结论": 0
+    },
+    "nicheng_2018": {}
+  },
+  "event_date_status": [
+    {
+      "事件类型": "2016随访",
+      "日期状态": "有效",
+      "行数": 9518
+    },
+    {
+      "事件类型": "2016随访",
+      "日期状态": "缺失",
+      "行数": 8
+    },
+    {
+      "事件类型": "2018调查",
+      "日期状态": "有效",
+      "行数": 7267
+    },
+    {
+      "事件类型": "华疗检查",
+      "日期状态": "有效",
+      "行数": 201985
+    },
+    {
+      "事件类型": "基线调查",
+      "日期状态": "有效",
+      "行数": 18033
+    },
+    {
+      "事件类型": "用药",
+      "日期状态": "源表无统一用药日期",
+      "行数": 4195
+    }
+  ],
+  "case_link_status": {
+    "个人编码唯一_未与其他队列关联": 7267,
+    "基线编号唯一": 18033,
+    "基限表ID缺失": 322,
+    "疗养号": 94600
+  },
+  "event_link_status": [
+    {
+      "事件类型": "2016随访",
+      "关联状态": "基限表ID匹配基线",
+      "行数": 9125
+    },
+    {
+      "事件类型": "2016随访",
+      "关联状态": "基限表ID缺失",
+      "行数": 322
+    },
+    {
+      "事件类型": "2016随访",
+      "关联状态": "基限表ID重复_已挂到基线病例",
+      "行数": 79
+    },
+    {
+      "事件类型": "2018调查",
+      "关联状态": "个人编码唯一_未与其他队列关联",
+      "行数": 7267
+    },
+    {
+      "事件类型": "华疗检查",
+      "关联状态": "疗养号",
+      "行数": 195028
+    },
+    {
+      "事件类型": "华疗检查",
+      "关联状态": "疗养号重复就诊_同一病例",
+      "行数": 6957
+    },
+    {
+      "事件类型": "基线调查",
+      "关联状态": "基线记录本身",
+      "行数": 18033
+    },
+    {
+      "事件类型": "用药",
+      "关联状态": "调查编号匹配唯一随访病例",
+      "行数": 4195
+    }
+  ],
+  "baseline_event_rows": 18033
+}
