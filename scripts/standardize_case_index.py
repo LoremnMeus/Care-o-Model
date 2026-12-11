@@ -26,7 +26,8 @@ FOLLOWUP_NAME = "1. 2016年随访数据库20180106(1).xlsx"
 DICT_NAME = "2. 2016年随访数据库20180106变量说明.xlsx"
 LAB_NAME = "2015-202301理化数据终版黄珊整理.xlsx"
 NICHENG_2018_NAME = "2018年泥城数据库-吴量_20190821主要看这个.xlsx"
-ABSENT_SOURCES = ("华疗2022年医生建议.xls", "cases_1.zip / cases_1")
+RECOMMENDATION_NAME = "华疗2022年医生建议.xls"
+ABSENT_SOURCES = ("cases_1.zip / cases_1",)
 
 PII = re.compile(r"姓名|身份证|地址|电话|手机|证件|护照")
 LABEL_WORD = re.compile(r"转诊|罕见|会诊|复杂|T_safe|Tsafe|安全时限")
@@ -267,6 +268,108 @@ def date_status(parsed: pd.Series, raw: pd.Series) -> pd.Series:
     status[raw_id.eq("")] = "缺失"
     status[raw_id.ne("") & parsed.isna()] = "无法解析"
     return status
+
+
+def load_recommendations(lab_ids: set[str], lab_day_counts: dict[tuple[str, str], int]) -> tuple[list[dict[str, object]], list[dict[str, object]], pd.DataFrame, dict[str, int]]:
+    """按诊疗号挂到已有疗养号病例。编号对不上就单独建病例，不用主检建议的文字去匹配。"""
+    import xlrd
+
+    path = DATA / RECOMMENDATION_NAME
+    book = xlrd.open_workbook(path)
+    sheet = book.sheet_by_name("SQL Results")
+    cases: list[dict[str, object]] = []
+    events: list[dict[str, object]] = []
+    details: list[dict[str, object]] = []
+    seen_new: set[str] = set()
+    matched_ids: set[str] = set()
+    unmatched_ids: set[str] = set()
+    id_dates: set[tuple[str, str]] = set()
+    matched_id_dates: set[tuple[str, str]] = set()
+    same_day_rows = 0
+    label_rows = 0
+    label_pattern = re.compile(r"转诊|罕见|会诊|复杂")
+    for index in range(1, sheet.nrows):
+        source_id = norm_id(sheet.cell_value(index, 1))
+        raw_date = sheet.cell_value(index, 2)
+        text = str(sheet.cell_value(index, 3)).strip()
+        if label_pattern.search(text):
+            label_rows += 1
+        row_number = index + 1
+        if sheet.cell_type(index, 2) == xlrd.XL_CELL_DATE or isinstance(raw_date, float):
+            admission = xlrd.xldate_as_datetime(raw_date, book.datemode)
+        else:
+            admission = pd.to_datetime(raw_date, errors="coerce")
+            admission = None if pd.isna(admission) else admission.to_pydatetime()
+        day = "" if admission is None else admission.strftime("%Y-%m-%d")
+        when = pd.Timestamp(day) if day else pd.NaT
+        same_day_n = lab_day_counts.get((source_id, day), 0) if source_id and day else 0
+        if not source_id:
+            case_id = f"JY-ROW-{row_number}"
+            status = "诊疗号缺失"
+        elif source_id in lab_ids:
+            case_id = f"HL-{source_id}"
+            matched_ids.add(source_id)
+            status = "诊疗号与疗养号相同_同日有检查" if same_day_n else "诊疗号与疗养号相同_同日无检查"
+        else:
+            case_id = f"JY-{source_id}"
+            unmatched_ids.add(source_id)
+            status = "诊疗号不在检验表"
+            if source_id not in seen_new:
+                seen_new.add(source_id)
+                cases.append(
+                    blank_case(case_id, "华疗医生建议", "诊疗号", source_id, RECOMMENDATION_NAME, "SQL Results", row_number, status)
+                )
+        if source_id and day:
+            id_dates.add((source_id, day))
+            if same_day_n:
+                matched_id_dates.add((source_id, day))
+                same_day_rows += 1
+        if not source_id:
+            cases.append(blank_case(case_id, "华疗医生建议", "诊疗号", "", RECOMMENDATION_NAME, "SQL Results", row_number, status))
+        events.append(
+            event_row(
+                f"JY-E-{row_number}",
+                case_id,
+                "医生建议",
+                RECOMMENDATION_NAME,
+                "SQL Results",
+                row_number,
+                "诊疗号",
+                source_id,
+                when,
+                "入院日期",
+                "有效" if day else "无法解析",
+                status,
+                "否",
+                3 if text and day and source_id else int(bool(source_id)) + int(bool(day)) + int(bool(text)),
+                3,
+            )
+        )
+        details.append(
+            {
+                "事件编号": f"JY-E-{row_number}",
+                "病例编号": case_id,
+                "诊疗号": source_id,
+                "入院时间": "" if admission is None else admission.strftime("%Y-%m-%d %H:%M:%S"),
+                "入院日期": day,
+                "关联状态": status,
+                "同日检查行数": same_day_n,
+                "主检建议": text,
+                "数据类别": REAL,
+            }
+        )
+    stats = {
+        "recommendation_rows": sheet.nrows - 1,
+        "recommendation_unique_ids": len(matched_ids | unmatched_ids),
+        "recommendation_ids_matched_lab": len(matched_ids),
+        "recommendation_ids_not_in_lab": len(unmatched_ids),
+        "recommendation_unique_id_dates": len(id_dates),
+        "recommendation_id_dates_with_same_day_lab": len(matched_id_dates),
+        "recommendation_rows_with_same_day_lab": same_day_rows,
+        "recommendation_new_cases": len(cases),
+        "recommendation_label_word_rows": label_rows,
+    }
+    return cases, events, pd.DataFrame(details), stats
 
 
 def attach_case_times(cases: pd.DataFrame, events: pd.DataFrame) -> pd.DataFrame:
@@ -555,6 +658,20 @@ def main() -> None:
             )
         )
 
+    lab_days: dict[tuple[str, str], int] = {}
+    for item in events:
+        if item["事件类型"] != "华疗检查" or not item["来源键"] or pd.isna(item["事件日期"]):
+            continue
+        day = pd.Timestamp(item["事件日期"]).strftime("%Y-%m-%d")
+        key = (str(item["来源键"]), day)
+        lab_days[key] = lab_days.get(key, 0) + 1
+    recommendation_cases, recommendation_events, recommendation_detail, recommendation_stats = load_recommendations(
+        set(lab_case_ids), lab_days
+    )
+    cases.extend(recommendation_cases)
+    events.extend(recommendation_events)
+    recommendation_detail.to_csv(OUT_DIR / "医生建议表.csv", index=False, encoding="utf-8-sig")
+
     case_frame = pd.DataFrame(cases, columns=CASE_COLUMNS)
     event_frame = pd.DataFrame(events, columns=EVENT_COLUMNS)
     case_frame = attach_case_times(case_frame, event_frame)
@@ -579,7 +696,7 @@ def main() -> None:
     completeness = (lab_events["非空字段数"] / lab_events["字段总数"]).quantile([0.1, 0.5, 0.9]).round(4)
     summary = {
         "output_dir": str(OUT_DIR),
-        "sources_read": [BASELINE_NAME, FOLLOWUP_NAME, DICT_NAME, LAB_NAME, NICHENG_2018_NAME],
+        "sources_read": [BASELINE_NAME, FOLLOWUP_NAME, DICT_NAME, LAB_NAME, NICHENG_2018_NAME, RECOMMENDATION_NAME],
         "sources_cited_but_absent": missing_sources,
         "simulated_mask_rows": 0,
         "decision_step_rows": 0,
@@ -615,6 +732,7 @@ def main() -> None:
         "nicheng_2018_unique_codes": int(code_2018[code_2018.ne("")].nunique()),
         "nicheng_2018_duplicate_codes": int(len(duplicate_2018)),
         "nicheng_2018_missing_codes": int(code_2018.eq("").sum()),
+        **recommendation_stats,
         "label_named_fields": [row["字段"] for row in label_fields],
         "keyword_row_counts": {
             "baseline": keyword_counts(baseline),
@@ -675,6 +793,10 @@ def main() -> None:
             ["华疗唯一疗养号", summary["lab_unique_ids"]],
             ["华疗同日重复行", summary["lab_same_day_duplicate_rows"]],
             ["2018记录", summary["nicheng_2018_rows"]],
+            ["医生建议", summary["recommendation_rows"]],
+            ["医生建议编号能对上疗养号", summary["recommendation_ids_matched_lab"]],
+            ["医生建议编号不在检验表", summary["recommendation_ids_not_in_lab"]],
+            ["医生建议同日能对上检查的编号-日期", summary["recommendation_id_dates_with_same_day_lab"]],
             ["病例总表", summary["cases"]],
             ["检查事件表", summary["events"]],
             ["真实决策步骤", 0],

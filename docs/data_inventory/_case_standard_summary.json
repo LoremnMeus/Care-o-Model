@@ -5,10 +5,10 @@
     "1. 2016年随访数据库20180106(1).xlsx",
     "2. 2016年随访数据库20180106变量说明.xlsx",
     "2015-202301理化数据终版黄珊整理.xlsx",
-    "2018年泥城数据库-吴量_20190821主要看这个.xlsx"
+    "2018年泥城数据库-吴量_20190821主要看这个.xlsx",
+    "华疗2022年医生建议.xls"
   ],
   "sources_cited_but_absent": [
-    "华疗2022年医生建议.xls",
     "cases_1.zip / cases_1"
   ],
   "simulated_mask_rows": 0,
@@ -16,8 +16,8 @@
   "model_output_rows": 0,
   "low_information_decision_cases": 0,
   "usable_for_real_timestamp_analysis": 0,
-  "cases": 120222,
-  "events": 241006,
+  "cases": 120579,
+  "events": 256198,
   "baseline_rows": 18033,
   "baseline_unique_ids": 18033,
   "baseline_missing_id": 0,
@@ -84,6 +84,11 @@
       "行数": 7267
     },
     {
+      "事件类型": "医生建议",
+      "日期状态": "有效",
+      "行数": 15192
+    },
+    {
       "事件类型": "华疗检查",
       "日期状态": "有效",
       "行数": 201985
@@ -103,7 +108,8 @@
     "个人编码唯一_未与其他队列关联": 7267,
     "基线编号唯一": 18033,
     "基限表ID缺失": 322,
-    "疗养号": 94600
+    "疗养号": 94600,
+    "诊疗号不在检验表": 357
   },
   "event_link_status": [
     {
@@ -127,6 +133,21 @@
       "行数": 7267
     },
     {
+      "事件类型": "医生建议",
+      "关联状态": "诊疗号不在检验表",
+      "行数": 360
+    },
+    {
+      "事件类型": "医生建议",
+      "关联状态": "诊疗号与疗养号相同_同日无检查",
+      "行数": 4222
+    },
+    {
+      "事件类型": "医生建议",
+      "关联状态": "诊疗号与疗养号相同_同日有检查",
+      "行数": 10610
+    },
+    {
       "事件类型": "华疗检查",
       "关联状态": "疗养号",
       "行数": 195028
@@ -147,5 +168,14 @@
       "行数": 4195
     }
   ],
-  "baseline_event_rows": 18033
+  "baseline_event_rows": 18033,
+  "recommendation_rows": 15192,
+  "recommendation_unique_ids": 15135,
+  "recommendation_ids_matched_lab": 14778,
+  "recommendation_ids_not_in_lab": 357,
+  "recommendation_unique_id_dates": 15167,
+  "recommendation_id_dates_with_same_day_lab": 10588,
+  "recommendation_rows_with_same_day_lab": 10610,
+  "recommendation_new_cases": 357,
+  "recommendation_label_word_rows": 25
 }
