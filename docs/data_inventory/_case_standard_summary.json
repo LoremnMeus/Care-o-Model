@@ -28,6 +28,7 @@
   "followup_unique_matched_baseline_ids": 9163,
   "followup_unmatched_rows": 322,
   "followup_duplicate_survey_ids": 0,
+  "followup_missing_survey_ids": 8,
   "medication_rows": 4195,
   "medication_unique_surveys": 3371,
   "medication_surveys_found_in_followup": 3371,
